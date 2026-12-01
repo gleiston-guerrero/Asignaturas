@@ -1,0 +1,834 @@
+RESUMEN GA-SUM-01 / PE-U1 - PARALELO B
+ALM | equipo 7.20 | Apunte Pazmino Washington German | aporte 7.79 | previa 7.44 | final 5.94
+ALM | equipo 7.20 | Loor Suarez Jordan Josue | aporte 8.82 | previa 7.85 | final 6.35
+ALM | equipo 7.20 | Macias Vasquez Cesar Abrahan | aporte 6.62 | previa 6.97 | final 5.47
+BBM | equipo 9.25 | Benites Perez Dariem Alberto | aporte 9.41 | previa 9.31 | final 6.31
+BBM | equipo 9.25 | Bueno Troya Erwin Daniel | aporte 6.91 | previa 8.31 | final 5.31
+BBM | equipo 9.25 | Mendoza Villarroel Elian Jossue | aporte 6.91 | previa 8.31 | final 5.31
+CLQR | equipo 9.28 | Castro Coello Mario Sebastian | aporte 9.41 | previa 9.33 | final 7.83
+CLQR | equipo 9.28 | Rivas Piloso Dayver Yahir | aporte 10.00 | previa 9.57 | final 8.07
+CLQR | equipo 9.28 | Loor Suarez Steffanny del Rocio | aporte 9.12 | previa 9.21 | final 7.71
+CLQR | equipo 9.28 | Quintero Rico Luis David | aporte 7.21 | previa 8.45 | final 6.95
+CMSZ | equipo 8.93 | Mendoza Bermello Angello Agustin | aporte 9.71 | previa 9.24 | final 9.24
+CMSZ | equipo 8.93 | Sanchez Vera Darwin Joel | aporte 9.41 | previa 9.12 | final 9.12
+CMSZ | equipo 8.93 | Zambrano Trivino Leonel Leonidas | aporte 7.50 | previa 8.36 | final 8.36
+CMSZ | equipo 8.93 | Cedeno Intriago Jilmar Jesus | aporte 8.82 | previa 8.88 | final 8.88
+MPZ | equipo 9.13 | Munoz Vera Melanie Michelle | aporte 9.71 | previa 9.36 | final 7.86
+MPZ | equipo 9.13 | Pozo Castillo Steven Fernando | aporte 8.82 | previa 9.00 | final 7.50
+MPZ | equipo 9.13 | Zambrano Yong Angel Daniel | aporte 9.71 | previa 9.36 | final 7.86
+
+================================================================================
+ALM - Apunte Pazmino Washington German (equipo 7.20 - final 5.94)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Apunte Pazmino Washington German
+Equipo: ALM (paralelo B)
+Repositorio revisado: https://github.com/jloors13/GA-SUM-02-gRPC-Sockets-TCP
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+Aclaracion: el cierre fue el domingo 22/11/2026 a las 23:55; el informe integrado entro a la rama principal con la fusion del pull request 15 a las 23:56 y el enlace del video se agrego a las 00:02 del 23/11. Califique el contenido de la fusion de las 23:56 (el commit de Jordan es de las 23:54) y no tome en cuenta el commit de las 00:02; la decision final sobre el plazo la toma el docente (ver criterios de piso).
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV de eventos y de latencias, el script de analisis y el verificador analysis/verify_lamport.py.
+1.2 Documento y repositorio completos: nivel 2, 0.35 de 0.70. Falta un apartado: el informe no tiene una seccion de conclusiones generales ni el escenario del PFC, y al cierre el README solo tenia el enlace de video de plantilla "https://youtu.be/".
+2.1 Sockets, RPC y gRPC: nivel 3, 0.60 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes, pero la hipotesis dice que "la direccion de esa variacion no se presupuso", es decir, no predice que mecanismo sera mas rapido, y los conceptos casi no se usan para explicar las cifras medidas.
+2.2 Relojes logicos de Lamport: nivel 3, 0.53 de 0.70. Explican la regla del reloj con un ejemplo y pruebas unitarias, pero no desarrollan la relacion sucedio-antes ni por que el reloj no distingue eventos concurrentes con un caso de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Nodos TCP con mensajes JSON, reloj de Lamport, 20 intercambios y mediciones con perf_counter; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 2, 0.40 de 0.80. El contrato .proto y los nodos gRPC funcionan, pero los CSV de TCP los subio Jordan el 20/11 y los de gRPC los subio Cesar el 21/11 desde su equipo; el informe afirma que "ambos mecanismos se midieron en el mismo equipo" y no lo documenta, por lo que no puedo asegurar condiciones iguales para comparar.
+3.3 Protocolo experimental ejecutado: nivel 3, 0.53 de 0.70. Hay calentamiento, repeticiones y dos tamanos, pero la prueba concurrente es de solo 3 solicitudes, demasiado pequena para medir carga.
+3.4 Evidencias de autoria y reproducibilidad: nivel 2, 0.35 de 0.70. Los SHA256SUMS coinciden (los archivos tienen fin de linea de Windows) y trabajaron en mas de tres dias, pero Jordan no aparece en ninguna captura, no hay captura de un intercambio TCP y al cierre no habia video.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Las metricas por mecanismo y tamano, el diagrama de cajas y las comparaciones salen del script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 2, 0.25 de 0.50. El informe muestra un ejemplo de reloj, pero no presenta la comprobacion de la desigualdad sobre todos los mensajes ni un caso concurrente; el verificador existe en el repositorio, pero sus resultados no estan en el documento. Mi verificacion independiente no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 2, 0.40 de 0.80. La comparacion usa sus datos, pero no contrasta una hipotesis con direccion, no propone un mecanismo para el PFC, no tiene seccion de amenazas a la validez y solo hay conclusiones individuales, sin conclusiones generales con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila (desde la raiz del repositorio, no desde informe/ como dice el README) con 22 paginas y sin referencias sin resolver, pero se integro en un solo commit al final y las secciones tienen estilos distintos.
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Las referencias existen y coinciden con Crossref, con varios articulos indexados; la tabla de aportes atribuye un solo commit a cada integrante y sin enlaces, y las tres declaraciones de IA estan presentes.
+Nota del equipo: 288/4 x 10/100 = 7.20 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 27 commits los dias 20, 21 y 22 de noviembre, con cerca de 750 lineas propias.
+A2 Amplitud (10 %): nivel 3. Trabajaste en el contrato servicio.proto, el arranque del servidor gRPC por nodo, sus pruebas, las secciones proto y servidor del informe, las referencias, las capturas y la bitacora.
+A3 Complejidad (20 %): nivel 3. El servidor gRPC con validacion y sus pruebas de concurrencia son tecnicos; buena parte de tus commits son de documentacion.
+A4 Importancia (25 %): nivel 3. Sin el contrato y el servidor gRPC no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 2. La tabla de aportes te atribuye un solo commit (c2e9edc), sin enlace, cuando tienes 27.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 265/4 = 66.25 de 85 puntos, que en escala de 10 es 7.79.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 7.20 + 0.40 x 7.79 = 7.44.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: commits masivos al final: Jordan Loor subio a las 23:54 del 22/11 un solo commit de 8129 lineas en 20 archivos con todo el analisis comparativo y la integracion del informe, y el 20/11 otro de 6927 lineas.
+Indicio 2: declaracion de IA que no concuerda con el historial: Washington Apunte declara usar Claude solo para comandos de Git, ortografia y plantillas LaTeX, pero sus 27 commits tienen el formato y los mensajes tipicos de un asistente de codigo (por ejemplo, "docs: usar el orden de autores impreso en el PDF de jcsi2024").
+Criterios de piso: los registro sin descontar, porque la decision es del docente. P1: el texto visible del PDF del SGA dice "https://github.com/...", con un caracter extrano; el enlace clicable si funciona. P4: el informe integrado entro a main a las 23:56, un minuto despues del cierre, y el enlace del video a las 00:02 del 23/11. Los demas (repositorio publico, PDF reproducible, referencias reales) se cumplen.
+Nota final: 5.94 sobre 10.
+Recomendacion personal: Declara con precision para que usaste el asistente: el estilo de tus commits no concuerda con un uso limitado a comandos de Git y ortografia.
+Recomendacion para el equipo: Integren el informe en main con dias de anticipacion y no en el ultimo minuto; agreguen conclusiones generales con cifras, el escenario del PFC y las amenazas a la validez.
+Recomendacion para el equipo: Midan ambos mecanismos en la misma maquina y sesion, y presenten en el informe la verificacion de Lamport sobre todos los mensajes.
+
+================================================================================
+ALM - Loor Suarez Jordan Josue (equipo 7.20 - final 6.35)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Loor Suarez Jordan Josue
+Equipo: ALM (paralelo B)
+Repositorio revisado: https://github.com/jloors13/GA-SUM-02-gRPC-Sockets-TCP
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+Aclaracion: el cierre fue el domingo 22/11/2026 a las 23:55; el informe integrado entro a la rama principal con la fusion del pull request 15 a las 23:56 y el enlace del video se agrego a las 00:02 del 23/11. Califique el contenido de la fusion de las 23:56 (el commit de Jordan es de las 23:54) y no tome en cuenta el commit de las 00:02; la decision final sobre el plazo la toma el docente (ver criterios de piso).
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV de eventos y de latencias, el script de analisis y el verificador analysis/verify_lamport.py.
+1.2 Documento y repositorio completos: nivel 2, 0.35 de 0.70. Falta un apartado: el informe no tiene una seccion de conclusiones generales ni el escenario del PFC, y al cierre el README solo tenia el enlace de video de plantilla "https://youtu.be/".
+2.1 Sockets, RPC y gRPC: nivel 3, 0.60 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes, pero la hipotesis dice que "la direccion de esa variacion no se presupuso", es decir, no predice que mecanismo sera mas rapido, y los conceptos casi no se usan para explicar las cifras medidas.
+2.2 Relojes logicos de Lamport: nivel 3, 0.53 de 0.70. Explican la regla del reloj con un ejemplo y pruebas unitarias, pero no desarrollan la relacion sucedio-antes ni por que el reloj no distingue eventos concurrentes con un caso de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Nodos TCP con mensajes JSON, reloj de Lamport, 20 intercambios y mediciones con perf_counter; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 2, 0.40 de 0.80. El contrato .proto y los nodos gRPC funcionan, pero los CSV de TCP los subio Jordan el 20/11 y los de gRPC los subio Cesar el 21/11 desde su equipo; el informe afirma que "ambos mecanismos se midieron en el mismo equipo" y no lo documenta, por lo que no puedo asegurar condiciones iguales para comparar.
+3.3 Protocolo experimental ejecutado: nivel 3, 0.53 de 0.70. Hay calentamiento, repeticiones y dos tamanos, pero la prueba concurrente es de solo 3 solicitudes, demasiado pequena para medir carga.
+3.4 Evidencias de autoria y reproducibilidad: nivel 2, 0.35 de 0.70. Los SHA256SUMS coinciden (los archivos tienen fin de linea de Windows) y trabajaron en mas de tres dias, pero Jordan no aparece en ninguna captura, no hay captura de un intercambio TCP y al cierre no habia video.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Las metricas por mecanismo y tamano, el diagrama de cajas y las comparaciones salen del script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 2, 0.25 de 0.50. El informe muestra un ejemplo de reloj, pero no presenta la comprobacion de la desigualdad sobre todos los mensajes ni un caso concurrente; el verificador existe en el repositorio, pero sus resultados no estan en el documento. Mi verificacion independiente no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 2, 0.40 de 0.80. La comparacion usa sus datos, pero no contrasta una hipotesis con direccion, no propone un mecanismo para el PFC, no tiene seccion de amenazas a la validez y solo hay conclusiones individuales, sin conclusiones generales con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila (desde la raiz del repositorio, no desde informe/ como dice el README) con 22 paginas y sin referencias sin resolver, pero se integro en un solo commit al final y las secciones tienen estilos distintos.
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Las referencias existen y coinciden con Crossref, con varios articulos indexados; la tabla de aportes atribuye un solo commit a cada integrante y sin enlaces, y las tres declaraciones de IA estan presentes.
+Nota del equipo: 288/4 x 10/100 = 7.20 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 3. Hiciste 10 commits los dias 19, 20 y 22, con cerca de 3900 lineas propias; dos de ellos son enormes (6927 lineas el 20/11 y 8129 lineas a las 23:54 del 22/11).
+A2 Amplitud (10 %): nivel 4. Trabajaste en la estructura, el reloj de Lamport, el registro de eventos, los nodos TCP, los experimentos, la verificacion de Lamport, el analisis comparativo y la integracion del informe.
+A3 Complejidad (20 %): nivel 4. Los nodos TCP, el analisis estadistico y el verificador son las partes tecnicas mas exigentes.
+A4 Importancia (25 %): nivel 4. Sin tu analisis el informe no tendria comparacion.
+A5 Tabla de aportes (10 %): nivel 2. La tabla de aportes te atribuye un solo commit (6ac87e5), sin enlace.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 300/4 = 75.00 de 85 puntos, que en escala de 10 es 8.82.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 7.20 + 0.40 x 8.82 = 7.85.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: commits masivos al final: Jordan Loor subio a las 23:54 del 22/11 un solo commit de 8129 lineas en 20 archivos con todo el analisis comparativo y la integracion del informe, y el 20/11 otro de 6927 lineas.
+Indicio 2: declaracion de IA que no concuerda con el historial: Washington Apunte declara usar Claude solo para comandos de Git, ortografia y plantillas LaTeX, pero sus 27 commits tienen el formato y los mensajes tipicos de un asistente de codigo (por ejemplo, "docs: usar el orden de autores impreso en el PDF de jcsi2024").
+Criterios de piso: los registro sin descontar, porque la decision es del docente. P1: el texto visible del PDF del SGA dice "https://github.com/...", con un caracter extrano; el enlace clicable si funciona. P4: el informe integrado entro a main a las 23:56, un minuto despues del cierre, y el enlace del video a las 00:02 del 23/11. Los demas (repositorio publico, PDF reproducible, referencias reales) se cumplen.
+Nota final: 6.35 sobre 10.
+Recomendacion personal: Sube tu trabajo en commits pequenos y frecuentes; un commit de 8129 lineas un minuto antes del cierre impide ver tu proceso y casi deja al equipo fuera de plazo. Ademas, toma tu captura de ejecucion.
+Recomendacion para el equipo: Integren el informe en main con dias de anticipacion y no en el ultimo minuto; agreguen conclusiones generales con cifras, el escenario del PFC y las amenazas a la validez.
+Recomendacion para el equipo: Midan ambos mecanismos en la misma maquina y sesion, y presenten en el informe la verificacion de Lamport sobre todos los mensajes.
+
+================================================================================
+ALM - Macias Vasquez Cesar Abrahan (equipo 7.20 - final 5.47)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Macias Vasquez Cesar Abrahan
+Equipo: ALM (paralelo B)
+Repositorio revisado: https://github.com/jloors13/GA-SUM-02-gRPC-Sockets-TCP
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+Aclaracion: el cierre fue el domingo 22/11/2026 a las 23:55; el informe integrado entro a la rama principal con la fusion del pull request 15 a las 23:56 y el enlace del video se agrego a las 00:02 del 23/11. Califique el contenido de la fusion de las 23:56 (el commit de Jordan es de las 23:54) y no tome en cuenta el commit de las 00:02; la decision final sobre el plazo la toma el docente (ver criterios de piso).
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV de eventos y de latencias, el script de analisis y el verificador analysis/verify_lamport.py.
+1.2 Documento y repositorio completos: nivel 2, 0.35 de 0.70. Falta un apartado: el informe no tiene una seccion de conclusiones generales ni el escenario del PFC, y al cierre el README solo tenia el enlace de video de plantilla "https://youtu.be/".
+2.1 Sockets, RPC y gRPC: nivel 3, 0.60 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes, pero la hipotesis dice que "la direccion de esa variacion no se presupuso", es decir, no predice que mecanismo sera mas rapido, y los conceptos casi no se usan para explicar las cifras medidas.
+2.2 Relojes logicos de Lamport: nivel 3, 0.53 de 0.70. Explican la regla del reloj con un ejemplo y pruebas unitarias, pero no desarrollan la relacion sucedio-antes ni por que el reloj no distingue eventos concurrentes con un caso de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Nodos TCP con mensajes JSON, reloj de Lamport, 20 intercambios y mediciones con perf_counter; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 2, 0.40 de 0.80. El contrato .proto y los nodos gRPC funcionan, pero los CSV de TCP los subio Jordan el 20/11 y los de gRPC los subio Cesar el 21/11 desde su equipo; el informe afirma que "ambos mecanismos se midieron en el mismo equipo" y no lo documenta, por lo que no puedo asegurar condiciones iguales para comparar.
+3.3 Protocolo experimental ejecutado: nivel 3, 0.53 de 0.70. Hay calentamiento, repeticiones y dos tamanos, pero la prueba concurrente es de solo 3 solicitudes, demasiado pequena para medir carga.
+3.4 Evidencias de autoria y reproducibilidad: nivel 2, 0.35 de 0.70. Los SHA256SUMS coinciden (los archivos tienen fin de linea de Windows) y trabajaron en mas de tres dias, pero Jordan no aparece en ninguna captura, no hay captura de un intercambio TCP y al cierre no habia video.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Las metricas por mecanismo y tamano, el diagrama de cajas y las comparaciones salen del script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 2, 0.25 de 0.50. El informe muestra un ejemplo de reloj, pero no presenta la comprobacion de la desigualdad sobre todos los mensajes ni un caso concurrente; el verificador existe en el repositorio, pero sus resultados no estan en el documento. Mi verificacion independiente no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 2, 0.40 de 0.80. La comparacion usa sus datos, pero no contrasta una hipotesis con direccion, no propone un mecanismo para el PFC, no tiene seccion de amenazas a la validez y solo hay conclusiones individuales, sin conclusiones generales con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila (desde la raiz del repositorio, no desde informe/ como dice el README) con 22 paginas y sin referencias sin resolver, pero se integro en un solo commit al final y las secciones tienen estilos distintos.
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Las referencias existen y coinciden con Crossref, con varios articulos indexados; la tabla de aportes atribuye un solo commit a cada integrante y sin enlaces, y las tres declaraciones de IA estan presentes.
+Nota del equipo: 288/4 x 10/100 = 7.20 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 2. Hiciste 4 commits (uno solo crea la rama) los dias 20, 21 y 22, con cerca de 900 lineas.
+A2 Amplitud (10 %): nivel 3. Trabajaste en el cliente gRPC, el script de experimentos gRPC, sus pruebas, los CSV de gRPC y la seccion del cliente en el informe.
+A3 Complejidad (20 %): nivel 3. El cliente gRPC con manejo de errores y el script de experimentos son tecnicos.
+A4 Importancia (25 %): nivel 3. Los datos de gRPC de la comparacion salen de tu equipo.
+A5 Tabla de aportes (10 %): nivel 2. La tabla de aportes te atribuye un solo commit (9b30445), sin enlace.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 225/4 = 56.25 de 85 puntos, que en escala de 10 es 6.62.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 7.20 + 0.40 x 6.62 = 6.97.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: commits masivos al final: Jordan Loor subio a las 23:54 del 22/11 un solo commit de 8129 lineas en 20 archivos con todo el analisis comparativo y la integracion del informe, y el 20/11 otro de 6927 lineas.
+Indicio 2: declaracion de IA que no concuerda con el historial: Washington Apunte declara usar Claude solo para comandos de Git, ortografia y plantillas LaTeX, pero sus 27 commits tienen el formato y los mensajes tipicos de un asistente de codigo (por ejemplo, "docs: usar el orden de autores impreso en el PDF de jcsi2024").
+Criterios de piso: los registro sin descontar, porque la decision es del docente. P1: el texto visible del PDF del SGA dice "https://github.com/...", con un caracter extrano; el enlace clicable si funciona. P4: el informe integrado entro a main a las 23:56, un minuto despues del cierre, y el enlace del video a las 00:02 del 23/11. Los demas (repositorio publico, PDF reproducible, referencias reales) se cumplen.
+Nota final: 5.47 sobre 10.
+Recomendacion personal: Mide en el mismo equipo y en la misma sesion que TCP, o documenta que no fue asi; las cifras de gRPC del informe salen de tu maquina y las de TCP de otra.
+Recomendacion para el equipo: Integren el informe en main con dias de anticipacion y no en el ultimo minuto; agreguen conclusiones generales con cifras, el escenario del PFC y las amenazas a la validez.
+Recomendacion para el equipo: Midan ambos mecanismos en la misma maquina y sesion, y presenten en el informe la verificacion de Lamport sobre todos los mensajes.
+
+================================================================================
+BBM - Benites Perez Dariem Alberto (equipo 9.25 - final 6.31)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Benites Perez Dariem Alberto
+Equipo: BBM (paralelo B)
+Repositorio revisado: https://github.com/DALBEZ-ROG/AD-PE-U1-BBM
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos de ambos mecanismos, los CSV de eventos y de latencias, el script del experimento, el analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos en orden; el repositorio tiene la estructura minima, README con ejecucion, video y compilacion, y requirements.txt.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes, formularon la hipotesis antes de medir (commit del 19/11) y la usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con un caso de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Protocolo con longitud de 4 bytes antes de cada JSON, nodos con Lamport, 20 intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 4, 0.80 de 0.80. Contrato .proto con los mismos campos, codigo generado con grpcio-tools y las mismas corridas en las mismas condiciones.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones de la maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 4, 0.70 de 0.70. Capturas de los tres integrantes, SHA256SUMS que coincide, trabajo en cuatro dias y video existente en YouTube.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas por mecanismo y tamano con graficos generados por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes del CSV real y muestran un caso concurrente; mi verificacion independiente da 20 de 20 por mecanismo sin violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan en los cinco aspectos, contrastan la hipotesis, proponen el mecanismo para un escenario del PFC, analizan amenazas a la validez y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 19 paginas y sin referencias sin resolver, pero la propia declaracion dice que Claude corrigio el README, la bitacora, la caratula y el informe con los resultados y la discusion, asi que la redaccion no es del todo propia.
+6.1 Referencias, aportes y declaracion de IA: nivel 2, 0.50 de 1.00. Las referencias existen y coinciden con Crossref, pero solo una es un articulo indexado (Niswar 2024); el resto son RFC, documentacion y un capitulo de libro. La tabla de aportes enlaza los commits y la declaracion de IA esta completa.
+Nota del equipo: 370/4 x 10/100 = 9.25 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 17 commits con las identidades DALBEZ-ROG y "Dariem Alberto Benites Perez" los dias 18, 19 y 20, con cerca de 2400 lineas.
+A2 Amplitud (10 %): nivel 4. Trabajaste en la base del repositorio, el codigo comun, el script del experimento, el analisis, la verificacion de Lamport, los datos, el informe y la bitacora.
+A3 Complejidad (20 %): nivel 3. Son las partes mas exigentes, pero la declaracion indica que Claude Code corrigio ese codigo y ejecuto en tu equipo el experimento oficial y los scripts.
+A4 Importancia (25 %): nivel 4. Sin tu trabajo no habria experimento, analisis ni informe.
+A5 Tabla de aportes (10 %): nivel 4. La tabla de aportes enlaza tus commits y coincide con ellos.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 320/4 = 80.00 de 85 puntos, que en escala de 10 es 9.41.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.25 + 0.40 x 9.41 = 9.31.
+Penalizacion del equipo: -3.0 por tres o mas indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: ejecucion y redaccion por el asistente: la declaracion dice que Claude Code corrio el experimento oficial, corrigio el codigo de todo el proyecto y la hipotesis, y corrigio el informe con los resultados y la discusion.
+Indicio 2: commits masivos: Dariem Benites subio el 20/11 entre las 15:46 y las 16:01 siete commits con cerca de 1600 lineas, todo el analisis, los datos y el informe completo.
+Indicio 3: subida en bloque: Erwin Bueno subio sus cuatro commits de codigo TCP en el mismo minuto (13:22 del 20/11).
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 6.31 sobre 10.
+Recomendacion personal: Ejecuta tu mismo el experimento oficial y el analisis, y escribe el informe sin que el asistente lo reescriba, para que puedas explicar cada cifra en la demostracion.
+Recomendacion para el equipo: Ejecuten ustedes mismos la campana oficial y el analisis; que el asistente corra el experimento y reescriba el informe resta autoria al trabajo.
+Recomendacion para el equipo: Agreguen al menos dos articulos indexados con DOI de los ultimos cinco anos.
+
+================================================================================
+BBM - Bueno Troya Erwin Daniel (equipo 9.25 - final 5.31)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Bueno Troya Erwin Daniel
+Equipo: BBM (paralelo B)
+Repositorio revisado: https://github.com/DALBEZ-ROG/AD-PE-U1-BBM
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos de ambos mecanismos, los CSV de eventos y de latencias, el script del experimento, el analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos en orden; el repositorio tiene la estructura minima, README con ejecucion, video y compilacion, y requirements.txt.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes, formularon la hipotesis antes de medir (commit del 19/11) y la usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con un caso de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Protocolo con longitud de 4 bytes antes de cada JSON, nodos con Lamport, 20 intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 4, 0.80 de 0.80. Contrato .proto con los mismos campos, codigo generado con grpcio-tools y las mismas corridas en las mismas condiciones.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones de la maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 4, 0.70 de 0.70. Capturas de los tres integrantes, SHA256SUMS que coincide, trabajo en cuatro dias y video existente en YouTube.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas por mecanismo y tamano con graficos generados por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes del CSV real y muestran un caso concurrente; mi verificacion independiente da 20 de 20 por mecanismo sin violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan en los cinco aspectos, contrastan la hipotesis, proponen el mecanismo para un escenario del PFC, analizan amenazas a la validez y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 19 paginas y sin referencias sin resolver, pero la propia declaracion dice que Claude corrigio el README, la bitacora, la caratula y el informe con los resultados y la discusion, asi que la redaccion no es del todo propia.
+6.1 Referencias, aportes y declaracion de IA: nivel 2, 0.50 de 1.00. Las referencias existen y coinciden con Crossref, pero solo una es un articulo indexado (Niswar 2024); el resto son RFC, documentacion y un capitulo de libro. La tabla de aportes enlaza los commits y la declaracion de IA esta completa.
+Nota del equipo: 370/4 x 10/100 = 9.25 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 2. Hiciste 7 commits los dias 20 y 22; tus cuatro commits de codigo (cerca de 300 lineas) los subiste en el mismo minuto, 13:22 del 20/11.
+A2 Amplitud (10 %): nivel 2. Trabajaste solo en sockets TCP (protocolo, nodo y cliente de medicion), capturas, el enlace del video y un cambio de una linea en el informe.
+A3 Complejidad (20 %): nivel 3. El protocolo con longitud prefijada y el nodo TCP servidor y cliente con Lamport son tecnicos.
+A4 Importancia (25 %): nivel 3. Sin el transporte TCP no habria comparacion; el video publicado en YouTube es tuyo.
+A5 Tabla de aportes (10 %): nivel 4. La tabla de aportes enlaza tus commits y coincide con ellos.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 235/4 = 58.75 de 85 puntos, que en escala de 10 es 6.91.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.25 + 0.40 x 6.91 = 8.31.
+Penalizacion del equipo: -3.0 por tres o mas indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: ejecucion y redaccion por el asistente: la declaracion dice que Claude Code corrio el experimento oficial, corrigio el codigo de todo el proyecto y la hipotesis, y corrigio el informe con los resultados y la discusion.
+Indicio 2: commits masivos: Dariem Benites subio el 20/11 entre las 15:46 y las 16:01 siete commits con cerca de 1600 lineas, todo el analisis, los datos y el informe completo.
+Indicio 3: subida en bloque: Erwin Bueno subio sus cuatro commits de codigo TCP en el mismo minuto (13:22 del 20/11).
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 5.31 sobre 10.
+Recomendacion personal: Sube tu codigo a medida que avanzas, en commits separados en el tiempo; cuatro commits en el mismo minuto no muestran tu proceso de trabajo.
+Recomendacion para el equipo: Ejecuten ustedes mismos la campana oficial y el analisis; que el asistente corra el experimento y reescriba el informe resta autoria al trabajo.
+Recomendacion para el equipo: Agreguen al menos dos articulos indexados con DOI de los ultimos cinco anos.
+
+================================================================================
+BBM - Mendoza Villarroel Elian Jossue (equipo 9.25 - final 5.31)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Mendoza Villarroel Elian Jossue
+Equipo: BBM (paralelo B)
+Repositorio revisado: https://github.com/DALBEZ-ROG/AD-PE-U1-BBM
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos de ambos mecanismos, los CSV de eventos y de latencias, el script del experimento, el analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos en orden; el repositorio tiene la estructura minima, README con ejecucion, video y compilacion, y requirements.txt.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes, formularon la hipotesis antes de medir (commit del 19/11) y la usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con un caso de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Protocolo con longitud de 4 bytes antes de cada JSON, nodos con Lamport, 20 intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 4, 0.80 de 0.80. Contrato .proto con los mismos campos, codigo generado con grpcio-tools y las mismas corridas en las mismas condiciones.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones de la maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 4, 0.70 de 0.70. Capturas de los tres integrantes, SHA256SUMS que coincide, trabajo en cuatro dias y video existente en YouTube.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas por mecanismo y tamano con graficos generados por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes del CSV real y muestran un caso concurrente; mi verificacion independiente da 20 de 20 por mecanismo sin violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan en los cinco aspectos, contrastan la hipotesis, proponen el mecanismo para un escenario del PFC, analizan amenazas a la validez y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 19 paginas y sin referencias sin resolver, pero la propia declaracion dice que Claude corrigio el README, la bitacora, la caratula y el informe con los resultados y la discusion, asi que la redaccion no es del todo propia.
+6.1 Referencias, aportes y declaracion de IA: nivel 2, 0.50 de 1.00. Las referencias existen y coinciden con Crossref, pero solo una es un articulo indexado (Niswar 2024); el resto son RFC, documentacion y un capitulo de libro. La tabla de aportes enlaza los commits y la declaracion de IA esta completa.
+Nota del equipo: 370/4 x 10/100 = 9.25 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 2. Hiciste 8 commits los dias 19 y 20, con cerca de 300 lineas.
+A2 Amplitud (10 %): nivel 2. Trabajaste en el contrato .proto, el script de generacion, el nodo gRPC con Lamport, la medicion de latencia gRPC, tus capturas y la bitacora.
+A3 Complejidad (20 %): nivel 3. El nodo gRPC con servidor, envios y reloj de Lamport es tecnico.
+A4 Importancia (25 %): nivel 3. Sin la implementacion gRPC no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 4. La tabla de aportes enlaza tus commits y coincide con ellos.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 235/4 = 58.75 de 85 puntos, que en escala de 10 es 6.91.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.25 + 0.40 x 6.91 = 8.31.
+Penalizacion del equipo: -3.0 por tres o mas indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: ejecucion y redaccion por el asistente: la declaracion dice que Claude Code corrio el experimento oficial, corrigio el codigo de todo el proyecto y la hipotesis, y corrigio el informe con los resultados y la discusion.
+Indicio 2: commits masivos: Dariem Benites subio el 20/11 entre las 15:46 y las 16:01 siete commits con cerca de 1600 lineas, todo el analisis, los datos y el informe completo.
+Indicio 3: subida en bloque: Erwin Bueno subio sus cuatro commits de codigo TCP en el mismo minuto (13:22 del 20/11).
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 5.31 sobre 10.
+Recomendacion personal: Participa tambien en el analisis o en el informe; tu aporte quedo concentrado en dos dias y en una sola parte.
+Recomendacion para el equipo: Ejecuten ustedes mismos la campana oficial y el analisis; que el asistente corra el experimento y reescriba el informe resta autoria al trabajo.
+Recomendacion para el equipo: Agreguen al menos dos articulos indexados con DOI de los ultimos cinco anos.
+
+================================================================================
+CLQR - Castro Coello Mario Sebastian (equipo 9.28 - final 7.83)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Castro Coello Mario Sebastian
+Equipo: CLQR (paralelo B)
+Repositorio revisado: https://github.com/reyshadow0/isr701-pe-u1
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los nodos (tres en el escenario principal y un cuarto adicional), ambos mecanismos, los CSV, el script de analisis y la verificacion de Lamport con convergencia.
+1.2 Documento y repositorio completos: nivel 3, 0.53 de 0.70. El informe y el repositorio estan completos, pero el README conserva el enlace de plantilla "https://youtu.be/" con la nota "reemplazar con el enlace final del grupo".
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican los mecanismos con fuentes y plantean las hipotesis H1 a H4 con criterio de decision, que luego usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con ejemplos de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor TCP con validacion JSON y acuses, nodos con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 4, 0.80 de 0.80. Contrato .proto, codigo generado y las mismas corridas en las mismas condiciones que TCP.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo completo con 78 corridas, dos tamanos, prueba concurrente y condiciones de la maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 2, 0.35 de 0.70. SHA256SUMS coincide y trabajaron cinco dias, pero no hay video y Luis Quintero no aparece en ninguna captura.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas y figuras generadas por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y analizan convergencia; mi verificacion independiente sobre 234 archivos (20400 pares) no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 3, 0.60 de 0.80. La discusion contrasta las hipotesis, analiza amenazas y concluye con cifras, pero no propone el mecanismo para un escenario concreto del PFC.
+5.1 Documento LaTeX: nivel 4, 1.00 de 1.00. El documento compila con 19 paginas, sin desbordes ni referencias sin resolver, y la redaccion es clara.
+6.1 Referencias, aportes y declaracion de IA: nivel 4, 1.00 de 1.00. Seis referencias reales con DOI verificado, varias indexadas y recientes; tabla de aportes con enlaces a los commits y declaracion de IA detallada por integrante.
+Nota del equipo: 371/4 x 10/100 = 9.28 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 18 commits con las identidades reyshadow0 y "Mario Sebastian Castro Coello" los dias 18, 20 y 22, con cerca de 1500 lineas.
+A2 Amplitud (10 %): nivel 4. Trabajaste en la estructura, el reloj de Lamport y sus pruebas, la hipotesis, el analisis, la corrida oficial, los resultados, la discusion, las referencias y la tabla de aportes.
+A3 Complejidad (20 %): nivel 3. El analisis estadistico es exigente, pero declaraste que Claude escribio analizar.py.
+A4 Importancia (25 %): nivel 4. Sin la corrida oficial y el analisis no habria resultados.
+A5 Tabla de aportes (10 %): nivel 4. La tabla de aportes enlaza tus commits y coincide con ellos.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 320/4 = 80.00 de 85 puntos, que en escala de 10 es 9.41.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.28 + 0.40 x 9.41 = 9.33.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: codigo generado por el asistente: la declaracion de Mario Castro dice que Claude escribio analysis/analizar.py, reviso y corrigio el reloj de Lamport y armo el esqueleto del repositorio.
+Indicio 2: trabajo concentrado: los datos oficiales, el analisis, los resultados, la discusion, las conclusiones, las referencias y la tabla de aportes entraron el 22/11 entre las 11:38 y las 13:31 en commits de Mario Castro.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 7.83 sobre 10.
+Recomendacion personal: Escribe tu mismo el script de analisis y distribuye la redaccion en varios dias; casi todo el informe entro en dos horas del ultimo dia.
+Recomendacion para el equipo: Graben y publiquen el video y reemplacen el enlace de plantilla del README.
+Recomendacion para el equipo: Agreguen a la discusion el mecanismo que proponen para un escenario concreto de su PFC.
+
+================================================================================
+CLQR - Rivas Piloso Dayver Yahir (equipo 9.28 - final 8.07)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Rivas Piloso Dayver Yahir
+Equipo: CLQR (paralelo B)
+Repositorio revisado: https://github.com/reyshadow0/isr701-pe-u1
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los nodos (tres en el escenario principal y un cuarto adicional), ambos mecanismos, los CSV, el script de analisis y la verificacion de Lamport con convergencia.
+1.2 Documento y repositorio completos: nivel 3, 0.53 de 0.70. El informe y el repositorio estan completos, pero el README conserva el enlace de plantilla "https://youtu.be/" con la nota "reemplazar con el enlace final del grupo".
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican los mecanismos con fuentes y plantean las hipotesis H1 a H4 con criterio de decision, que luego usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con ejemplos de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor TCP con validacion JSON y acuses, nodos con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 4, 0.80 de 0.80. Contrato .proto, codigo generado y las mismas corridas en las mismas condiciones que TCP.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo completo con 78 corridas, dos tamanos, prueba concurrente y condiciones de la maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 2, 0.35 de 0.70. SHA256SUMS coincide y trabajaron cinco dias, pero no hay video y Luis Quintero no aparece en ninguna captura.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas y figuras generadas por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y analizan convergencia; mi verificacion independiente sobre 234 archivos (20400 pares) no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 3, 0.60 de 0.80. La discusion contrasta las hipotesis, analiza amenazas y concluye con cifras, pero no propone el mecanismo para un escenario concreto del PFC.
+5.1 Documento LaTeX: nivel 4, 1.00 de 1.00. El documento compila con 19 paginas, sin desbordes ni referencias sin resolver, y la redaccion es clara.
+6.1 Referencias, aportes y declaracion de IA: nivel 4, 1.00 de 1.00. Seis referencias reales con DOI verificado, varias indexadas y recientes; tabla de aportes con enlaces a los commits y declaracion de IA detallada por integrante.
+Nota del equipo: 371/4 x 10/100 = 9.28 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 11 commits con las identidades "Dayver Rivas" y "Deyver Rivas" en cuatro dias (18, 20, 21 y 22), con cerca de 1750 lineas.
+A2 Amplitud (10 %): nivel 4. Trabajaste en requirements.txt, el registro de condiciones, el ejecutor del experimento, el verificador de Lamport con convergencia, la logica comun del nodo, las pruebas y tres secciones del informe.
+A3 Complejidad (20 %): nivel 4. El ejecutor del experimento y el verificador con convergencia son partes tecnicas exigentes.
+A4 Importancia (25 %): nivel 4. Sin el ejecutor no habria campana de 78 corridas.
+A5 Tabla de aportes (10 %): nivel 4. La tabla de aportes enlaza tus commits y coincide con ellos.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 340/4 = 85.00 de 85 puntos, que en escala de 10 es 10.00.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.28 + 0.40 x 10.00 = 9.57.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: codigo generado por el asistente: la declaracion de Mario Castro dice que Claude escribio analysis/analizar.py, reviso y corrigio el reloj de Lamport y armo el esqueleto del repositorio.
+Indicio 2: trabajo concentrado: los datos oficiales, el analisis, los resultados, la discusion, las conclusiones, las referencias y la tabla de aportes entraron el 22/11 entre las 11:38 y las 13:31 en commits de Mario Castro.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 8.07 sobre 10.
+Recomendacion personal: Configura un solo nombre en Git para que tus commits queden bajo una sola identidad.
+Recomendacion para el equipo: Graben y publiquen el video y reemplacen el enlace de plantilla del README.
+Recomendacion para el equipo: Agreguen a la discusion el mecanismo que proponen para un escenario concreto de su PFC.
+
+================================================================================
+CLQR - Loor Suarez Steffanny del Rocio (equipo 9.28 - final 7.71)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Loor Suarez Steffanny del Rocio
+Equipo: CLQR (paralelo B)
+Repositorio revisado: https://github.com/reyshadow0/isr701-pe-u1
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los nodos (tres en el escenario principal y un cuarto adicional), ambos mecanismos, los CSV, el script de analisis y la verificacion de Lamport con convergencia.
+1.2 Documento y repositorio completos: nivel 3, 0.53 de 0.70. El informe y el repositorio estan completos, pero el README conserva el enlace de plantilla "https://youtu.be/" con la nota "reemplazar con el enlace final del grupo".
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican los mecanismos con fuentes y plantean las hipotesis H1 a H4 con criterio de decision, que luego usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con ejemplos de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor TCP con validacion JSON y acuses, nodos con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 4, 0.80 de 0.80. Contrato .proto, codigo generado y las mismas corridas en las mismas condiciones que TCP.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo completo con 78 corridas, dos tamanos, prueba concurrente y condiciones de la maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 2, 0.35 de 0.70. SHA256SUMS coincide y trabajaron cinco dias, pero no hay video y Luis Quintero no aparece en ninguna captura.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas y figuras generadas por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y analizan convergencia; mi verificacion independiente sobre 234 archivos (20400 pares) no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 3, 0.60 de 0.80. La discusion contrasta las hipotesis, analiza amenazas y concluye con cifras, pero no propone el mecanismo para un escenario concreto del PFC.
+5.1 Documento LaTeX: nivel 4, 1.00 de 1.00. El documento compila con 19 paginas, sin desbordes ni referencias sin resolver, y la redaccion es clara.
+6.1 Referencias, aportes y declaracion de IA: nivel 4, 1.00 de 1.00. Seis referencias reales con DOI verificado, varias indexadas y recientes; tabla de aportes con enlaces a los commits y declaracion de IA detallada por integrante.
+Nota del equipo: 371/4 x 10/100 = 9.28 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 3. Hiciste 6 commits en cuatro dias (19 al 22), con cerca de 600 lineas.
+A2 Amplitud (10 %): nivel 3. Trabajaste en el servidor TCP con validacion JSON y acuses, su integracion con los nodos y Lamport, las mediciones TCP y la seccion de arquitectura con el diagrama TikZ.
+A3 Complejidad (20 %): nivel 4. El servidor TCP y su integracion con los relojes de Lamport son tecnicos.
+A4 Importancia (25 %): nivel 4. Sin el transporte TCP no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 4. La tabla de aportes enlaza tus commits y coincide con ellos.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 310/4 = 77.50 de 85 puntos, que en escala de 10 es 9.12.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.28 + 0.40 x 9.12 = 9.21.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: codigo generado por el asistente: la declaracion de Mario Castro dice que Claude escribio analysis/analizar.py, reviso y corrigio el reloj de Lamport y armo el esqueleto del repositorio.
+Indicio 2: trabajo concentrado: los datos oficiales, el analisis, los resultados, la discusion, las conclusiones, las referencias y la tabla de aportes entraron el 22/11 entre las 11:38 y las 13:31 en commits de Mario Castro.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 7.71 sobre 10.
+Recomendacion personal: Participa tambien en el analisis o la discusion para que tu aporte cubra mas partes del trabajo.
+Recomendacion para el equipo: Graben y publiquen el video y reemplacen el enlace de plantilla del README.
+Recomendacion para el equipo: Agreguen a la discusion el mecanismo que proponen para un escenario concreto de su PFC.
+
+================================================================================
+CLQR - Quintero Rico Luis David (equipo 9.28 - final 6.95)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Quintero Rico Luis David
+Equipo: CLQR (paralelo B)
+Repositorio revisado: https://github.com/reyshadow0/isr701-pe-u1
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los nodos (tres en el escenario principal y un cuarto adicional), ambos mecanismos, los CSV, el script de analisis y la verificacion de Lamport con convergencia.
+1.2 Documento y repositorio completos: nivel 3, 0.53 de 0.70. El informe y el repositorio estan completos, pero el README conserva el enlace de plantilla "https://youtu.be/" con la nota "reemplazar con el enlace final del grupo".
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican los mecanismos con fuentes y plantean las hipotesis H1 a H4 con criterio de decision, que luego usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con ejemplos de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor TCP con validacion JSON y acuses, nodos con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 4, 0.80 de 0.80. Contrato .proto, codigo generado y las mismas corridas en las mismas condiciones que TCP.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo completo con 78 corridas, dos tamanos, prueba concurrente y condiciones de la maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 2, 0.35 de 0.70. SHA256SUMS coincide y trabajaron cinco dias, pero no hay video y Luis Quintero no aparece en ninguna captura.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas y figuras generadas por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y analizan convergencia; mi verificacion independiente sobre 234 archivos (20400 pares) no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 3, 0.60 de 0.80. La discusion contrasta las hipotesis, analiza amenazas y concluye con cifras, pero no propone el mecanismo para un escenario concreto del PFC.
+5.1 Documento LaTeX: nivel 4, 1.00 de 1.00. El documento compila con 19 paginas, sin desbordes ni referencias sin resolver, y la redaccion es clara.
+6.1 Referencias, aportes y declaracion de IA: nivel 4, 1.00 de 1.00. Seis referencias reales con DOI verificado, varias indexadas y recientes; tabla de aportes con enlaces a los commits y declaracion de IA detallada por integrante.
+Nota del equipo: 371/4 x 10/100 = 9.28 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 2. Hiciste 5 commits los dias 19 y 22, con cerca de 290 lineas; tres son significativos (comunicacion gRPC basica, integracion con NodoComun y documentacion gRPC).
+A2 Amplitud (10 %): nivel 3. Trabajaste en el contrato y la implementacion gRPC, su documentacion y tu conclusion individual.
+A3 Complejidad (20 %): nivel 3. La comunicacion gRPC entre nodos es tecnica.
+A4 Importancia (25 %): nivel 3. Sin la implementacion gRPC no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 4. La tabla de aportes enlaza tus commits y coincide con ellos.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 245/4 = 61.25 de 85 puntos, que en escala de 10 es 7.21.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.28 + 0.40 x 7.21 = 8.45.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: codigo generado por el asistente: la declaracion de Mario Castro dice que Claude escribio analysis/analizar.py, reviso y corrigio el reloj de Lamport y armo el esqueleto del repositorio.
+Indicio 2: trabajo concentrado: los datos oficiales, el analisis, los resultados, la discusion, las conclusiones, las referencias y la tabla de aportes entraron el 22/11 entre las 11:38 y las 13:31 en commits de Mario Castro.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 6.95 sobre 10.
+Recomendacion personal: Toma tu captura de ejecucion en tu equipo, porque eres el unico integrante sin una, y trabaja en mas de dos dias.
+Recomendacion para el equipo: Graben y publiquen el video y reemplacen el enlace de plantilla del README.
+Recomendacion para el equipo: Agreguen a la discusion el mecanismo que proponen para un escenario concreto de su PFC.
+
+================================================================================
+CMSZ - Mendoza Bermello Angello Agustin (equipo 8.93 - final 9.24)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Mendoza Bermello Angello Agustin
+Equipo: CMSZ (paralelo B)
+Repositorio revisado: https://github.com/jcedenoi4/GA-SUM-02
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV, el protocolo experimental, el analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos, el repositorio la estructura minima y el README la ejecucion, la compilacion y el video.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes y los usan para la hipotesis y para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con pares concurrentes de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor y clientes TCP con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 2, 0.40 de 0.80. gRPC funciona, pero TCP corre como hilos dentro de un solo proceso y gRPC como tres procesos; ustedes lo reconocen, pero son condiciones distintas que impiden una comparacion justa.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo comun con orden rotado, calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 4, 0.70 de 0.70. Capturas de los cuatro integrantes, SHA256SUMS que coincide, trabajo en cuatro dias y video existente en YouTube.
+4.1 Script, metricas y graficos: nivel 3, 0.53 de 0.70. Metricas y graficos generados por el script y las cifras coinciden con mi recalculo, pero el rendimiento de gRPC incluye la llamada de control, lo que lo distorsiona.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y muestran pares concurrentes; mi verificacion independiente sobre 8000 pares no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan con sus datos, contrastan la hipotesis, aplican el resultado a su PFC de pre-sustentaciones, analizan amenazas y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 13 paginas, pero la caratula dice "Facultad FCCDD" y "Asignatura: Sistemas Distribuidos" y hay dos desbordes de linea.
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Las referencias existen y coinciden con Crossref, con articulos indexados; la tabla de aportes enlaza perfiles de GitHub y no los commits; las declaraciones de IA estan completas.
+Nota del equipo: 357/4 x 10/100 = 8.93 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 14 commits los dias 20, 21 y 22, con cerca de 2100 lineas.
+A2 Amplitud (10 %): nivel 4. Trabajaste en el contrato Protobuf, los nodos gRPC con Lamport y RTT, el lanzador de corridas, las capturas, la seccion gRPC, la bitacora, el README y la caratula.
+A3 Complejidad (20 %): nivel 4. Los nodos gRPC y el lanzador del protocolo comun son partes tecnicas exigentes.
+A4 Importancia (25 %): nivel 4. Sin la implementacion gRPC no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 3. La tabla de aportes coincide con tu trabajo, pero enlaza tu perfil y no tus commits.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 330/4 = 82.50 de 85 puntos, que en escala de 10 es 9.71.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 8.93 + 0.40 x 9.71 = 9.24.
+Penalizacion del equipo: ninguna; registre un solo indicio, que no se penaliza: codigo hecho con asistentes: las declaraciones indican que Claude, ChatGPT Codex y DeepSeek apoyaron el codigo de sockets, gRPC, el verificador y el analisis.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 9.24 sobre 10.
+Recomendacion personal: Revisa la caratula antes de entregar: la facultad y la asignatura estan mal escritas.
+Recomendacion para el equipo: Ejecuten ambos mecanismos con la misma arquitectura de procesos para que la comparacion sea justa.
+Recomendacion para el equipo: En la tabla de aportes enlacen los commits de cada integrante y revisen la caratula.
+
+================================================================================
+CMSZ - Sanchez Vera Darwin Joel (equipo 8.93 - final 9.12)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Sanchez Vera Darwin Joel
+Equipo: CMSZ (paralelo B)
+Repositorio revisado: https://github.com/jcedenoi4/GA-SUM-02
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV, el protocolo experimental, el analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos, el repositorio la estructura minima y el README la ejecucion, la compilacion y el video.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes y los usan para la hipotesis y para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con pares concurrentes de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor y clientes TCP con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 2, 0.40 de 0.80. gRPC funciona, pero TCP corre como hilos dentro de un solo proceso y gRPC como tres procesos; ustedes lo reconocen, pero son condiciones distintas que impiden una comparacion justa.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo comun con orden rotado, calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 4, 0.70 de 0.70. Capturas de los cuatro integrantes, SHA256SUMS que coincide, trabajo en cuatro dias y video existente en YouTube.
+4.1 Script, metricas y graficos: nivel 3, 0.53 de 0.70. Metricas y graficos generados por el script y las cifras coinciden con mi recalculo, pero el rendimiento de gRPC incluye la llamada de control, lo que lo distorsiona.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y muestran pares concurrentes; mi verificacion independiente sobre 8000 pares no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan con sus datos, contrastan la hipotesis, aplican el resultado a su PFC de pre-sustentaciones, analizan amenazas y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 13 paginas, pero la caratula dice "Facultad FCCDD" y "Asignatura: Sistemas Distribuidos" y hay dos desbordes de linea.
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Las referencias existen y coinciden con Crossref, con articulos indexados; la tabla de aportes enlaza perfiles de GitHub y no los commits; las declaraciones de IA estan completas.
+Nota del equipo: 357/4 x 10/100 = 8.93 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 10 commits los dias 20, 21 y 22, con cerca de 900 lineas.
+A2 Amplitud (10 %): nivel 3. Trabajaste en el protocolo experimental, el registro de condiciones, las estadisticas, los graficos, los SHA256SUMS, las secciones de protocolo, resultados y amenazas, y el video.
+A3 Complejidad (20 %): nivel 4. El protocolo comun y el analisis estadistico son partes tecnicas exigentes.
+A4 Importancia (25 %): nivel 4. Sin el protocolo y el analisis no habria resultados.
+A5 Tabla de aportes (10 %): nivel 3. La tabla de aportes coincide con tu trabajo, pero enlaza tu perfil y no tus commits.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 320/4 = 80.00 de 85 puntos, que en escala de 10 es 9.41.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 8.93 + 0.40 x 9.41 = 9.12.
+Penalizacion del equipo: ninguna; registre un solo indicio, que no se penaliza: codigo hecho con asistentes: las declaraciones indican que Claude, ChatGPT Codex y DeepSeek apoyaron el codigo de sockets, gRPC, el verificador y el analisis.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 9.12 sobre 10.
+Recomendacion personal: Excluye la llamada de control del calculo del rendimiento de gRPC para que la comparacion sea justa.
+Recomendacion para el equipo: Ejecuten ambos mecanismos con la misma arquitectura de procesos para que la comparacion sea justa.
+Recomendacion para el equipo: En la tabla de aportes enlacen los commits de cada integrante y revisen la caratula.
+
+================================================================================
+CMSZ - Zambrano Trivino Leonel Leonidas (equipo 8.93 - final 8.36)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Zambrano Trivino Leonel Leonidas
+Equipo: CMSZ (paralelo B)
+Repositorio revisado: https://github.com/jcedenoi4/GA-SUM-02
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV, el protocolo experimental, el analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos, el repositorio la estructura minima y el README la ejecucion, la compilacion y el video.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes y los usan para la hipotesis y para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con pares concurrentes de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor y clientes TCP con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 2, 0.40 de 0.80. gRPC funciona, pero TCP corre como hilos dentro de un solo proceso y gRPC como tres procesos; ustedes lo reconocen, pero son condiciones distintas que impiden una comparacion justa.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo comun con orden rotado, calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 4, 0.70 de 0.70. Capturas de los cuatro integrantes, SHA256SUMS que coincide, trabajo en cuatro dias y video existente en YouTube.
+4.1 Script, metricas y graficos: nivel 3, 0.53 de 0.70. Metricas y graficos generados por el script y las cifras coinciden con mi recalculo, pero el rendimiento de gRPC incluye la llamada de control, lo que lo distorsiona.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y muestran pares concurrentes; mi verificacion independiente sobre 8000 pares no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan con sus datos, contrastan la hipotesis, aplican el resultado a su PFC de pre-sustentaciones, analizan amenazas y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 13 paginas, pero la caratula dice "Facultad FCCDD" y "Asignatura: Sistemas Distribuidos" y hay dos desbordes de linea.
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Las referencias existen y coinciden con Crossref, con articulos indexados; la tabla de aportes enlaza perfiles de GitHub y no los commits; las declaraciones de IA estan completas.
+Nota del equipo: 357/4 x 10/100 = 8.93 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 3. Hiciste 7 commits con la identidad leoleo los dias 21 y 22, con cerca de 700 lineas.
+A2 Amplitud (10 %): nivel 3. Trabajaste en el verificador de Lamport, el diagrama de arquitectura, la seccion de Lamport, la integracion del informe y el README.
+A3 Complejidad (20 %): nivel 3. El verificador de Lamport por corrida es tecnico; el resto es documentacion.
+A4 Importancia (25 %): nivel 3. La seccion de Lamport y la integracion del informe son necesarias para la entrega.
+A5 Tabla de aportes (10 %): nivel 3. La tabla de aportes coincide con tu trabajo, pero enlaza tu perfil y no tus commits.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 255/4 = 63.75 de 85 puntos, que en escala de 10 es 7.50.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 8.93 + 0.40 x 7.50 = 8.36.
+Penalizacion del equipo: ninguna; registre un solo indicio, que no se penaliza: codigo hecho con asistentes: las declaraciones indican que Claude, ChatGPT Codex y DeepSeek apoyaron el codigo de sockets, gRPC, el verificador y el analisis.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 8.36 sobre 10.
+Recomendacion personal: Configura tu nombre real en Git y trabaja en mas de dos dias.
+Recomendacion para el equipo: Ejecuten ambos mecanismos con la misma arquitectura de procesos para que la comparacion sea justa.
+Recomendacion para el equipo: En la tabla de aportes enlacen los commits de cada integrante y revisen la caratula.
+
+================================================================================
+CMSZ - Cedeno Intriago Jilmar Jesus (equipo 8.93 - final 8.88)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Cedeno Intriago Jilmar Jesus
+Equipo: CMSZ (paralelo B)
+Repositorio revisado: https://github.com/jcedenoi4/GA-SUM-02
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV, el protocolo experimental, el analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos, el repositorio la estructura minima y el README la ejecucion, la compilacion y el video.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican TCP, Protocol Buffers y HTTP/2 con fuentes y los usan para la hipotesis y para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con pares concurrentes de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor y clientes TCP con Lamport, intercambios y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 2, 0.40 de 0.80. gRPC funciona, pero TCP corre como hilos dentro de un solo proceso y gRPC como tres procesos; ustedes lo reconocen, pero son condiciones distintas que impiden una comparacion justa.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Protocolo comun con orden rotado, calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 4, 0.70 de 0.70. Capturas de los cuatro integrantes, SHA256SUMS que coincide, trabajo en cuatro dias y video existente en YouTube.
+4.1 Script, metricas y graficos: nivel 3, 0.53 de 0.70. Metricas y graficos generados por el script y las cifras coinciden con mi recalculo, pero el rendimiento de gRPC incluye la llamada de control, lo que lo distorsiona.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre todos los mensajes y muestran pares concurrentes; mi verificacion independiente sobre 8000 pares no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan con sus datos, contrastan la hipotesis, aplican el resultado a su PFC de pre-sustentaciones, analizan amenazas y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 13 paginas, pero la caratula dice "Facultad FCCDD" y "Asignatura: Sistemas Distribuidos" y hay dos desbordes de linea.
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Las referencias existen y coinciden con Crossref, con articulos indexados; la tabla de aportes enlaza perfiles de GitHub y no los commits; las declaraciones de IA estan completas.
+Nota del equipo: 357/4 x 10/100 = 8.93 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 3. Hiciste 8 commits con las identidades Jilmar, jcedenoi4 y "Jilmar Jesus Cedeno Intriago" los dias 19 a 22.
+A2 Amplitud (10 %): nivel 3. Trabajaste en los nodos TCP con Lamport, las tandas concurrentes, las evidencias TCP, la seccion TCP y la aplicacion al PFC.
+A3 Complejidad (20 %): nivel 4. La implementacion TCP con relojes de Lamport y la prueba concurrente son tecnicas.
+A4 Importancia (25 %): nivel 4. Sin el transporte TCP no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 3. La tabla de aportes coincide con tu trabajo, pero enlaza tu perfil y no tus commits.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 300/4 = 75.00 de 85 puntos, que en escala de 10 es 8.82.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 8.93 + 0.40 x 8.82 = 8.88.
+Penalizacion del equipo: ninguna; registre un solo indicio, que no se penaliza: codigo hecho con asistentes: las declaraciones indican que Claude, ChatGPT Codex y DeepSeek apoyaron el codigo de sockets, gRPC, el verificador y el analisis.
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 8.88 sobre 10.
+Recomendacion personal: Usa una sola identidad de Git y ejecuta TCP como procesos separados, igual que gRPC.
+Recomendacion para el equipo: Ejecuten ambos mecanismos con la misma arquitectura de procesos para que la comparacion sea justa.
+Recomendacion para el equipo: En la tabla de aportes enlacen los commits de cada integrante y revisen la caratula.
+
+================================================================================
+MPZ - Munoz Vera Melanie Michelle (equipo 9.13 - final 7.86)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Munoz Vera Melanie Michelle
+Equipo: MPZ (paralelo B)
+Repositorio revisado: https://github.com/iMouraad/PE-U1-MPZ
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV de eventos y de latencias, el script de analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos, el repositorio la estructura minima y el README la ejecucion, la compilacion y el enlace del video.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican los mecanismos con fuentes, formularon la hipotesis antes de medir (commit del 17/11) y la usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con ejemplos de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor y cliente TCP con JSON delimitado, nodos con Lamport y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 3, 0.60 de 0.80. gRPC funciona, pero la prueba concurrente de Steven usa 1000 envios por cliente frente a 100 en las otras corridas; lo reconocen, pero es un detalle que afecta la comparacion.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones de cada maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 3, 0.53 de 0.70. SHA256SUMS coincide y trabajaron seis dias, pero la "captura" de Steven es un archivo de texto abierto en el Bloc de notas y el video esta en una carpeta de Google Drive que no pude verificar.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas por mecanismo, tamano y equipo con graficos generados por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre varias series de eventos y muestran casos concurrentes; mi verificacion independiente no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan en los cinco aspectos, contrastan la hipotesis, aplican el resultado al SGIRI de su PFC, analizan amenazas y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 36 paginas, pero es extenso y conserva frases de borrador como "En este avance" y "Esta tabla no atribuye a Melanie...".
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Cinco referencias reales con dos articulos indexados; la tabla de aportes da hashes sin enlaces y la declaracion de Melanie dice "Queda pendiente la revision final del equipo".
+Nota del equipo: 365/4 x 10/100 = 9.13 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 18 commits con las identidades Melanir y "Melanie Michelle Munoz Vera" en cinco dias (17, 18, 19, 21 y 22), con cerca de 3000 lineas.
+A2 Amplitud (10 %): nivel 4. Trabajaste en el analisis estadistico, los graficos, el verificador de Lamport, la arquitectura, las referencias, la integracion del informe y el README.
+A3 Complejidad (20 %): nivel 4. El analisis por equipo y el verificador de Lamport son partes tecnicas exigentes.
+A4 Importancia (25 %): nivel 4. Sin tu analisis y tu integracion no habria informe.
+A5 Tabla de aportes (10 %): nivel 3. La tabla de aportes coincide con tus commits, pero da hashes en lugar de enlaces.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 330/4 = 82.50 de 85 puntos, que en escala de 10 es 9.71.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.13 + 0.40 x 9.71 = 9.36.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: redaccion uniforme con restos de asistente: frases de borrador como "En este avance", "Esta tabla no atribuye a Melanie la implementacion..." y "Queda pendiente la revision final del equipo" en un informe de estilo homogeneo.
+Indicio 2: codigo hecho con asistentes y subido por la web: las declaraciones dicen que Codex y Claude generaron y depuraron los nodos, el contrato y la medicion, y varios archivos de codigo se subieron con "Add files via upload".
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 7.86 sobre 10.
+Recomendacion personal: Revisa tu declaracion de IA antes de entregar: dice "Queda pendiente la revision final del equipo", que es un texto de borrador.
+Recomendacion para el equipo: Revisen el informe y quiten las frases de borrador; un texto mas corto y propio comunica mejor.
+Recomendacion para el equipo: Enlacen los commits en la tabla de aportes y publiquen el video en un enlace directo que se pueda abrir.
+
+================================================================================
+MPZ - Pozo Castillo Steven Fernando (equipo 9.13 - final 7.50)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Pozo Castillo Steven Fernando
+Equipo: MPZ (paralelo B)
+Repositorio revisado: https://github.com/iMouraad/PE-U1-MPZ
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV de eventos y de latencias, el script de analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos, el repositorio la estructura minima y el README la ejecucion, la compilacion y el enlace del video.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican los mecanismos con fuentes, formularon la hipotesis antes de medir (commit del 17/11) y la usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con ejemplos de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor y cliente TCP con JSON delimitado, nodos con Lamport y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 3, 0.60 de 0.80. gRPC funciona, pero la prueba concurrente de Steven usa 1000 envios por cliente frente a 100 en las otras corridas; lo reconocen, pero es un detalle que afecta la comparacion.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones de cada maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 3, 0.53 de 0.70. SHA256SUMS coincide y trabajaron seis dias, pero la "captura" de Steven es un archivo de texto abierto en el Bloc de notas y el video esta en una carpeta de Google Drive que no pude verificar.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas por mecanismo, tamano y equipo con graficos generados por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre varias series de eventos y muestran casos concurrentes; mi verificacion independiente no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan en los cinco aspectos, contrastan la hipotesis, aplican el resultado al SGIRI de su PFC, analizan amenazas y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 36 paginas, pero es extenso y conserva frases de borrador como "En este avance" y "Esta tabla no atribuye a Melanie...".
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Cinco referencias reales con dos articulos indexados; la tabla de aportes da hashes sin enlaces y la declaracion de Melanie dice "Queda pendiente la revision final del equipo".
+Nota del equipo: 365/4 x 10/100 = 9.13 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 3. Hiciste 7 commits en seis dias distintos (17 al 22), con cerca de 600 lineas.
+A2 Amplitud (10 %): nivel 3. Trabajaste en el contrato Protobuf, los nodos gRPC con Lamport, la medicion de latencia y la prueba concurrente.
+A3 Complejidad (20 %): nivel 4. Los nodos gRPC con Lamport y la prueba concurrente son tecnicos.
+A4 Importancia (25 %): nivel 4. Sin la implementacion gRPC no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 3. La tabla de aportes coincide con tus commits, pero da hashes en lugar de enlaces.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 300/4 = 75.00 de 85 puntos, que en escala de 10 es 8.82.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.13 + 0.40 x 8.82 = 9.00.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: redaccion uniforme con restos de asistente: frases de borrador como "En este avance", "Esta tabla no atribuye a Melanie la implementacion..." y "Queda pendiente la revision final del equipo" en un informe de estilo homogeneo.
+Indicio 2: codigo hecho con asistentes y subido por la web: las declaraciones dicen que Codex y Claude generaron y depuraron los nodos, el contrato y la medicion, y varios archivos de codigo se subieron con "Add files via upload".
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 7.50 sobre 10.
+Recomendacion personal: Toma una captura real de la ejecucion en tu terminal, con usuario y fecha visibles, y usa el mismo numero de envios que el resto del protocolo.
+Recomendacion para el equipo: Revisen el informe y quiten las frases de borrador; un texto mas corto y propio comunica mejor.
+Recomendacion para el equipo: Enlacen los commits en la tabla de aportes y publiquen el video en un enlace directo que se pueda abrir.
+
+================================================================================
+MPZ - Zambrano Yong Angel Daniel (equipo 9.13 - final 7.86)
+================================================================================
+GA-SUM-01 / PE-U1 - Practica Experimental de la Unidad 1: comunicacion entre procesos con sockets TCP y gRPC
+Estudiante: Zambrano Yong Angel Daniel
+Equipo: MPZ (paralelo B)
+Repositorio revisado: https://github.com/iMouraad/PE-U1-MPZ
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaracion: no tengo registro de la demostracion en clase, por eso no califique esa parte de la evidencia 3.4 ni el criterio A6 Demostracion; el aporte individual se calcula sobre los otros cinco criterios (85 puntos) y se lleva a escala de 10.
+Aclaracion: no ejecute el codigo del repositorio; recalcule todas las metricas y la verificacion de Lamport con un script propio a partir de los CSV del repositorio y comprobe los SHA256SUMS.
+
+PARTE 1. NOTA DEL EQUIPO
+1.1 Componentes implementados: nivel 4, 0.80 de 0.80. Estan los tres nodos, ambos mecanismos, los CSV de eventos y de latencias, el script de analisis y la verificacion de Lamport.
+1.2 Documento y repositorio completos: nivel 4, 0.70 de 0.70. El informe tiene los apartados pedidos, el repositorio la estructura minima y el README la ejecucion, la compilacion y el enlace del video.
+2.1 Sockets, RPC y gRPC: nivel 4, 0.80 de 0.80. Explican los mecanismos con fuentes, formularon la hipotesis antes de medir (commit del 17/11) y la usan para explicar los resultados.
+2.2 Relojes logicos de Lamport: nivel 4, 0.70 de 0.70. Explican la regla, la relacion sucedio-antes y el limite con eventos concurrentes con ejemplos de sus datos.
+3.1 Implementacion con sockets TCP: nivel 4, 0.80 de 0.80. Servidor y cliente TCP con JSON delimitado, nodos con Lamport y mediciones; recalcule las estadisticas desde los CSV y coinciden.
+3.2 Implementacion con gRPC: nivel 3, 0.60 de 0.80. gRPC funciona, pero la prueba concurrente de Steven usa 1000 envios por cliente frente a 100 en las otras corridas; lo reconocen, pero es un detalle que afecta la comparacion.
+3.3 Protocolo experimental ejecutado: nivel 4, 0.70 de 0.70. Calentamiento, repeticiones, dos tamanos, prueba concurrente y condiciones de cada maquina registradas.
+3.4 Evidencias de autoria y reproducibilidad: nivel 3, 0.53 de 0.70. SHA256SUMS coincide y trabajaron seis dias, pero la "captura" de Steven es un archivo de texto abierto en el Bloc de notas y el video esta en una carpeta de Google Drive que no pude verificar.
+4.1 Script, metricas y graficos: nivel 4, 0.70 de 0.70. Metricas por mecanismo, tamano y equipo con graficos generados por el script; recalcule las cifras desde los CSV y coinciden.
+4.2 Verificacion del reloj de Lamport: nivel 4, 0.50 de 0.50. Comprueban la desigualdad sobre varias series de eventos y muestran casos concurrentes; mi verificacion independiente no encontro violaciones.
+4.3 Discusion y conclusiones: nivel 4, 0.80 de 0.80. Comparan en los cinco aspectos, contrastan la hipotesis, aplican el resultado al SGIRI de su PFC, analizan amenazas y concluyen con cifras.
+5.1 Documento LaTeX: nivel 3, 0.75 de 1.00. El documento compila con 36 paginas, pero es extenso y conserva frases de borrador como "En este avance" y "Esta tabla no atribuye a Melanie...".
+6.1 Referencias, aportes y declaracion de IA: nivel 3, 0.75 de 1.00. Cinco referencias reales con dos articulos indexados; la tabla de aportes da hashes sin enlaces y la declaracion de Melanie dice "Queda pendiente la revision final del equipo".
+Nota del equipo: 365/4 x 10/100 = 9.13 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+A1 Cantidad (20 %): nivel 4. Hiciste 32 commits con la identidad iMouraad los dias 17, 18, 19 y 22.
+A2 Amplitud (10 %): nivel 4. Trabajaste en el servidor y cliente TCP, los nodos con Lamport, la medicion de sockets, tu sesion de mediciones del 22/11, los hashes, la aplicacion al SGIRI y la bitacora.
+A3 Complejidad (20 %): nivel 4. Los nodos TCP con Lamport y la medicion de latencia son tecnicos.
+A4 Importancia (25 %): nivel 4. Sin el transporte TCP no habria comparacion.
+A5 Tabla de aportes (10 %): nivel 3. La tabla de aportes coincide con tus commits, pero da hashes en lugar de enlaces.
+A6 Demostracion (15 %): no calificado, sin registro de la demostracion.
+Nota de tu aporte individual: 330/4 = 82.50 de 85 puntos, que en escala de 10 es 9.71.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0.60 x 9.13 + 0.40 x 9.71 = 9.36.
+Penalizacion del equipo: -1.5 por dos indicios de uso de IA generativa o de autoria no propia.
+Indicio 1: redaccion uniforme con restos de asistente: frases de borrador como "En este avance", "Esta tabla no atribuye a Melanie la implementacion..." y "Queda pendiente la revision final del equipo" en un informe de estilo homogeneo.
+Indicio 2: codigo hecho con asistentes y subido por la web: las declaraciones dicen que Codex y Claude generaron y depuraron los nodos, el contrato y la medicion, y varios archivos de codigo se subieron con "Add files via upload".
+Criterios de piso: no se activo ninguno; el PDF del SGA tiene una pagina con la URL en una linea, el repositorio es publico, el PDF se regenera al compilar, todo se subio antes del cierre y todas las referencias con DOI existen y coinciden con la obra citada.
+Nota final: 7.86 sobre 10.
+Recomendacion personal: Sube tu codigo con git desde tu equipo y no con "Add files via upload", para que el historial muestre como avanzaste.
+Recomendacion para el equipo: Revisen el informe y quiten las frases de borrador; un texto mas corto y propio comunica mejor.
+Recomendacion para el equipo: Enlacen los commits en la tabla de aportes y publiquen el video en un enlace directo que se pueda abrir.
+
+================================================================================
+OBSERVACIONES PARA EL DOCENTE (no copiar a los estudiantes)
+Actividad: GA-SUM-01 / PE-U1 (en el SGA figura como GA-SUM-02 - PE-U1), paralelo B, cinco equipos, 17 estudiantes.
+Entregas: carpeta Entregas\GA-PE-01  - SUM\B; cierre aplicado: domingo 22/11/2026 23:55. Solo ALM tiene contenido posterior al cierre.
+Criterios de piso registrados, sin descuento (usted decide): ALM P1, el texto visible del PDF del SGA tiene un signo de interrogacion invertido en la URL ("http" + signo + "s://github.com/jloors13/..."); el enlace clicable funciona. ALM P4, el commit de Jordan con el analisis comparativo y el informe integrado (6825588) es de las 23:54, pero la fusion del PR 15 en main es de las 23:56 y el enlace del video de las 00:02 del 23/11. Al cierre, main (f3121a5) no tenia main.tex, ni analisis comparativo, ni SHA256SUMS. Califique el estado de las 23:56; si usted aplica P4 estricto, el equipo ALM tiene CERO.
+Resto de criterios de piso: los cinco PDF del SGA son de una pagina, los cinco repositorios son publicos, los cinco informes se regeneran al compilar y todos los DOI existen y coinciden con Crossref.
+Compilacion: ALM no compila siguiendo su README (desde informe/), porque las rutas son relativas a la raiz; compila desde la raiz (pdflatex informe/main.tex, biber main), 22 paginas. BBM 19, CLQR 19, CMSZ 13 (2 desbordes), MPZ 36 paginas; ninguno con referencias sin resolver.
+Reproducibilidad: no ejecute el codigo de los estudiantes; recalcule con un script propio todas las tablas desde los CSV y coinciden en los cinco equipos. SHA256SUMS: BBM, CLQR, CMSZ y MPZ coinciden; ALM coincide solo con fin de linea CRLF (artefacto de Windows, no manipulacion). Lamport: verificacion independiente sin violaciones en los cinco equipos.
+Demostracion en clase: no tengo su registro; exclui de 3.4 la parte de la demostracion y del aporte el criterio A6 (15 %), y reescale el aporte sobre 85 puntos. Si un sistema fallo en la demostracion, D3 debe quedar en 0; si un integrante no supo explicar su codigo, su aporte individual es 0. Indiqueme esos casos y recalculo.
+Videos: BBM (YouTube, subido por Erwin Bueno) y CMSZ (YouTube, subido por Darwin Sanchez) existen; MPZ es una carpeta de Google Drive que no pude abrir; CLQR no tiene video (enlace de plantilla); ALM solo agrego el enlace a las 00:02 del 23/11.
+Penalizaciones por indicios de IA: ALM -1.5, BBM -3.0, CLQR -1.5, CMSZ 0 (un solo indicio), MPZ -1.5. Todos los estudiantes tienen su declaracion de IA, por lo que no aplique el -0.3.
+Decision pendiente 1 (BBM, -3.0): la propia declaracion dice que Claude Code corrio el experimento oficial y los scripts en el equipo de Dariem, corrigio todo el codigo y la hipotesis, y corrigio el informe con resultados y discusion; ademas hay commits masivos (Dariem, 7 commits y 1600 lineas en 15 minutos) y Erwin subio sus 4 commits de codigo en el mismo minuto. Es el mejor informe del paralelo en contenido (equipo 9.25), pero con autoria del asistente declarada. Si usted considera la concentracion de commits como un solo indicio, el descuento baja a -1.5 (finales: Dariem 7.81, Erwin 6.81, Elian 6.81).
+Decision pendiente 2 (ALM): el segundo indicio (la declaracion de Washington limita Claude a comandos de Git, ortografia y plantillas, pero sus 27 commits tienen formato de asistente de codigo) es una inferencia de estilo, no una prueba. Si no lo acepta, ALM queda sin penalizacion (finales: Washington 7.44, Jordan 7.85, Cesar 6.97). Conviene preguntarlo en la demostracion.
+Decision pendiente 3 (ALM, 3.2 en nivel 2): el informe dice que ambos mecanismos se midieron en el mismo equipo, pero los CSV de TCP los subio Jordan el 20/11 y los de gRPC Cesar el 21/11 desde su maquina. Si en la demostracion muestran que se midio en la misma maquina, 3.2 sube a nivel 4 (+0.40 en la nota del equipo).
+Decision pendiente 4 (MPZ): frases de borrador del asistente en el informe ("En este avance", "Esta tabla no atribuye a Melanie...", "Queda pendiente la revision final del equipo") y codigo subido con "Add files via upload". Lo trate como dos indicios (-1.5).
+Regla de 3 commits significativos: todos la cumplen. Los casos mas justos son Luis Quintero (CLQR: comunicacion gRPC basica, integracion con NodoComun y documentacion gRPC) y Cesar Macias (ALM: cliente gRPC, CSV y pruebas, y seccion del informe).
+Identidades Git unificadas: BBM DALBEZ-ROG y "Dariem Alberto Benites Perez" = Dariem, Elianmen123 = Elian, Troyano2004 = Erwin; CLQR reyshadow0 = Mario Castro, "Deyver Rivas" = Dayver; CMSZ leoleo = Leonel Zambrano, Jilmar/jcedenoi4 = Jilmar Cedeno; MPZ iMouraad = Angel Zambrano, Melanir = Melanie Munoz; ALM Washinton-Apunte, jloors13, CesarMacias007.
+Caratula CMSZ: el PDF del SGA y el informe dicen "Facultad FCCDD" y "Asignatura: Sistemas Distribuidos"; lo refleje en 5.1, no es criterio de piso.
