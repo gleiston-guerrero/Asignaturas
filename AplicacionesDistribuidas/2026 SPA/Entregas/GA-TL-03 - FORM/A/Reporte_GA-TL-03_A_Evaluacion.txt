@@ -1,0 +1,979 @@
+CGLS — Krhiz Alexander Coronel Gomez (equipo 8,82 · final 5,14)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Krhiz Alexander Coronel Gomez
+Equipo y escenario: CGLS · SSDC, Sistema de Selección Docente y Convocatorias (base: entrega 1 de Johnst2000/ta-pfc-e1-ssdc-distribuido)
+Repositorio revisado: https://github.com/Danxxx777/GA-TL-02-FORM- (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene siete páginas: una vista general y los componentes internos de los seis microservicios, con leyenda y trazabilidad de cada canal a su RNF.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los seis servicios tienen una responsabilidad escrita y su base privada, sin bases compartidas.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la única entrada para web y móvil con limitación, autenticación y enrutamiento, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los diecisiete canales están clasificados (azul síncrono, morado asíncrono) y los eventos tienen nombre y versión, como convocatorias.convocatoria_publicada.v1.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. Cada canal se justifica con un RNF de E1, pero no comparan con alternativas como gRPC o Kafka y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna RF-01 a RF-13 y comprueba que no queden requisitos ni servicios sin asignar; RF-12 y RF-13 son requisitos nuevos que el equipo agregó.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. Están el .drawio, la exportación y el bosquejo fechado, pero el documento se titula «Borrador de integración», no incluye el diagrama, no tiene referencias y el diagrama llegó en tres commits del mismo minuto.
+Suma: 7,50 de 8,5; nota del equipo = 7,50 / 8,5 x 10 = 8,82 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 3 commits propios con 1800 líneas de .drawio y la exportación en PDF.
+A2 Tiempo invertido y continuidad (15 %): nivel 0. Tus tres commits son del 28 de noviembre a las 22:57, en el mismo minuto.
+A3 Complejidad técnica (20 %): nivel 4. Subiste el diagrama de siete páginas con la vista general y los componentes de los seis microservicios.
+A4 Importancia para la entrega (30 %): nivel 4. El diagrama es el producto principal del taller y sostiene C1 a C4.
+A5 Autoría verificable (10 %): nivel 1. El .drawio fue generado por código y llegó completo en un mismo minuto, sin versiones intermedias.
+Nota de tu aporte individual = 7,13 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,82 + 0.40 x 7,13 = 8,14.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El archivo c4-nivel3-ssdc.drawio no se dibujó en draw.io: tiene la cabecera que escribe Python (<?xml version='1.0' encoding='utf-8'?>), identificadores escritos a mano (header-line, idp, web) y coordenadas con dieciséis decimales.
+2) La declaración solo reconoce Codex para estilo, redacción y unificación de versiones, y no cubre la generación del diagrama.
+3) Commits en bloque: todo el diagrama de siete páginas entró en tres commits del 28 de noviembre a las 22:57, y Diego hizo cuatro commits con el mismo mensaje.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejo fechado del 27/11.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,14 - 3,00 = 5,14 sobre 10.
+Recomendaciones:
+Personal: Dibuja en draw.io y sube tu avance por partes: un archivo generado que llega en un minuto no muestra cómo lo diseñaste.
+Equipo: Conviertan el borrador en el documento de la guía: con el diagrama como figura, la justificación y referencias IEEE verificables.
+Equipo: Propongan valores concretos para el límite de solicitudes del Gateway y comparen cada mecanismo con una alternativa descartada.
+
+CGLS — Diego Jose Giraldo Cagua (equipo 8,82 · final 4,79)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Diego Jose Giraldo Cagua
+Equipo y escenario: CGLS · SSDC, Sistema de Selección Docente y Convocatorias (base: entrega 1 de Johnst2000/ta-pfc-e1-ssdc-distribuido)
+Repositorio revisado: https://github.com/Danxxx777/GA-TL-02-FORM- (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene siete páginas: una vista general y los componentes internos de los seis microservicios, con leyenda y trazabilidad de cada canal a su RNF.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los seis servicios tienen una responsabilidad escrita y su base privada, sin bases compartidas.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la única entrada para web y móvil con limitación, autenticación y enrutamiento, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los diecisiete canales están clasificados (azul síncrono, morado asíncrono) y los eventos tienen nombre y versión, como convocatorias.convocatoria_publicada.v1.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. Cada canal se justifica con un RNF de E1, pero no comparan con alternativas como gRPC o Kafka y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna RF-01 a RF-13 y comprueba que no queden requisitos ni servicios sin asignar; RF-12 y RF-13 son requisitos nuevos que el equipo agregó.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. Están el .drawio, la exportación y el bosquejo fechado, pero el documento se titula «Borrador de integración», no incluye el diagrama, no tiene referencias y el diagrama llegó en tres commits del mismo minuto.
+Suma: 7,50 de 8,5; nota del equipo = 7,50 / 8,5 x 10 = 8,82 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 2. 4 commits propios con 42 líneas de LaTeX, 50 de Markdown y los ADR.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Trabajaste el 27 de noviembre entre las 00:44 y las 01:41.
+A3 Complejidad técnica (20 %): nivel 3. Redactaste la tabla de diecisiete canales con su tipo, tecnología y RNF, y los ADR del taller.
+A4 Importancia para la entrega (30 %): nivel 3. La tabla de canales sostiene C4 y C5.
+A5 Autoría verificable (10 %): nivel 2. Tus cuatro commits tienen el mismo mensaje, «Documentar mecanismos de comunicación y ADR del SSDC».
+Nota de tu aporte individual = 6,25 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,82 + 0.40 x 6,25 = 7,79.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El archivo c4-nivel3-ssdc.drawio no se dibujó en draw.io: tiene la cabecera que escribe Python (<?xml version='1.0' encoding='utf-8'?>), identificadores escritos a mano (header-line, idp, web) y coordenadas con dieciséis decimales.
+2) La declaración solo reconoce Codex para estilo, redacción y unificación de versiones, y no cubre la generación del diagrama.
+3) Commits en bloque: todo el diagrama de siete páginas entró en tres commits del 28 de noviembre a las 22:57, y Diego hizo cuatro commits con el mismo mensaje.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejo fechado del 27/11.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,79 - 3,00 = 4,79 sobre 10.
+Recomendaciones:
+Personal: Escribe un mensaje de commit que diga qué cambiaste en cada uno: cuatro mensajes iguales no permiten seguir tu trabajo.
+Equipo: Conviertan el borrador en el documento de la guía: con el diagrama como figura, la justificación y referencias IEEE verificables.
+Equipo: Propongan valores concretos para el límite de solicitudes del Gateway y comparen cada mecanismo con una alternativa descartada.
+
+CGLS — Byron Daniel Loor Mendoza (equipo 8,82 · final 5,24)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Byron Daniel Loor Mendoza
+Equipo y escenario: CGLS · SSDC, Sistema de Selección Docente y Convocatorias (base: entrega 1 de Johnst2000/ta-pfc-e1-ssdc-distribuido)
+Repositorio revisado: https://github.com/Danxxx777/GA-TL-02-FORM- (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene siete páginas: una vista general y los componentes internos de los seis microservicios, con leyenda y trazabilidad de cada canal a su RNF.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los seis servicios tienen una responsabilidad escrita y su base privada, sin bases compartidas.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la única entrada para web y móvil con limitación, autenticación y enrutamiento, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los diecisiete canales están clasificados (azul síncrono, morado asíncrono) y los eventos tienen nombre y versión, como convocatorias.convocatoria_publicada.v1.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. Cada canal se justifica con un RNF de E1, pero no comparan con alternativas como gRPC o Kafka y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna RF-01 a RF-13 y comprueba que no queden requisitos ni servicios sin asignar; RF-12 y RF-13 son requisitos nuevos que el equipo agregó.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. Están el .drawio, la exportación y el bosquejo fechado, pero el documento se titula «Borrador de integración», no incluye el diagrama, no tiene referencias y el diagrama llegó en tres commits del mismo minuto.
+Suma: 7,50 de 8,5; nota del equipo = 7,50 / 8,5 x 10 = 8,82 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 8 commits propios con 68 líneas de LaTeX, 117 de Markdown, la foto del bosquejo y el PDF.
+A2 Tiempo invertido y continuidad (15 %): nivel 4. Trabajaste en cuatro días distintos, del 24 al 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 2. Tu aporte es sobre todo la estructura, la integración del documento y la planificación de la revisión.
+A4 Importancia para la entrega (30 %): nivel 3. Integraste las partes, subiste el bosquejo y compilaste el documento, que quedó como borrador.
+A5 Autoría verificable (10 %): nivel 3. Tu historial es continuo y con mensajes que describen cada cambio.
+Nota de tu aporte individual = 7,38 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,82 + 0.40 x 7,38 = 8,24.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El archivo c4-nivel3-ssdc.drawio no se dibujó en draw.io: tiene la cabecera que escribe Python (<?xml version='1.0' encoding='utf-8'?>), identificadores escritos a mano (header-line, idp, web) y coordenadas con dieciséis decimales.
+2) La declaración solo reconoce Codex para estilo, redacción y unificación de versiones, y no cubre la generación del diagrama.
+3) Commits en bloque: todo el diagrama de siete páginas entró en tres commits del 28 de noviembre a las 22:57, y Diego hizo cuatro commits con el mismo mensaje.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejo fechado del 27/11.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,24 - 3,00 = 5,24 sobre 10.
+Recomendaciones:
+Personal: Como integrador, cierra el documento final: un borrador sin diagrama ni referencias no es la entrega que pide la guía.
+Equipo: Conviertan el borrador en el documento de la guía: con el diagrama como figura, la justificación y referencias IEEE verificables.
+Equipo: Propongan valores concretos para el límite de solicitudes del Gateway y comparen cada mecanismo con una alternativa descartada.
+
+CGLS — John Jairo Silva Triviño (equipo 8,82 · final 4,64)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: John Jairo Silva Triviño
+Equipo y escenario: CGLS · SSDC, Sistema de Selección Docente y Convocatorias (base: entrega 1 de Johnst2000/ta-pfc-e1-ssdc-distribuido)
+Repositorio revisado: https://github.com/Danxxx777/GA-TL-02-FORM- (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene siete páginas: una vista general y los componentes internos de los seis microservicios, con leyenda y trazabilidad de cada canal a su RNF.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los seis servicios tienen una responsabilidad escrita y su base privada, sin bases compartidas.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la única entrada para web y móvil con limitación, autenticación y enrutamiento, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los diecisiete canales están clasificados (azul síncrono, morado asíncrono) y los eventos tienen nombre y versión, como convocatorias.convocatoria_publicada.v1.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. Cada canal se justifica con un RNF de E1, pero no comparan con alternativas como gRPC o Kafka y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna RF-01 a RF-13 y comprueba que no queden requisitos ni servicios sin asignar; RF-12 y RF-13 son requisitos nuevos que el equipo agregó.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. Están el .drawio, la exportación y el bosquejo fechado, pero el documento se titula «Borrador de integración», no incluye el diagrama, no tiene referencias y el diagrama llegó en tres commits del mismo minuto.
+Suma: 7,50 de 8,5; nota del equipo = 7,50 / 8,5 x 10 = 8,82 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 2. 2 commits propios con 86 líneas de la tabla de servicios y el README.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus dos commits son del 26 de noviembre, con una hora de diferencia.
+A3 Complejidad técnica (20 %): nivel 3. Armaste la tabla de servicios con responsabilidad, datos, endpoints y RF de cada servicio.
+A4 Importancia para la entrega (30 %): nivel 3. La tabla de servicios sostiene C6, uno de los criterios de mayor peso.
+A5 Autoría verificable (10 %): nivel 2. Tu tabla llegó completa en un solo commit.
+Nota de tu aporte individual = 5,88 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,82 + 0.40 x 5,88 = 7,64.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El archivo c4-nivel3-ssdc.drawio no se dibujó en draw.io: tiene la cabecera que escribe Python (<?xml version='1.0' encoding='utf-8'?>), identificadores escritos a mano (header-line, idp, web) y coordenadas con dieciséis decimales.
+2) La declaración solo reconoce Codex para estilo, redacción y unificación de versiones, y no cubre la generación del diagrama.
+3) Commits en bloque: todo el diagrama de siete páginas entró en tres commits del 28 de noviembre a las 22:57, y Diego hizo cuatro commits con el mismo mensaje.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejo fechado del 27/11.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,64 - 3,00 = 4,64 sobre 10.
+Recomendaciones:
+Personal: Trabaja en más de una sesión y sube versiones intermedias de tu parte.
+Equipo: Conviertan el borrador en el documento de la guía: con el diagrama como figura, la justificación y referencias IEEE verificables.
+Equipo: Propongan valores concretos para el límite de solicitudes del Gateway y comparen cada mecanismo con una alternativa descartada.
+
+CGMZ — Joseph Alexander Calderon Saltos (equipo 9,26 · final 5,56)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Joseph Alexander Calderon Saltos
+Equipo y escenario: CGMZ · SGRA, Sistema de Gestión de Refuerzos Académicos
+Repositorio revisado: https://github.com/Yukisan-uwo/GA-TL-02-FORM-Taller-Diseno-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene cinco vistas: los canales generales y los componentes internos de los siete microservicios, con leyenda de los cuatro tipos de relación.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen responsabilidad escrita y base PostgreSQL propia, y justifican por qué Refuerzos concentra el ciclo de vida de la solicitud.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway tiene control de tráfico, filtro de acceso y enrutador con la tabla de rutas, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Distinguen REST síncrono y AMQP asíncrono en la leyenda, y la tabla de eventos da publicador, consumidores y contenido de cada uno.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-02, RNF-05 y RNF-06, con outbox, consumo idempotente y reintentos, y descartan Kafka con razones.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna los quince RF y los seis subrequisitos de RF13, y comprueban que cada servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. No hay foto del bosquejo («Pendiente: Bosquejo inicial»), la sección 8 dice «Pendiente: completar esta sección» y las referencias son páginas web sin ninguna fuente académica.
+Suma: 7,88 de 8,5; nota del equipo = 7,88 / 8,5 x 10 = 9,26 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 8 commits propios con 413 líneas de LaTeX y bibliografía.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trabajaste el 25 y el 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 3. Diseñaste los componentes del Gateway, sus rutas y las llamadas síncronas entre servicios.
+A4 Importancia para la entrega (30 %): nivel 3. Tu sección sostiene C3 y parte de C5.
+A5 Autoría verificable (10 %): nivel 3. Subiste tu parte en varios commits con mensajes propios y declaraste ChatGPT para el código LaTeX.
+Nota de tu aporte individual = 7,50 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,26 + 0.40 x 7,50 = 8,56.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El .drawio no se dibujó en draw.io: tiene la cabecera que escribe Python y los identificadores n2, n3, n4 escritos en orden; Roger declara que lo integró con OpenCode.
+2) Las declaraciones reconocen Claude para redactar los componentes internos y la tabla de servicios, y OpenCode para estructurar la comunicación asíncrona: el contenido central no lo produjo el equipo.
+3) El texto tiene el estilo uniforme de un generador, en primera persona del singular en todas las secciones («Integro», «Propongo», «Mantengo»), aunque lo escribieron cuatro personas.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 NO cumple: no hay fotografía del bosquejo inicial; el anexo dice «Pendiente».
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo: contenido redactado con IA y diagrama generado.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,56 - 3,00 = 5,56 sobre 10.
+Recomendaciones:
+Personal: Propón un valor concreto para el límite de solicitudes y explica de dónde sale.
+Equipo: Suban la fotografía del bosquejo a mano con la fecha visible: sin ella la formativa no cumple el contenido mínimo para la PE-U2.
+Equipo: Escriban con sus palabras y declaren el uso de IA todos los integrantes; Mario no tiene declaración.
+
+CGMZ — Roger Steven Garcia Sangoquiza (equipo 9,26 · final 5,81)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Roger Steven Garcia Sangoquiza
+Equipo y escenario: CGMZ · SGRA, Sistema de Gestión de Refuerzos Académicos
+Repositorio revisado: https://github.com/Yukisan-uwo/GA-TL-02-FORM-Taller-Diseno-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene cinco vistas: los canales generales y los componentes internos de los siete microservicios, con leyenda de los cuatro tipos de relación.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen responsabilidad escrita y base PostgreSQL propia, y justifican por qué Refuerzos concentra el ciclo de vida de la solicitud.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway tiene control de tráfico, filtro de acceso y enrutador con la tabla de rutas, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Distinguen REST síncrono y AMQP asíncrono en la leyenda, y la tabla de eventos da publicador, consumidores y contenido de cada uno.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-02, RNF-05 y RNF-06, con outbox, consumo idempotente y reintentos, y descartan Kafka con razones.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna los quince RF y los seis subrequisitos de RF13, y comprueban que cada servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. No hay foto del bosquejo («Pendiente: Bosquejo inicial»), la sección 8 dice «Pendiente: completar esta sección» y las referencias son páginas web sin ninguna fuente académica.
+Suma: 7,88 de 8,5; nota del equipo = 7,88 / 8,5 x 10 = 9,26 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 4. 4 commits propios con 240 líneas de LaTeX, 79 de Markdown y 807 de .drawio.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus cuatro commits son del 28 de noviembre entre las 11:49 y las 12:28.
+A3 Complejidad técnica (20 %): nivel 4. Subiste la comunicación asíncrona con outbox, colas de quórum y reintentos, y el diagrama integrado.
+A4 Importancia para la entrega (30 %): nivel 4. Tu aporte contiene el diagrama y la sección de eventos, que sostienen C1, C4 y C5.
+A5 Autoría verificable (10 %): nivel 1. Declaraste OpenCode para estructurar tu propuesta e integrar el diagrama, y el .drawio está generado por código.
+Nota de tu aporte individual = 8,13 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,26 + 0.40 x 8,13 = 8,81.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El .drawio no se dibujó en draw.io: tiene la cabecera que escribe Python y los identificadores n2, n3, n4 escritos en orden; Roger declara que lo integró con OpenCode.
+2) Las declaraciones reconocen Claude para redactar los componentes internos y la tabla de servicios, y OpenCode para estructurar la comunicación asíncrona: el contenido central no lo produjo el equipo.
+3) El texto tiene el estilo uniforme de un generador, en primera persona del singular en todas las secciones («Integro», «Propongo», «Mantengo»), aunque lo escribieron cuatro personas.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 NO cumple: no hay fotografía del bosquejo inicial; el anexo dice «Pendiente».
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo: contenido redactado con IA y diagrama generado.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,81 - 3,00 = 5,81 sobre 10.
+Recomendaciones:
+Personal: Usa la IA para revisar y no para estructurar tu propuesta: en la PE-U2 tendrás que implementar y defender esa comunicación asíncrona.
+Equipo: Suban la fotografía del bosquejo a mano con la fecha visible: sin ella la formativa no cumple el contenido mínimo para la PE-U2.
+Equipo: Escriban con sus palabras y declaren el uso de IA todos los integrantes; Mario no tiene declaración.
+
+CGMZ — Allison Michelle Mera Jumbo (equipo 9,26 · final 5,76)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Allison Michelle Mera Jumbo
+Equipo y escenario: CGMZ · SGRA, Sistema de Gestión de Refuerzos Académicos
+Repositorio revisado: https://github.com/Yukisan-uwo/GA-TL-02-FORM-Taller-Diseno-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene cinco vistas: los canales generales y los componentes internos de los siete microservicios, con leyenda de los cuatro tipos de relación.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen responsabilidad escrita y base PostgreSQL propia, y justifican por qué Refuerzos concentra el ciclo de vida de la solicitud.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway tiene control de tráfico, filtro de acceso y enrutador con la tabla de rutas, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Distinguen REST síncrono y AMQP asíncrono en la leyenda, y la tabla de eventos da publicador, consumidores y contenido de cada uno.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-02, RNF-05 y RNF-06, con outbox, consumo idempotente y reintentos, y descartan Kafka con razones.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna los quince RF y los seis subrequisitos de RF13, y comprueban que cada servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. No hay foto del bosquejo («Pendiente: Bosquejo inicial»), la sección 8 dice «Pendiente: completar esta sección» y las referencias son páginas web sin ninguna fuente académica.
+Suma: 7,88 de 8,5; nota del equipo = 7,88 / 8,5 x 10 = 9,26 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 4 commits propios con 290 líneas de LaTeX.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trabajaste el 26 y el 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 3. Redactaste los componentes internos de los microservicios y la tabla de servicios con su trazabilidad.
+A4 Importancia para la entrega (30 %): nivel 4. La tabla de servicios y la verificación de trazabilidad sostienen C6.
+A5 Autoría verificable (10 %): nivel 2. Declaraste Claude para redactar esas dos secciones.
+Nota de tu aporte individual = 8,00 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,26 + 0.40 x 8,00 = 8,76.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El .drawio no se dibujó en draw.io: tiene la cabecera que escribe Python y los identificadores n2, n3, n4 escritos en orden; Roger declara que lo integró con OpenCode.
+2) Las declaraciones reconocen Claude para redactar los componentes internos y la tabla de servicios, y OpenCode para estructurar la comunicación asíncrona: el contenido central no lo produjo el equipo.
+3) El texto tiene el estilo uniforme de un generador, en primera persona del singular en todas las secciones («Integro», «Propongo», «Mantengo»), aunque lo escribieron cuatro personas.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 NO cumple: no hay fotografía del bosquejo inicial; el anexo dice «Pendiente».
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo: contenido redactado con IA y diagrama generado.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,76 - 3,00 = 5,76 sobre 10.
+Recomendaciones:
+Personal: Reescribe con tus palabras la tabla de servicios hasta poder explicar cada asignación sin apoyo.
+Equipo: Suban la fotografía del bosquejo a mano con la fecha visible: sin ella la formativa no cumple el contenido mínimo para la PE-U2.
+Equipo: Escriban con sus palabras y declaren el uso de IA todos los integrantes; Mario no tiene declaración.
+
+CGMZ — Luis Mario Zambrano Parraga (equipo 9,26 · final 5,16)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Luis Mario Zambrano Parraga
+Equipo y escenario: CGMZ · SGRA, Sistema de Gestión de Refuerzos Académicos
+Repositorio revisado: https://github.com/Yukisan-uwo/GA-TL-02-FORM-Taller-Diseno-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene cinco vistas: los canales generales y los componentes internos de los siete microservicios, con leyenda de los cuatro tipos de relación.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen responsabilidad escrita y base PostgreSQL propia, y justifican por qué Refuerzos concentra el ciclo de vida de la solicitud.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway tiene control de tráfico, filtro de acceso y enrutador con la tabla de rutas, pero no proponen ningún valor del límite de solicitudes.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Distinguen REST síncrono y AMQP asíncrono en la leyenda, y la tabla de eventos da publicador, consumidores y contenido de cada uno.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-02, RNF-05 y RNF-06, con outbox, consumo idempotente y reintentos, y descartan Kafka con razones.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla asigna los quince RF y los seis subrequisitos de RF13, y comprueban que cada servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. No hay foto del bosquejo («Pendiente: Bosquejo inicial»), la sección 8 dice «Pendiente: completar esta sección» y las referencias son páginas web sin ninguna fuente académica.
+Suma: 7,88 de 8,5; nota del equipo = 7,88 / 8,5 x 10 = 9,26 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 3 commits propios con 264 líneas de LaTeX y la estructura del repositorio.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus tres commits son del 24 de noviembre.
+A3 Complejidad técnica (20 %): nivel 3. Definiste los microservicios y la propiedad de datos del SGRA.
+A4 Importancia para la entrega (30 %): nivel 3. Creaste la estructura que usó el equipo y la sección de microservicios y datos, que sostiene C2.
+A5 Autoría verificable (10 %): nivel 2. No tienes declaración de uso de IA en el documento.
+Nota de tu aporte individual = 6,50 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,26 + 0.40 x 6,50 = 8,16.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) El .drawio no se dibujó en draw.io: tiene la cabecera que escribe Python y los identificadores n2, n3, n4 escritos en orden; Roger declara que lo integró con OpenCode.
+2) Las declaraciones reconocen Claude para redactar los componentes internos y la tabla de servicios, y OpenCode para estructurar la comunicación asíncrona: el contenido central no lo produjo el equipo.
+3) El texto tiene el estilo uniforme de un generador, en primera persona del singular en todas las secciones («Integro», «Propongo», «Mantengo»), aunque lo escribieron cuatro personas.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 NO cumple: no hay fotografía del bosquejo inicial; el anexo dice «Pendiente».
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo: contenido redactado con IA y diagrama generado.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,16 - 3,00 = 5,16 sobre 10.
+Recomendaciones:
+Personal: Agrega tu declaración de uso de IA y sigue trabajando después del primer día: tus commits terminan el 24 de noviembre.
+Equipo: Suban la fotografía del bosquejo a mano con la fecha visible: sin ella la formativa no cumple el contenido mínimo para la PE-U2.
+Equipo: Escriban con sus palabras y declaren el uso de IA todos los integrantes; Mario no tiene declaración.
+
+EHPT — Juliana Romina Emanuel Pino (equipo 8,24 · final 5,64)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Juliana Romina Emanuel Pino
+Equipo y escenario: EHPT · CLAB, sistema de reservas de laboratorios
+Repositorio revisado: https://github.com/JulianaEmanuel/GA-TL-02-FORM-Taller (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene la vista integrada y cuatro vistas de componentes, una por servicio, con leyenda de canales síncronos, asíncronos, locales y SQL.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base PostgreSQL exclusiva.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway valida el JWT, enruta y limita por usuario con respuestas 401, 429 y 503, pero no proponen ningún valor del límite.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los canales distinguen REST síncrono y AMQP asíncrono, y los eventos tienen nombre, como ReservaConfirmada y UsuarioDesactivado.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-03, RNF-06 y RNF-07, pero no comparan con alternativas y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. En el documento de entrega, la tabla deja «Por consolidar» la responsabilidad, los datos y los endpoints de Identidad y Académico y de Información y Avisos.
+C9 Repositorio, documento y autoría: nivel 3, 0,38 de 0,5. El PDF compila, las ocho referencias son IEEE y sus DOI coinciden, y hay bosquejos fechados de tres integrantes, pero el documento se llama «borrador de integración».
+Suma: 7,00 de 8,5; nota del equipo = 7,00 / 8,5 x 10 = 8,24 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 4. 11 commits propios con 290 líneas de LaTeX, 43 de Markdown, 252 de .drawio y tu bosquejo.
+A2 Tiempo invertido y continuidad (15 %): nivel 4. Trabajaste en tres días distintos, del 24 al 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 3. Diseñaste Reservas y Agenda con sus componentes y eventos.
+A4 Importancia para la entrega (30 %): nivel 4. Creaste la estructura, integraste el informe detallado y mantuviste los anexos.
+A5 Autoría verificable (10 %): nivel 3. Tu historial es continuo, pero tu diagrama de Reservas tiene identificadores escritos a mano.
+Nota de tu aporte individual = 9,25 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,24 + 0.40 x 9,25 = 8,64.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: el integrado y el de avisos tienen la cabecera que escribe Python, y los de identidad, laboratorios y reservas tienen identificadores escritos a mano (title, boundary, api, scope).
+2) La declaración, que solo está en los anexos del documento detallado, reconoce ChatGPT para buscar fuentes y Codex para preparar la estructura, y no cubre la generación de los diagramas.
+3) Commits en bloque: Nixon subió su servicio y el diagrama integrado en un solo commit, y Humberto hizo seis commits en el mismo minuto, a las 21:26 del 27 de noviembre.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejos fechados.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,64 - 3,00 = 5,64 sobre 10.
+Recomendaciones:
+Personal: Dibuja tu servicio directamente en draw.io para que el archivo muestre tu propio trabajo.
+Equipo: Completen la tabla de servicios del documento de entrega: dos servicios quedaron «Por consolidar».
+Equipo: Pongan la declaración de uso de IA en el documento que se entrega y no solo en el detallado.
+
+EHPT — Belinda Betzabeth Toaquiza Zambrano (equipo 8,24 · final 5,34)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Belinda Betzabeth Toaquiza Zambrano
+Equipo y escenario: EHPT · CLAB, sistema de reservas de laboratorios
+Repositorio revisado: https://github.com/JulianaEmanuel/GA-TL-02-FORM-Taller (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene la vista integrada y cuatro vistas de componentes, una por servicio, con leyenda de canales síncronos, asíncronos, locales y SQL.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base PostgreSQL exclusiva.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway valida el JWT, enruta y limita por usuario con respuestas 401, 429 y 503, pero no proponen ningún valor del límite.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los canales distinguen REST síncrono y AMQP asíncrono, y los eventos tienen nombre, como ReservaConfirmada y UsuarioDesactivado.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-03, RNF-06 y RNF-07, pero no comparan con alternativas y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. En el documento de entrega, la tabla deja «Por consolidar» la responsabilidad, los datos y los endpoints de Identidad y Académico y de Información y Avisos.
+C9 Repositorio, documento y autoría: nivel 3, 0,38 de 0,5. El PDF compila, las ocho referencias son IEEE y sus DOI coinciden, y hay bosquejos fechados de tres integrantes, pero el documento se llama «borrador de integración».
+Suma: 7,00 de 8,5; nota del equipo = 7,00 / 8,5 x 10 = 8,24 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 4. 4 commits propios con 749 líneas de LaTeX y bibliografía, 347 de Markdown, 224 de .drawio y tu bosquejo.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Tus cuatro commits son del 26 de noviembre entre las 19:46 y las 23:54.
+A3 Complejidad técnica (20 %): nivel 3. Diseñaste Laboratorios y Recursos y redactaste el informe breve con referencias.
+A4 Importancia para la entrega (30 %): nivel 4. Preparaste el informe de entrega y las referencias que sostienen C9.
+A5 Autoría verificable (10 %): nivel 3. Tu bosquejo es del 26/11 y tus commits tienen mensajes propios, pero tu .drawio tiene identificadores escritos a mano.
+Nota de tu aporte individual = 8,50 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,24 + 0.40 x 8,50 = 8,34.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: el integrado y el de avisos tienen la cabecera que escribe Python, y los de identidad, laboratorios y reservas tienen identificadores escritos a mano (title, boundary, api, scope).
+2) La declaración, que solo está en los anexos del documento detallado, reconoce ChatGPT para buscar fuentes y Codex para preparar la estructura, y no cubre la generación de los diagramas.
+3) Commits en bloque: Nixon subió su servicio y el diagrama integrado en un solo commit, y Humberto hizo seis commits en el mismo minuto, a las 21:26 del 27 de noviembre.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejos fechados.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,34 - 3,00 = 5,34 sobre 10.
+Recomendaciones:
+Personal: Trabaja en más de una sesión para que el historial muestre la evolución de tu parte.
+Equipo: Completen la tabla de servicios del documento de entrega: dos servicios quedaron «Por consolidar».
+Equipo: Pongan la declaración de uso de IA en el documento que se entrega y no solo en el detallado.
+
+EHPT — Humberto Aldair Herrera Barco (equipo 8,24 · final 4,44)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Humberto Aldair Herrera Barco
+Equipo y escenario: EHPT · CLAB, sistema de reservas de laboratorios
+Repositorio revisado: https://github.com/JulianaEmanuel/GA-TL-02-FORM-Taller (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene la vista integrada y cuatro vistas de componentes, una por servicio, con leyenda de canales síncronos, asíncronos, locales y SQL.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base PostgreSQL exclusiva.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway valida el JWT, enruta y limita por usuario con respuestas 401, 429 y 503, pero no proponen ningún valor del límite.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los canales distinguen REST síncrono y AMQP asíncrono, y los eventos tienen nombre, como ReservaConfirmada y UsuarioDesactivado.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-03, RNF-06 y RNF-07, pero no comparan con alternativas y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. En el documento de entrega, la tabla deja «Por consolidar» la responsabilidad, los datos y los endpoints de Identidad y Académico y de Información y Avisos.
+C9 Repositorio, documento y autoría: nivel 3, 0,38 de 0,5. El PDF compila, las ocho referencias son IEEE y sus DOI coinciden, y hay bosquejos fechados de tres integrantes, pero el documento se llama «borrador de integración».
+Suma: 7,00 de 8,5; nota del equipo = 7,00 / 8,5 x 10 = 8,24 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 9 commits propios con 197 líneas de LaTeX, 60 de Markdown, 116 de .drawio y tu bosquejo.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus commits son del 27 de noviembre, y seis de ellos tienen la misma hora, 21:26.
+A3 Complejidad técnica (20 %): nivel 3. Diseñaste Identidad y Académico, la sección del Gateway y la comunicación síncrona.
+A4 Importancia para la entrega (30 %): nivel 3. Tus secciones sostienen C3 y parte de C5.
+A5 Autoría verificable (10 %): nivel 1. Seis commits en el mismo minuto y un .drawio con identificadores escritos a mano no muestran cómo construiste tu parte.
+Nota de tu aporte individual = 6,25 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,24 + 0.40 x 6,25 = 7,44.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: el integrado y el de avisos tienen la cabecera que escribe Python, y los de identidad, laboratorios y reservas tienen identificadores escritos a mano (title, boundary, api, scope).
+2) La declaración, que solo está en los anexos del documento detallado, reconoce ChatGPT para buscar fuentes y Codex para preparar la estructura, y no cubre la generación de los diagramas.
+3) Commits en bloque: Nixon subió su servicio y el diagrama integrado en un solo commit, y Humberto hizo seis commits en el mismo minuto, a las 21:26 del 27 de noviembre.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejos fechados.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,44 - 3,00 = 4,44 sobre 10.
+Recomendaciones:
+Personal: Sube tu trabajo a medida que lo haces, no todo junto al final.
+Equipo: Completen la tabla de servicios del documento de entrega: dos servicios quedaron «Por consolidar».
+Equipo: Pongan la declaración de uso de IA en el documento que se entrega y no solo en el detallado.
+
+EHPT — Nixon Antonio Piguave Montaño (equipo 8,24 · final 4,60)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Nixon Antonio Piguave Montaño
+Equipo y escenario: EHPT · CLAB, sistema de reservas de laboratorios
+Repositorio revisado: https://github.com/JulianaEmanuel/GA-TL-02-FORM-Taller (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El .drawio tiene la vista integrada y cuatro vistas de componentes, una por servicio, con leyenda de canales síncronos, asíncronos, locales y SQL.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base PostgreSQL exclusiva.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway valida el JWT, enruta y limita por usuario con respuestas 401, 429 y 503, pero no proponen ningún valor del límite.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. Los canales distinguen REST síncrono y AMQP asíncrono, y los eventos tienen nombre, como ReservaConfirmada y UsuarioDesactivado.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. REST y RabbitMQ se justifican con RNF-01, RNF-03, RNF-06 y RNF-07, pero no comparan con alternativas y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. En el documento de entrega, la tabla deja «Por consolidar» la responsabilidad, los datos y los endpoints de Identidad y Académico y de Información y Avisos.
+C9 Repositorio, documento y autoría: nivel 3, 0,38 de 0,5. El PDF compila, las ocho referencias son IEEE y sus DOI coinciden, y hay bosquejos fechados de tres integrantes, pero el documento se llama «borrador de integración».
+Suma: 7,00 de 8,5; nota del equipo = 7,00 / 8,5 x 10 = 8,24 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 1 commit propio con 147 líneas de LaTeX, 210 de Markdown y 1145 de .drawio.
+A2 Tiempo invertido y continuidad (15 %): nivel 0. Todo tu aporte llegó en un solo commit, el 27 de noviembre a las 20:52.
+A3 Complejidad técnica (20 %): nivel 3. Diseñaste Información y Avisos con sus eventos y contratos.
+A4 Importancia para la entrega (30 %): nivel 4. Integraste el diagrama C4 del equipo, que sostiene C1 y C4.
+A5 Autoría verificable (10 %): nivel 1. Tu diagrama integrado tiene la cabecera que escribe Python y llegó en un solo commit.
+Nota de tu aporte individual = 6,63 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 8,24 + 0.40 x 6,63 = 7,60.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: el integrado y el de avisos tienen la cabecera que escribe Python, y los de identidad, laboratorios y reservas tienen identificadores escritos a mano (title, boundary, api, scope).
+2) La declaración, que solo está en los anexos del documento detallado, reconoce ChatGPT para buscar fuentes y Codex para preparar la estructura, y no cubre la generación de los diagramas.
+3) Commits en bloque: Nixon subió su servicio y el diagrama integrado en un solo commit, y Humberto hizo seis commits en el mismo minuto, a las 21:26 del 27 de noviembre.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con pdflatex, biber y dos pasadas.
+P3 cumple: hay .drawio, exportación, tabla de servicios, tabla de retroalimentación y bosquejos fechados.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,60 - 3,00 = 4,60 sobre 10.
+Recomendaciones:
+Personal: Trabaja en varios commits y haz el bosquejo a mano de tu servicio: tu parte no tiene bosquejo.
+Equipo: Completen la tabla de servicios del documento de entrega: dos servicios quedaron «Por consolidar».
+Equipo: Pongan la declaración de uso de IA en el documento que se entrega y no solo en el detallado.
+
+EJPZ — Luis Jeremy Jaramillo Acosta (equipo 9,71 · final 5,83)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Luis Jeremy Jaramillo Acosta
+Equipo y escenario: EJPZ · Bolsa de Empleos para Graduados UTEQ
+Repositorio revisado: https://github.com/kespanav/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El diagrama descompone los siete microservicios y el Gateway en componentes con tecnología, con leyenda, y una tabla explica cada cambio frente al nivel 2 de E1.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen una responsabilidad única escrita y su base propia, y ADR-003 justifica separar Identidad de Perfiles y crear Reportes y Auditoría.
+C3 API Gateway: nivel 4, 1,00 de 1. Kong es la única entrada para la SPA y la app móvil, con TLS, JWT, RBAC y token bucket de 100 solicitudes por minuto por usuario y 10 inicios de sesión por minuto por IP.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. La leyenda distingue síncrono y asíncrono, y los eventos tienen nombre y clave de enrutamiento.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. gRPC se apoya en el p95 de 0,979 ms medido en la PE-U1 frente a los 300 ms de RNF-01, y RabbitMQ se elige frente a Kafka por el volumen de unas 1000 ofertas al mes.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla de servicios y la matriz RF x servicio comprueban que los diez RF tienen responsable y que todo servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 2, 0,25 de 0,5. Las referencias son IEEE y sus DOI coinciden, pero con el orden del README (biber) las citas quedan sin resolver porque el documento usa backend=bibtex, y todo el repositorio se hizo en dos horas del 27 de noviembre.
+Suma: 8,25 de 8,5; nota del equipo = 8,25 / 8,5 x 10 = 9,71 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 4 commits propios con 62 líneas de LaTeX, 48 de Markdown, 184 de .drawio y sus exportaciones.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus commits son del 27 de noviembre entre las 19:56 y las 20:44.
+A3 Complejidad técnica (20 %): nivel 4. Subiste el diagrama C4 nivel 3 y el ADR-003 sobre la descomposición en siete servicios.
+A4 Importancia para la entrega (30 %): nivel 4. El diagrama es el producto principal del taller y sostiene C1 a C4.
+A5 Autoría verificable (10 %): nivel 1. El .drawio que subiste dice en su cabecera que lo generó un script.
+Nota de tu aporte individual = 7,50 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,71 + 0.40 x 7,50 = 8,83.
+Penalización de integridad del equipo, nivel C (-3,0), por cuatro indicadores objetivos:
+1) El .drawio declara su origen en la propia cabecera: agent="scripts/generar_c4_nivel3.py", un script que no está en el repositorio.
+2) El «bosquejo a mano» no es una foto de papel: es una imagen digital con trazo y letra que imitan la escritura a mano.
+3) Todo el repositorio se construyó en dos horas (19:07 a 21:07 del 27 de noviembre), con mensajes de commit de estilo automático y dos integrantes con el mismo mensaje exacto («docs(latex): tabla de servicios, canales de comunicación, cobertura de RF y referencias IEEE»).
+4) La declaración solo reconoce Claude para el código LaTeX y la búsqueda de fuentes, y no cubre la generación del diagrama ni del bosquejo.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple a medias: el PDF se genera, pero con los comandos del README (biber) las citas quedan sin resolver; solo compila bien con bibtex.
+P3 cumple en forma, con el bosquejo en duda: la imagen no es una fotografía de un bosquejo hecho a mano.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo alto: diagrama generado por script y bosquejo digital.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,83 - 3,00 = 5,83 sobre 10.
+Recomendaciones:
+Personal: Dibuja el diagrama en draw.io: un archivo generado por un script no demuestra que sabes modelar componentes.
+Equipo: Hagan el bosquejo en papel, fotografíenlo con la fecha visible y súbanlo antes del diagrama.
+Equipo: Corrijan el README: el documento usa backend=bibtex, así que la secuencia es pdflatex, bibtex, pdflatex, pdflatex.
+
+EJPZ — Kenny Isaías España Vera (equipo 9,71 · final 4,88)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Kenny Isaías España Vera
+Equipo y escenario: EJPZ · Bolsa de Empleos para Graduados UTEQ
+Repositorio revisado: https://github.com/kespanav/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El diagrama descompone los siete microservicios y el Gateway en componentes con tecnología, con leyenda, y una tabla explica cada cambio frente al nivel 2 de E1.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen una responsabilidad única escrita y su base propia, y ADR-003 justifica separar Identidad de Perfiles y crear Reportes y Auditoría.
+C3 API Gateway: nivel 4, 1,00 de 1. Kong es la única entrada para la SPA y la app móvil, con TLS, JWT, RBAC y token bucket de 100 solicitudes por minuto por usuario y 10 inicios de sesión por minuto por IP.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. La leyenda distingue síncrono y asíncrono, y los eventos tienen nombre y clave de enrutamiento.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. gRPC se apoya en el p95 de 0,979 ms medido en la PE-U1 frente a los 300 ms de RNF-01, y RabbitMQ se elige frente a Kafka por el volumen de unas 1000 ofertas al mes.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla de servicios y la matriz RF x servicio comprueban que los diez RF tienen responsable y que todo servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 2, 0,25 de 0,5. Las referencias son IEEE y sus DOI coinciden, pero con el orden del README (biber) las citas quedan sin resolver porque el documento usa backend=bibtex, y todo el repositorio se hizo en dos horas del 27 de noviembre.
+Suma: 8,25 de 8,5; nota del equipo = 8,25 / 8,5 x 10 = 9,71 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 2. 4 commits propios con 158 líneas de LaTeX y la imagen del bosquejo.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus commits son del 27 de noviembre entre las 19:07 y las 20:25.
+A3 Complejidad técnica (20 %): nivel 2. Creaste el repositorio, subiste el bosquejo y parte de las tablas del documento.
+A4 Importancia para la entrega (30 %): nivel 3. Tus tablas sostienen C5 y C6.
+A5 Autoría verificable (10 %): nivel 1. El bosquejo que subiste es una imagen digital y no una foto de papel, y tu mensaje de commit es idéntico al de Heiner.
+Nota de tu aporte individual = 5,13 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,71 + 0.40 x 5,13 = 7,88.
+Penalización de integridad del equipo, nivel C (-3,0), por cuatro indicadores objetivos:
+1) El .drawio declara su origen en la propia cabecera: agent="scripts/generar_c4_nivel3.py", un script que no está en el repositorio.
+2) El «bosquejo a mano» no es una foto de papel: es una imagen digital con trazo y letra que imitan la escritura a mano.
+3) Todo el repositorio se construyó en dos horas (19:07 a 21:07 del 27 de noviembre), con mensajes de commit de estilo automático y dos integrantes con el mismo mensaje exacto («docs(latex): tabla de servicios, canales de comunicación, cobertura de RF y referencias IEEE»).
+4) La declaración solo reconoce Claude para el código LaTeX y la búsqueda de fuentes, y no cubre la generación del diagrama ni del bosquejo.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple a medias: el PDF se genera, pero con los comandos del README (biber) las citas quedan sin resolver; solo compila bien con bibtex.
+P3 cumple en forma, con el bosquejo en duda: la imagen no es una fotografía de un bosquejo hecho a mano.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo alto: diagrama generado por script y bosquejo digital.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,88 - 3,00 = 4,88 sobre 10.
+Recomendaciones:
+Personal: Explica qué parte del documento redactaste tú: tu commit y el de Heiner tienen el mismo mensaje exacto.
+Equipo: Hagan el bosquejo en papel, fotografíenlo con la fecha visible y súbanlo antes del diagrama.
+Equipo: Corrijan el README: el documento usa backend=bibtex, así que la secuencia es pdflatex, bibtex, pdflatex, pdflatex.
+
+EJPZ — Heiner Ariel Zambrano Ronquillo (equipo 9,71 · final 4,88)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Heiner Ariel Zambrano Ronquillo
+Equipo y escenario: EJPZ · Bolsa de Empleos para Graduados UTEQ
+Repositorio revisado: https://github.com/kespanav/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El diagrama descompone los siete microservicios y el Gateway en componentes con tecnología, con leyenda, y una tabla explica cada cambio frente al nivel 2 de E1.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen una responsabilidad única escrita y su base propia, y ADR-003 justifica separar Identidad de Perfiles y crear Reportes y Auditoría.
+C3 API Gateway: nivel 4, 1,00 de 1. Kong es la única entrada para la SPA y la app móvil, con TLS, JWT, RBAC y token bucket de 100 solicitudes por minuto por usuario y 10 inicios de sesión por minuto por IP.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. La leyenda distingue síncrono y asíncrono, y los eventos tienen nombre y clave de enrutamiento.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. gRPC se apoya en el p95 de 0,979 ms medido en la PE-U1 frente a los 300 ms de RNF-01, y RabbitMQ se elige frente a Kafka por el volumen de unas 1000 ofertas al mes.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla de servicios y la matriz RF x servicio comprueban que los diez RF tienen responsable y que todo servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 2, 0,25 de 0,5. Las referencias son IEEE y sus DOI coinciden, pero con el orden del README (biber) las citas quedan sin resolver porque el documento usa backend=bibtex, y todo el repositorio se hizo en dos horas del 27 de noviembre.
+Suma: 8,25 de 8,5; nota del equipo = 8,25 / 8,5 x 10 = 9,71 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 2. 4 commits propios con 165 líneas de LaTeX, el README y el PDF compilado.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus commits son del 27 de noviembre entre las 20:12 y las 20:36.
+A3 Complejidad técnica (20 %): nivel 2. Subiste tablas del documento, el .gitignore y el README del taller.
+A4 Importancia para la entrega (30 %): nivel 3. Tus tablas sostienen C5 y C6, y el README define cómo compilar.
+A5 Autoría verificable (10 %): nivel 1. Tu mensaje de commit es idéntico al de Kenny y el README que subiste da una secuencia de compilación que no resuelve las citas.
+Nota de tu aporte individual = 5,13 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,71 + 0.40 x 5,13 = 7,88.
+Penalización de integridad del equipo, nivel C (-3,0), por cuatro indicadores objetivos:
+1) El .drawio declara su origen en la propia cabecera: agent="scripts/generar_c4_nivel3.py", un script que no está en el repositorio.
+2) El «bosquejo a mano» no es una foto de papel: es una imagen digital con trazo y letra que imitan la escritura a mano.
+3) Todo el repositorio se construyó en dos horas (19:07 a 21:07 del 27 de noviembre), con mensajes de commit de estilo automático y dos integrantes con el mismo mensaje exacto («docs(latex): tabla de servicios, canales de comunicación, cobertura de RF y referencias IEEE»).
+4) La declaración solo reconoce Claude para el código LaTeX y la búsqueda de fuentes, y no cubre la generación del diagrama ni del bosquejo.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple a medias: el PDF se genera, pero con los comandos del README (biber) las citas quedan sin resolver; solo compila bien con bibtex.
+P3 cumple en forma, con el bosquejo en duda: la imagen no es una fotografía de un bosquejo hecho a mano.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo alto: diagrama generado por script y bosquejo digital.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,88 - 3,00 = 4,88 sobre 10.
+Recomendaciones:
+Personal: Comprueba la compilación desde un clon limpio antes de documentarla en el README.
+Equipo: Hagan el bosquejo en papel, fotografíenlo con la fecha visible y súbanlo antes del diagrama.
+Equipo: Corrijan el README: el documento usa backend=bibtex, así que la secuencia es pdflatex, bibtex, pdflatex, pdflatex.
+
+EJPZ — Luis Alberto Paca Pilataza (equipo 9,71 · final 5,08)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Luis Alberto Paca Pilataza
+Equipo y escenario: EJPZ · Bolsa de Empleos para Graduados UTEQ
+Repositorio revisado: https://github.com/kespanav/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 4, 1,50 de 1,5. El diagrama descompone los siete microservicios y el Gateway en componentes con tecnología, con leyenda, y una tabla explica cada cambio frente al nivel 2 de E1.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los siete servicios tienen una responsabilidad única escrita y su base propia, y ADR-003 justifica separar Identidad de Perfiles y crear Reportes y Auditoría.
+C3 API Gateway: nivel 4, 1,00 de 1. Kong es la única entrada para la SPA y la app móvil, con TLS, JWT, RBAC y token bucket de 100 solicitudes por minuto por usuario y 10 inicios de sesión por minuto por IP.
+C4 Canales sincrónicos y asincrónicos: nivel 4, 1,00 de 1. La leyenda distingue síncrono y asíncrono, y los eventos tienen nombre y clave de enrutamiento.
+C5 Mecanismos justificados: nivel 4, 1,50 de 1,5. gRPC se apoya en el p95 de 0,979 ms medido en la PE-U1 frente a los 300 ms de RNF-01, y RabbitMQ se elige frente a Kafka por el volumen de unas 1000 ofertas al mes.
+C6 Tabla de servicios y cobertura: nivel 4, 1,50 de 1,5. La tabla de servicios y la matriz RF x servicio comprueban que los diez RF tienen responsable y que todo servicio atiende al menos uno.
+C9 Repositorio, documento y autoría: nivel 2, 0,25 de 0,5. Las referencias son IEEE y sus DOI coinciden, pero con el orden del README (biber) las citas quedan sin resolver porque el documento usa backend=bibtex, y todo el repositorio se hizo en dos horas del 27 de noviembre.
+Suma: 8,25 de 8,5; nota del equipo = 8,25 / 8,5 x 10 = 9,71 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 2. 4 commits propios con 52 líneas de LaTeX, 157 de Markdown y el PDF final.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus commits son del 27 de noviembre entre las 20:06 y las 21:07.
+A3 Complejidad técnica (20 %): nivel 3. Redactaste el ADR-004 sobre RabbitMQ y outbox, el ADR-005 sobre Kong y la guía de preparación de la revisión.
+A4 Importancia para la entrega (30 %): nivel 3. Tus ADR sostienen C3 y C5.
+A5 Autoría verificable (10 %): nivel 1. Tus archivos llegaron completos en commits de pocos minutos, dentro de las dos horas en que se armó todo el repositorio.
+Nota de tu aporte individual = 5,63 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 9,71 + 0.40 x 5,63 = 8,08.
+Penalización de integridad del equipo, nivel C (-3,0), por cuatro indicadores objetivos:
+1) El .drawio declara su origen en la propia cabecera: agent="scripts/generar_c4_nivel3.py", un script que no está en el repositorio.
+2) El «bosquejo a mano» no es una foto de papel: es una imagen digital con trazo y letra que imitan la escritura a mano.
+3) Todo el repositorio se construyó en dos horas (19:07 a 21:07 del 27 de noviembre), con mensajes de commit de estilo automático y dos integrantes con el mismo mensaje exacto («docs(latex): tabla de servicios, canales de comunicación, cobertura de RF y referencias IEEE»).
+4) La declaración solo reconoce Claude para el código LaTeX y la búsqueda de fuentes, y no cubre la generación del diagrama ni del bosquejo.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple a medias: el PDF se genera, pero con los comandos del README (biber) las citas quedan sin resolver; solo compila bien con bibtex.
+P3 cumple en forma, con el bosquejo en duda: la imagen no es una fotografía de un bosquejo hecho a mano.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo alto: diagrama generado por script y bosquejo digital.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 8,08 - 3,00 = 5,08 sobre 10.
+Recomendaciones:
+Personal: Prepárate para defender sin apuntes la elección de RabbitMQ frente a Kafka que escribiste en el ADR-004.
+Equipo: Hagan el bosquejo en papel, fotografíenlo con la fecha visible y súbanlo antes del diagrama.
+Equipo: Corrijan el README: el documento usa backend=bibtex, así que la secuencia es pdflatex, bibtex, pdflatex, pdflatex.
+
+GLMR — Eduardo David Reinoso Velez (equipo 7,21 · final 4,78)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Eduardo David Reinoso Velez
+Equipo y escenario: GLMR · RTV, Sistema de Revisión Técnica Vehicular
+Repositorio revisado: https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 3, 1,12 de 1,5. El diagrama descompone los cuatro servicios en componentes, pero la leyenda solo explica la línea punteada y el documento LaTeX no incluye el diagrama.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base privada propia.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la entrada común de web y móvil, con autenticación y token bucket con respuesta 429, pero la tasa y la ráfaga quedan «configurables», sin valor.
+C4 Canales sincrónicos y asincrónicos: nivel 3, 0,75 de 1. Los catorce canales COM están clasificados, pero todos son síncronos: no hay ningún canal asincrónico ni eventos con nombre.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. En 04-comunicaciones-contratos.md descartan gRPC, Kafka y RabbitMQ con razones, pero esa justificación no está en el documento LaTeX y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. La tabla cubre RF-01 a RF-10, pero MS-01 Turnos y Pagos y MS-02 Inspecciones no atienden ningún RF numerado, lo que la guía señala como diseño incompleto.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. El documento LaTeX tiene dos páginas sin diagrama ni referencias, y los bosquejos no muestran la fecha.
+Suma: 6,12 de 8,5; nota del equipo = 6,12 / 8,5 x 10 = 7,21 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 4. 7 commits propios con 130 líneas de LaTeX, el informe, el archivo de referencia del PFC y 05-consistencia-resiliencia.md.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trabajaste el 25 y el 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 3. Redactaste los escenarios de fallo y el análisis de consistencia entre servicios.
+A4 Importancia para la entrega (30 %): nivel 4. Armaste el informe LaTeX y sincronizaste los documentos del equipo.
+A5 Autoría verificable (10 %): nivel 2. Declaraste Claude para estructurar el documento y redactar el borrador de consistencia.
+Nota de tu aporte individual = 8,63 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 7,21 + 0.40 x 8,63 = 7,78.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: tienen una cabecera XML que la aplicación no escribe e identificadores escritos a mano (title, sub, staff, gateway).
+2) La declaración reconoce que Eduardo usó Claude para estructurar el documento y redactar el borrador de 05-consistencia-resiliencia.md.
+3) Solo Eduardo declara el uso de IA; Bryan, Carlos y Kevin no tienen declaración, aunque los diagramas fueron generados.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple a medias: hay tres bosquejos a mano, pero ninguno muestra la fecha.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,78 - 3,00 = 4,78 sobre 10.
+Recomendaciones:
+Personal: Reescribe con tus palabras el análisis de consistencia: es el tema que más te preguntarán en la PE-U2.
+Equipo: Lleven al documento LaTeX el diagrama, la justificación de los mecanismos y referencias IEEE: hoy están solo en los Markdown.
+Equipo: Asignen un RF a Turnos y Pagos y a Inspecciones o justifiquen su existencia con un requisito del PFC.
+
+GLMR — Kevin Leonel Garcia Bazurto (equipo 7,21 · final 4,23)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Kevin Leonel Garcia Bazurto
+Equipo y escenario: GLMR · RTV, Sistema de Revisión Técnica Vehicular
+Repositorio revisado: https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 3, 1,12 de 1,5. El diagrama descompone los cuatro servicios en componentes, pero la leyenda solo explica la línea punteada y el documento LaTeX no incluye el diagrama.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base privada propia.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la entrada común de web y móvil, con autenticación y token bucket con respuesta 429, pero la tasa y la ráfaga quedan «configurables», sin valor.
+C4 Canales sincrónicos y asincrónicos: nivel 3, 0,75 de 1. Los catorce canales COM están clasificados, pero todos son síncronos: no hay ningún canal asincrónico ni eventos con nombre.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. En 04-comunicaciones-contratos.md descartan gRPC, Kafka y RabbitMQ con razones, pero esa justificación no está en el documento LaTeX y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. La tabla cubre RF-01 a RF-10, pero MS-01 Turnos y Pagos y MS-02 Inspecciones no atienden ningún RF numerado, lo que la guía señala como diseño incompleto.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. El documento LaTeX tiene dos páginas sin diagrama ni referencias, y los bosquejos no muestran la fecha.
+Suma: 6,12 de 8,5; nota del equipo = 6,12 / 8,5 x 10 = 7,21 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 6 commits propios desde la cuenta yaser-uwu con 239 líneas de Markdown.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trabajaste el 24 y el 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 3. Redactaste la propuesta del API Gateway, la matriz de comunicación y el manejo de claves.
+A4 Importancia para la entrega (30 %): nivel 3. Tus documentos sostienen C3 y C5.
+A5 Autoría verificable (10 %): nivel 2. Tu cuenta de GitHub (YASER SX) no muestra tu nombre; la atribuyo a ti porque es la única que no corresponde a los otros tres integrantes.
+Nota de tu aporte individual = 7,25 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 7,21 + 0.40 x 7,25 = 7,23.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: tienen una cabecera XML que la aplicación no escribe e identificadores escritos a mano (title, sub, staff, gateway).
+2) La declaración reconoce que Eduardo usó Claude para estructurar el documento y redactar el borrador de 05-consistencia-resiliencia.md.
+3) Solo Eduardo declara el uso de IA; Bryan, Carlos y Kevin no tienen declaración, aunque los diagramas fueron generados.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple a medias: hay tres bosquejos a mano, pero ninguno muestra la fecha.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,23 - 3,00 = 4,23 sobre 10.
+Recomendaciones:
+Personal: Configura tu nombre real en Git (git config user.name) para que tu aporte se identifique sin dudas.
+Equipo: Lleven al documento LaTeX el diagrama, la justificación de los mecanismos y referencias IEEE: hoy están solo en los Markdown.
+Equipo: Asignen un RF a Turnos y Pagos y a Inspecciones o justifiquen su existencia con un requisito del PFC.
+
+GLMR — Bryan Humberto Lombeida Escaleras (equipo 7,21 · final 3,88)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Bryan Humberto Lombeida Escaleras
+Equipo y escenario: GLMR · RTV, Sistema de Revisión Técnica Vehicular
+Repositorio revisado: https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 3, 1,12 de 1,5. El diagrama descompone los cuatro servicios en componentes, pero la leyenda solo explica la línea punteada y el documento LaTeX no incluye el diagrama.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base privada propia.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la entrada común de web y móvil, con autenticación y token bucket con respuesta 429, pero la tasa y la ráfaga quedan «configurables», sin valor.
+C4 Canales sincrónicos y asincrónicos: nivel 3, 0,75 de 1. Los catorce canales COM están clasificados, pero todos son síncronos: no hay ningún canal asincrónico ni eventos con nombre.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. En 04-comunicaciones-contratos.md descartan gRPC, Kafka y RabbitMQ con razones, pero esa justificación no está en el documento LaTeX y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. La tabla cubre RF-01 a RF-10, pero MS-01 Turnos y Pagos y MS-02 Inspecciones no atienden ningún RF numerado, lo que la guía señala como diseño incompleto.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. El documento LaTeX tiene dos páginas sin diagrama ni referencias, y los bosquejos no muestran la fecha.
+Suma: 6,12 de 8,5; nota del equipo = 6,12 / 8,5 x 10 = 7,21 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 2. 3 commits propios con 143 líneas de Markdown y la estructura del repositorio.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trabajaste el 23, el 24 y el 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 2. Documentaste el dominio y los microservicios del RTV y actualizaste la propiedad de datos.
+A4 Importancia para la entrega (30 %): nivel 3. Tus documentos sostienen C2 y C6.
+A5 Autoría verificable (10 %): nivel 3. Tus commits tienen mensajes propios y están repartidos en el tiempo.
+Nota de tu aporte individual = 6,38 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 7,21 + 0.40 x 6,38 = 6,88.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: tienen una cabecera XML que la aplicación no escribe e identificadores escritos a mano (title, sub, staff, gateway).
+2) La declaración reconoce que Eduardo usó Claude para estructurar el documento y redactar el borrador de 05-consistencia-resiliencia.md.
+3) Solo Eduardo declara el uso de IA; Bryan, Carlos y Kevin no tienen declaración, aunque los diagramas fueron generados.
+Total de penalizaciones: -3,00.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple a medias: hay tres bosquejos a mano, pero ninguno muestra la fecha.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 6,88 - 3,00 = 3,88 sobre 10.
+Recomendaciones:
+Personal: Agrega tu declaración de uso de IA, aunque sea para decir que no usaste ninguna herramienta.
+Equipo: Lleven al documento LaTeX el diagrama, la justificación de los mecanismos y referencias IEEE: hoy están solo en los Markdown.
+Equipo: Asignen un RF a Turnos y Pagos y a Inspecciones o justifiquen su existencia con un requisito del PFC.
+
+GLMR — Carlos Alexander Manotoa Alava (equipo 7,21 · final 2,78)
+GA-TL-03 — FORM · Taller de diseño de la arquitectura de microservicios del PFC · Aplicaciones Distribuidas (ISR-701) · SPA 2026–2027
+Estudiante: Carlos Alexander Manotoa Alava
+Equipo y escenario: GLMR · RTV, Sistema de Revisión Técnica Vehicular
+Repositorio revisado: https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC (clonado el 1 de diciembre de 2026)
+Nota individual = 0.60 x nota del equipo + 0.40 x nota de tu aporte individual (encuadre).
+Aclaración: la revisión de diseño con el docente no se hizo en clase en el paralelo A, así que excluí C7 (revisión de diseño) y C8 (retroalimentación y ADR), y la nota del equipo se calcula sobre 8,5 puntos y se reescala a 10.
+Aclaración: es una actividad formativa; esta nota es orientativa y te dice qué tan preparado llegas a la PE-U2 y a la TA-PFC-E2.
+
+PARTE 1. NOTA DEL EQUIPO
+C1 Diagrama C4 nivel 3: nivel 3, 1,12 de 1,5. El diagrama descompone los cuatro servicios en componentes, pero la leyenda solo explica la línea punteada y el documento LaTeX no incluye el diagrama.
+C2 SRP y base de datos propia: nivel 4, 1,50 de 1,5. Los cuatro servicios tienen responsabilidad clara y base privada propia.
+C3 API Gateway: nivel 3, 0,75 de 1. El Gateway es la entrada común de web y móvil, con autenticación y token bucket con respuesta 429, pero la tasa y la ráfaga quedan «configurables», sin valor.
+C4 Canales sincrónicos y asincrónicos: nivel 3, 0,75 de 1. Los catorce canales COM están clasificados, pero todos son síncronos: no hay ningún canal asincrónico ni eventos con nombre.
+C5 Mecanismos justificados: nivel 3, 1,12 de 1,5. En 04-comunicaciones-contratos.md descartan gRPC, Kafka y RabbitMQ con razones, pero esa justificación no está en el documento LaTeX y no usan las mediciones de la PE-U1.
+C6 Tabla de servicios y cobertura: nivel 2, 0,75 de 1,5. La tabla cubre RF-01 a RF-10, pero MS-01 Turnos y Pagos y MS-02 Inspecciones no atienden ningún RF numerado, lo que la guía señala como diseño incompleto.
+C9 Repositorio, documento y autoría: nivel 1, 0,12 de 0,5. El documento LaTeX tiene dos páginas sin diagrama ni referencias, y los bosquejos no muestran la fecha.
+Suma: 6,12 de 8,5; nota del equipo = 6,12 / 8,5 x 10 = 7,21 sobre 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL (historial del repositorio desde el 23 de noviembre)
+A1 Cantidad de trabajo (25 %): nivel 3. 3 commits propios con 737 líneas de .drawio, las exportaciones y los tres bosquejos.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Trabajaste el 26 y el 27 de noviembre.
+A3 Complejidad técnica (20 %): nivel 3. Subiste los diagramas C4 de contenedores y de componentes e integraste los contratos de comunicación.
+A4 Importancia para la entrega (30 %): nivel 4. Los diagramas son el producto principal del taller y sostienen C1 y C4.
+A5 Autoría verificable (10 %): nivel 1. Tus .drawio fueron generados y no tienes declaración de uso de IA.
+Nota de tu aporte individual = 7,38 sobre 10.
+
+PARTE 3. NOTA FINAL
+Nota previa = 0.60 x 7,21 + 0.40 x 7,38 = 7,28.
+Penalización de integridad del equipo, nivel C (-3,0), por tres indicadores objetivos:
+1) Los .drawio no se dibujaron en draw.io: tienen una cabecera XML que la aplicación no escribe e identificadores escritos a mano (title, sub, staff, gateway).
+2) La declaración reconoce que Eduardo usó Claude para estructurar el documento y redactar el borrador de 05-consistencia-resiliencia.md.
+3) Solo Eduardo declara el uso de IA; Bryan, Carlos y Kevin no tienen declaración, aunque los diagramas fueron generados.
+Penalización individual de integridad, nivel B (-1,5): no tienes declaración de uso de IA y tus diagramas tienen marcas de archivo generado (cabecera que draw.io no escribe e identificadores escritos a mano).
+Total de penalizaciones: -4,50.
+Criterios de piso (registrados, sin descontar de la nota):
+P1 cumple: PDF de una página con la URL completa en una sola línea.
+P2 cumple: el PDF compila desde un clon limpio con las dos pasadas de pdflatex del README.
+P3 cumple a medias: hay tres bosquejos a mano, pero ninguno muestra la fecha.
+P4 no aplica: la revisión de diseño no se hizo en clase.
+P5 queda registrado como riesgo por los indicadores de integridad descritos.
+P6 cumple: los cuatro integrantes tienen commits propios.
+Nota final = 7,28 - 4,50 = 2,78 sobre 10.
+Recomendaciones:
+Personal: Dibuja tus diagramas en draw.io y pon fecha a tus bosquejos.
+Equipo: Lleven al documento LaTeX el diagrama, la justificación de los mecanismos y referencias IEEE: hoy están solo en los Markdown.
+Equipo: Asignen un RF a Turnos y Pagos y a Inspecciones o justifiquen su existencia con un requisito del PFC.
+
+======================================================================
+OBSERVACIONES PARA EL DOCENTE — GA-TL-03 FORM, paralelo A (5 equipos, 20 estudiantes)
+Fuente: PDF del SGA en Entregas\GA-TL-03 - FORM\A (las carátulas dicen GA-TL-02, pero el código del taller en el SGA es GA-TL-03).
+Rúbrica: GA-TL-03_Guia_Rubrica.tex, C1–C9; nota = Σ(nivel × peso / 4).
+Decisión aplicada, igual que en el paralelo B: C7 y C8 excluidos porque los cinco equipos declaran que no hubo revisión de diseño en clase; base 8,5 reescalada a 10. P4 no se aplica.
+Fórmula individual: 0,60 × equipo + 0,40 × aporte (A1 25 %, A2 15 %, A3 20 %, A4 30 %, A5 10 %).
+Penalizaciones: nivel C (−3,0) a los cinco equipos por 3 o más indicadores; nivel B individual (−1,5) solo a Carlos Manotoa (diagramas generados sin ninguna declaración de IA), con el mismo criterio que en el B.
+Plazo: todos los commits son anteriores al cierre del 28/11 a las 23:55.
+
+Verificación técnica
+- Los cinco repositorios son públicos y los cinco PDF del SGA tienen una página con la URL en una sola línea.
+- Compilación desde clon limpio: CGLS 4 p., CGMZ 21 p. (biber), EHPT 3 p. (biber), EJPZ 8 p. (con biber, como dice el README, quedan 10 citas sin resolver; con bibtex, que es el backend que declara el .tex, compila bien), GLMR 2 p.
+- DOI verificados en Crossref (1/12/2026), todos coinciden: EHPT 10.1109/TSE.2023.3287297, 10.1109/ACCESS.2024.3365079, 10.1145/3691620.3695504, 10.1109/ACCESS.2024.3406500, 10.1007/978-3-031-70797-1_22; EJPZ 10.1109/ACCESS.2023.3305687, 10.1016/j.cosrev.2021.100415, 10.1016/j.jss.2021.111014, 10.24425/ijet.2024.149562, 10.14778/3484224.3484232, 10.3390/app12126242, 10.1016/j.jss.2021.111061, 10.1109/MS.2022.3166266, 10.1109/ACCESS.2023.3287654. CGLS y GLMR no tienen bibliografía; CGMZ solo cita páginas web.
+
+Procedencia de los .drawio
+- Ninguno de los diagramas principales tiene los identificadores aleatorios que genera draw.io.
+- CGLS: cabecera de Python y coordenadas con 16 decimales. CGMZ: cabecera de Python, ids n2, n3… (declarado: OpenCode). EHPT: integrado y avisos con cabecera de Python; identidad y laboratorios guardados con la extensión de VS Code (host="65bd71144e") pero con ids escritos a mano. EJPZ: agent="scripts/generar_c4_nivel3.py". GLMR: cabecera XML que draw.io no escribe e ids escritos a mano.
+
+Bosquejos
+- CGLS: a mano, 27/11, coherente con el diagrama del 28/11.
+- CGMZ: no hay (P3 no cumple).
+- EHPT: Juliana 27/11, Belinda 26/11 y Humberto 27/11 a mano; Nixon sin bosquejo.
+- EJPZ: imagen digital con letra que imita la escritura a mano (no es una foto de papel), subida 6 minutos antes del diagrama.
+- GLMR: tres fotos a mano sin fecha visible.
+
+Identidades
+- GLMR: la cuenta «YASER SX» (yaser-uwu) no muestra nombre; la atribuí a Kevin García por descarte. Conviene confirmarlo con el equipo.
+
+Puntos que debes decidir
+1) P5 (integridad) queda registrado como riesgo en los cinco equipos; el caso más fuerte es EJPZ (diagrama generado por script, bosquejo digital y repositorio armado en dos horas).
+2) CGMZ incumple P3 (no hay bosquejo); GLMR lo cumple a medias (sin fecha visible).
+3) Ningún equipo trabajó en el repositorio del PFC de la entrega 1; los cinco crearon repositorios nuevos.
+4) CGLS agregó dos requisitos nuevos (RF-12 y RF-13) por acuerdo del equipo; los acepté para la cobertura.
+5) Si haces la revisión de diseño más adelante, puedo agregar C7 y C8 y recalcular.
