@@ -1,0 +1,904 @@
+======================================================================
+CHRS — Calderón Saltos Joseph Alexander
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Calderón Saltos Joseph Alexander
+Equipo y proyecto: CHRS, SSDC distribuido (servicio de postulaciones)
+Repositorio revisado: https://github.com/Johnst2000/pfc-ssdc-distribuido (carpeta docs/joseph-calderon/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión 2.0.0, descripción propia del servicio de postulaciones y servidor del gateway.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con parámetros, cuerpos y respuestas 200, 400, 404 y 500; el POST responde 201 con Location y todas las rutas protegidas documentan 401.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Doce esquemas reutilizados con $ref, campos obligatorios, formatos date-time, email, uuid y binary, y 46 respuestas con ejemplos del dominio.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. Esquema bearerAuth con bearerFormat JWT aplicado a las cinco operaciones, cada una con su 401.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Problema (RFC 9457, application/problem+json) en todas las respuestas de error; ProblemaValidacion lo extiende para el 400.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Sustantivos en plural, /api/v1 en todas las rutas, PUT sobre el subrecurso estado, listados paginados con page y size y consultas por {id}.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. El contrato valida sin errores y la captura muestra el reloj del sistema (3/12/2026, 20:00).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con {{baseUrl}} y {{token}}, 46 ejemplos de respuesta exitosa y de error, y entorno exportado con el token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Una página que compila desde un clon limpio, con justificación de recursos, códigos y errores, tabla endpoint-RF, aportes y declaración de IA.
+Nota del trabajo: 10,00 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 3. El contrato, la colección, las cuatro capturas y el informe están en tu carpeta, pero declaras que el contrato es una adaptación del contrato base de Reinoso (fe03462).
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus dos commits están en 16 minutos del 4/12 (16:26 a 16:42).
+A3 Complejidad técnica (20 %): nivel 3. El contrato maneja multipart, RFC 9457 y paginación, aunque la estructura venía del contrato base.
+A4 Importancia para la entrega (30 %): nivel 3. Tu entrega individual está completa y se conserva tal como la subiste.
+A5 Autoría verificable (10 %): nivel 3. Los commits son de tu cuenta, pero el primero sube 3823 líneas de una vez.
+Nota de tu aporte individual: 6,75 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 10,00 + 0,40 x 6,75 = 8,70 / 10.
+Penalización de nivel B (-1,50). Hay dos indicios: todo el trabajo subido en un solo commit de 3823 líneas y una coincidencia del 26,6 % (8-gramas) con el contrato de Reinoso, que usaste como base con ayuda de ChatGPT.
+Nota final: 7,20 / 10.
+Recomendaciones:
+Trabaja el contrato por partes y súbelo en varios commits para que se vea tu proceso.
+Cuando partas de un contrato ajeno, deja en el historial la versión original y tus cambios por separado.
+Antes de la PE-U2, revisa que lo que adaptaste del contrato base coincida con lo que vas a implementar.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+CHRS — Herrera Barco Humberto Aldair
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Herrera Barco Humberto Aldair
+Equipo y proyecto: CHRS, SSDC distribuido (servicio de postulaciones)
+Repositorio revisado: https://github.com/Johnst2000/pfc-ssdc-distribuido (carpeta docs/humberto-herrera/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción que explica el papel del gateway y servidor del docker compose.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con respuestas 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Nueve esquemas con required, formatos int64, int32, date-time, email, uuid y binary, y 36 respuestas con ejemplos del SSDC.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT documentado (RS256, 15 minutos, claims sub y rol) y aplicado a las cinco operaciones con 401.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un solo esquema Problema con application/problem+json y siete respuestas de error reutilizables.
+C6 Reglas de diseño REST: nivel 3, 1,125 de 1,50. Rutas en plural con /api/v1 y verbos correctos, pero el historial es un listado sin paginación; lo justificas porque tiene como máximo cinco etapas.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (4/12/2026, 20:04).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con variables, entorno con token vacío y ejemplos de éxito y de error (201, 404, 409, 422).
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan; justificas cada código con casos concretos (400 frente a 422, 404 en lugar de 403) y la tabla endpoint-RF es precisa.
+Nota del trabajo: 9,63 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completo el contrato, la colección, el entorno, la captura, el informe y el README de tu carpeta.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Ocho commits entre las 18:55 y las 20:34 del 4/12, en una sola tarde.
+A3 Complejidad técnica (20 %): nivel 4. Resolviste la separación 400 y 422, el 404 que oculta recursos ajenos y la identidad tomada del gateway.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es propio y se conserva completo en la versión final.
+A5 Autoría verificable (10 %): nivel 4. Todos los commits son de tu cuenta, con mensajes que describen cada avance.
+Nota de tu aporte individual: 9,25 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,63 + 0,40 x 9,25 = 9,48 / 10.
+No aplico penalizaciones.
+Nota final: 9,48 / 10.
+Recomendaciones:
+Empieza antes del último día: con ocho commits repartidos en varios días tu nota de continuidad sería máxima.
+Pagina también el historial aunque hoy sea corto; el contrato debe resistir que el dominio crezca.
+En la PE-U2 implementa primero el 422 y el 404 que oculta recursos ajenos, que son tus decisiones más finas.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+CHRS — Reinoso Vélez Eduardo David
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Reinoso Vélez Eduardo David
+Equipo y proyecto: CHRS, SSDC distribuido (servicio de postulaciones)
+Repositorio revisado: https://github.com/Johnst2000/pfc-ssdc-distribuido (carpeta docs/eduardo-reinoso/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción extensa con convenciones de seguridad, errores y paginación, y servidor local.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas protegidas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Once esquemas reutilizados, con required, formatos date-time, email, uri, uuid y binary, y ejemplos realistas del SSDC.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT RS256 aplicado a las cinco operaciones, cada una con 401.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Problema (RFC 9457) en todas las respuestas de error mediante seis respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, PUT sobre el subrecurso estado, consultas por {id} y los dos listados paginados con page y size.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores; la captura muestra el reloj (02/12/2026) y el contrato está en tu carpeta.
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Colección con las cinco operaciones, ejemplos de éxito y de error iguales a los del contrato y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan; justificas recursos, cada código y el formato de errores, con tabla endpoint-RF, aportes enlazados y declaración de IA.
+Nota del trabajo: 10,00 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, las capturas y el documento.
+A2 Tiempo invertido y continuidad (15 %): nivel 4. Trabajaste del 1 al 4 de diciembre en tu repositorio individual (nueve commits) y luego integraste la entrega en el PFC.
+A3 Complejidad técnica (20 %): nivel 4. Definiste el formato de errores RFC 9457 y la máquina de estados de la postulación, que después tomaron otros integrantes.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es la base de postulaciones del equipo y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Los commits están en tu cuenta institucional y enlazados desde el documento.
+Nota de tu aporte individual: 10,00 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 10,00 + 0,40 x 10,00 = 10,00 / 10.
+No aplico penalizaciones.
+Nota final: 10,00 / 10.
+Recomendaciones:
+Mantén esta forma de trabajar por etapas en la PE-U2.
+Integra en el repositorio del PFC desde el primer commit, para que todo el historial quede en un solo lugar.
+Revisa con tu equipo que todos usen tu formato de errores y tu paginación en la implementación.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+CHRS — Silva Triviño John Jairo
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Silva Triviño John Jairo
+Equipo y proyecto: CHRS, SSDC distribuido (servicio de postulaciones)
+Repositorio revisado: https://github.com/Johnst2000/pfc-ssdc-distribuido (carpeta docs/john-silva/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción detallada con instrucciones de uso y dos servidores (gateway y servicio directo).
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Once esquemas con required, formatos int64, date-time, email, uri, uuid y binary, y 46 respuestas con ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT aplicado globalmente con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Problema (RFC 9457) en todos los errores mediante ocho respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, PUT sobre estado, consultas por {id} y listados paginados.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (4/12/2026, 18:34).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Colección generada desde el contrato, con ejemplos de éxito y error en las cinco solicitudes y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 2, 0,50 de 1,00. El contenido está completo, pero ga-tl-03.tex no tiene \end{document} y no compila desde un clon limpio; el PDF del repositorio no sale de ese archivo.
+Nota del trabajo: 9,50 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completo el contrato, la colección con su script, las capturas y el documento.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tus seis commits están en 33 minutos del 4/12 (18:52 a 19:25).
+A3 Complejidad técnica (20 %): nivel 4. Separaste 400 y 422, documentaste 429 y 503 y automatizaste la colección con un script.
+A4 Importancia para la entrega (30 %): nivel 3. Tu entrega es completa, pero el documento no se puede regenerar.
+A5 Autoría verificable (10 %): nivel 3. Los commits son de tu cuenta, pero el contrato (774 líneas) y la colección (2765) entran en el mismo minuto.
+Nota de tu aporte individual: 7,88 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,50 + 0,40 x 7,88 = 8,85 / 10.
+No aplico penalizaciones.
+Criterio de piso registrado, sin descontar: P2: el PDF no se genera desde el .tex del repositorio (falta \end{document}).
+Nota final: 8,85 / 10.
+Recomendaciones:
+Compila siempre desde un clon limpio antes de entregar; un PDF que no sale del .tex es un criterio de piso.
+Reparte el trabajo en varias sesiones para que el historial muestre tu proceso.
+Corrige el .tex ahora, antes de la PE-U2.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+CLTZ — Coronel Gómez Khriz Alexander
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Coronel Gómez Khriz Alexander
+Equipo y proyecto: CLTZ, SGRA (servicio de refuerzos)
+Repositorio revisado: https://github.com/khrizzcoronel/GA-TL-03-SUM (carpeta raíz del repositorio), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción del servicio-refuerzos y servidor local.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en las creaciones y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 2, 0,75 de 1,50. Quince esquemas con required y ejemplos, pero sin ningún format (fechas, correos ni identificadores).
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único esquema Error (codigo, mensaje, ruta, fechaHora, detalles) en todas las respuestas de error.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, listado paginado con page y size y operaciones por identificador.
+C7 Validación y exportación: nivel 2, 0,25 de 0,50. El contrato no está en el repositorio del PFC sino en un repositorio aparte, y la captura no muestra el reloj del sistema: la fecha es un texto sobrepuesto con un hash SHA-256.
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Colección con las cinco operaciones, ejemplos de éxito y error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 3, 0,75 de 1,00. Dos páginas completas que compilan, pero la tabla de aportes dice que solo solicitaste la preparación de los entregables a la IA.
+Nota del trabajo: 8,75 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 1. Según tu propio documento, OpenAI Codex preparó el contrato, la colección y el informe; tu aporte fue pedirlos.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tu trabajo está en 36 minutos del 4/12 (22:52 a 23:28).
+A3 Complejidad técnica (20 %): nivel 1. No hay evidencia de decisiones técnicas tuyas en el historial.
+A4 Importancia para la entrega (30 %): nivel 2. La entrega está completa, pero fuera del repositorio del PFC.
+A5 Autoría verificable (10 %): nivel 2. Los commits son de tu cuenta, pero uno solo sube 4005 líneas.
+Nota de tu aporte individual: 3,50 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 8,75 + 0,40 x 3,50 = 6,65 / 10.
+Penalización de nivel B (-1,50). Hay dos indicios: todo el trabajo en un solo commit de 4005 líneas y una captura sin el reloj del sistema, con una fecha y un hash añadidos sobre la imagen.
+Criterio de piso registrado, sin descontar: El trabajo está en un repositorio distinto del PFC; el SGA apunta a ese repositorio.
+Nota final: 5,15 / 10.
+Recomendaciones:
+Usa la IA para consultar y revisar, no para que haga el trabajo; en la PE-U2 tendrás que explicar cada decisión.
+Sube el contrato al repositorio del PFC de tu equipo, en tu carpeta.
+Toma la captura de pantalla completa con el reloj del sistema visible.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+CLTZ — Lombeida Escaleras Bryan Humberto
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Lombeida Escaleras Bryan Humberto
+Equipo y proyecto: CLTZ, SGRA (servicio de refuerzos MS01)
+Repositorio revisado: https://github.com/Yukisan-uwo/PFC-SGRA (carpeta docs/api/bryan-lombeida/semana-06-ga-tl-03-sum/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 3, 0,375 de 0,50. Título, versión y servidor, pero la descripción es muy breve.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el registro y 401 en todas, pero POST /cancelaciones crea un recurso y responde 200 en lugar de 201.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Esquemas con required, formatos int64, date-time, uri y binary, y ejemplos del SGRA.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único ProblemaHttp (RFC 9457) en siete respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 3, 1,125 de 1,50. Recursos en plural, cancelaciones como subrecurso, listado paginado y operaciones por identificador, pero /api/v1 está solo en el servidor.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra la fecha y hora (Fri 4 Dec 01:59).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con 34 ejemplos de éxito y error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan con biber; justificas con fuentes las decisiones, con tabla endpoint-RF, aportes por commit y declaración de IA.
+Nota del trabajo: 9,00 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, las capturas y el informe.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trabajaste en dos sesiones del 4/12 (02:11 y 18:11 a 19:06), con una bitácora.
+A3 Complejidad técnica (20 %): nivel 4. Resolviste la decisión del docente con PATCH y la cancelación como subrecurso.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es propio y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta con mensajes claros y enlazados en el informe.
+Nota de tu aporte individual: 9,63 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,00 + 0,40 x 9,63 = 9,25 / 10.
+No aplico penalizaciones.
+Nota final: 9,25 / 10.
+Recomendaciones:
+Pon /api/v1 en cada ruta del contrato.
+Devuelve 201 con Location cuando un POST crea un subrecurso.
+Amplía la descripción del API con su propósito y sus reglas principales.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+CLTZ — Toaquiza Zambrano Belinda Betzabeth
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Toaquiza Zambrano Belinda Betzabeth
+Equipo y proyecto: CLTZ, SGRA (servicio de refuerzos MS01)
+Repositorio revisado: https://github.com/Yukisan-uwo/PFC-SGRA (carpeta docs/api/belinda-toaquiza/semana-06-ga-tl-03-sum/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 3, 0,375 de 0,50. Título, versión y servidor, pero la descripción es muy breve.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Cinco operaciones con 200, 400, 404 y 500 y 401 en todas, pero ninguno de los tres 201 lleva Location.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Diez esquemas con required, formatos int64, date-time, uri, email y binary, y ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único ProblemaHttp (RFC 9457) en siete respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 3, 1,125 de 1,50. Recursos en plural, cancelaciones y decisiones como subrecursos, listado paginado y consulta por identificador, pero /api/v1 está solo en el servidor.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (4/12/2026, 17:23).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con ejemplos de éxito y error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan con biber, con justificación, tabla endpoint-RF, aportes y declaración de IA.
+Nota del trabajo: 9,00 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 3. Hiciste el contrato, la colección, el entorno, las evidencias y el informe; tu tabla de aportes dice «elaboración asistida» del contrato.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Tres commits en 32 minutos del 4/12 (18:11 a 18:43).
+A3 Complejidad técnica (20 %): nivel 3. Contrato con idempotencia y subrecursos de decisión, sin Location en las creaciones.
+A4 Importancia para la entrega (30 %): nivel 3. Entrega completa que se conserva.
+A5 Autoría verificable (10 %): nivel 3. Commits de tu cuenta, pero el primero sube 3636 líneas de una vez.
+Nota de tu aporte individual: 6,75 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,00 + 0,40 x 6,75 = 8,10 / 10.
+Penalización de nivel B (-1,50). Hay dos indicios: contrato, colección y evidencias subidos en un solo commit de 3636 líneas, y una declaración de IA que solo menciona corregir el YAML y buscar bibliografía, mientras tu tabla de aportes habla de «elaboración asistida» del contrato.
+Nota final: 6,60 / 10.
+Recomendaciones:
+Declara con precisión para qué usaste la IA; si te ayudó a elaborar el contrato, dilo.
+Pon /api/v1 en cada ruta y Location en cada 201.
+Sube el trabajo por partes y en varias sesiones.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+CLTZ — Zambrano Párraga Luis Mario
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Zambrano Párraga Luis Mario
+Equipo y proyecto: CLTZ, SGRA (servicio de refuerzos MS01)
+Repositorio revisado: https://github.com/Yukisan-uwo/PFC-SGRA (carpeta docs/api/mario-zambrano/semana-06-ga-tl-03-sum/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción del microservicio y servidor local.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Cinco operaciones con 200, 400, 404 y 500 y 401 en todas, pero los dos 201 no llevan Location.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Doce esquemas con required, formatos int64, int32, date, date-time, uri, byte y email, y ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único esquema Error (status, codigo, mensaje, timestamp) en seis respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, PATCH para reprogramar, listado paginado y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (2/12/2026, 18:57).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con 32 ejemplos de éxito y error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan con biber, con justificación, tabla endpoint-RF, aportes por commit y declaración de IA.
+Nota del trabajo: 9,50 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, las capturas y el informe.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trabajaste el 2/12 (nueve commits en unas dos horas en tu repositorio, integrados luego al PFC) y el 4/12.
+A3 Complejidad técnica (20 %): nivel 3. Contrato correcto con reprogramación y conflicto de horario, sin Location en las creaciones.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es propio y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta, con el historial completo traído al repositorio del PFC.
+Nota de tu aporte individual: 9,13 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,50 + 0,40 x 9,13 = 9,35 / 10.
+No aplico penalizaciones.
+Nota final: 9,35 / 10.
+Recomendaciones:
+Agrega Location a cada 201.
+Trabaja desde el inicio en el repositorio del PFC para no tener que integrar después.
+Cubre en la PE-U2 el rechazo de solicitudes, que dejaste fuera del alcance.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EGLM — Emanuel Pino Juliana Romina
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Emanuel Pino Juliana Romina
+Equipo y proyecto: EGLM, CLAB (reservas y agenda de laboratorios)
+Repositorio revisado: https://github.com/Danxxx777/clab-pfc-7a (carpeta docs/api/Juliana-Romina-Emanuel-Pino/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 3, 0,375 de 0,50. Título y versión propios, pero la descripción es de una línea y no hay servers.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 2, 0,75 de 1,50. Esquemas con required, pero solo dos formatos (date y uuid) y 25 de 33 respuestas sin ejemplo.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerJwt aplicado a las cinco operaciones, cada una con 401.
+C5 Formato único de errores: nivel 3, 0,75 de 1,00. Un único esquema ErrorApi (codigo, mensaje, alternativas), pero la mayoría de errores no tiene ejemplo.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, PATCH para cancelar, consulta por identificador y listado paginado.
+C7 Validación y exportación: nivel 3, 0,375 de 0,50. Valida sin errores, pero la captura no muestra el reloj del sistema y la página está traducida automáticamente.
+C8 Colección de Postman: nivel 3, 0,75 de 1,00. Cinco solicitudes con variables y entorno con token vacío, pero tres solicitudes no tienen ningún ejemplo de error.
+C9 Documento LaTeX breve: nivel 3, 0,75 de 1,00. Una página que compila, con las cuatro partes, pero la justificación es breve y la tabla de aportes deja a dos compañeros como «Pendiente».
+Nota del trabajo: 8,25 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 3. Hiciste el contrato, la colección, las evidencias y el documento, con menos detalle que tus compañeros.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Cuatro commits en una hora del 4/12 (19:02 a 20:08).
+A3 Complejidad técnica (20 %): nivel 3. Contrato correcto, con idempotencia y conflicto de franja, pero esquemas poco detallados.
+A4 Importancia para la entrega (30 %): nivel 3. Entrega completa que se conserva en la versión final.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta institucional, con mensajes claros.
+Nota de tu aporte individual: 7,38 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 8,25 + 0,40 x 7,38 = 7,90 / 10.
+No aplico penalizaciones.
+Nota final: 7,90 / 10.
+Recomendaciones:
+Pon ejemplos en todas las respuestas, también en las de error.
+Toma la captura sin traducir la página y con el reloj del sistema visible.
+Agrega formatos (date-time, email, int64) a los campos que los necesitan.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EGLM — García Sangoquiza Roger Steven
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: García Sangoquiza Roger Steven
+Equipo y proyecto: EGLM, CLAB (reservas y agenda de laboratorios)
+Repositorio revisado: https://github.com/Danxxx777/clab-pfc-7a (carpeta docs/api/Roger-Steven-Garcia-Sangoquiza/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción que delimita el alcance y servidor (ilustrativo).
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Siete esquemas con required, formatos date-time, int64 y email, restricciones y 57 ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único esquema Error en seis respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, disponibilidad como subrecurso del laboratorio, listado paginado y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra la fecha y hora (Fri 4 Dec 21:36).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con ejemplos de éxito y error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 2, 0,50 de 1,00. Dos páginas que compilan, con justificación y tabla endpoint-RF, pero no hay declaración de uso de IA en el documento (solo una línea genérica en el README).
+Nota del trabajo: 9,50 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 3. Hiciste el contrato, la colección, el entorno y el documento de tu carpeta.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Cinco commits en 27 minutos del 4/12 (21:13 a 21:40).
+A3 Complejidad técnica (20 %): nivel 3. Contrato correcto, con intervalos semiabiertos e idempotencia.
+A4 Importancia para la entrega (30 %): nivel 3. Entrega completa que se conserva.
+A5 Autoría verificable (10 %): nivel 3. Commits de tu cuenta, pero contrato (447 líneas) y colección (1908) entran cada uno en un solo commit.
+Nota de tu aporte individual: 6,75 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,50 + 0,40 x 6,75 = 8,40 / 10.
+Penalización de nivel B (-1,50). Hay dos indicios: contrato y colección subidos completos en 27 minutos, y un documento con redacción uniforme de asistente («No me atribuyo...», «No afirmo...», validaciones con openapi-spec-validator 0.9.0) sin declarar en él qué herramienta usaste ni para qué.
+Nota final: 6,90 / 10.
+Recomendaciones:
+Incluye en el documento la declaración de IA: herramienta, para qué la usaste y qué revisaste.
+Escribe la justificación con tus palabras y tus razones, no como lista de descargos.
+Reparte el trabajo en varias sesiones para que el historial muestre tu proceso.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EGLM — Loor Mendoza Byron Daniel
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Loor Mendoza Byron Daniel
+Equipo y proyecto: EGLM, CLAB (reservas y agenda de laboratorios)
+Repositorio revisado: https://github.com/Danxxx777/clab-pfc-7a (carpeta docs/api/Byron-Daniel-Loor-Mendoza/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción con zona horaria e intervalos, y servidor local.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Siete esquemas con required, formatos int32, date, date-time, uuid y email, y 38 respuestas con ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único esquema Error (codigo, mensaje, ruta, fechaHora) en todas las respuestas de error.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, PATCH para cancelar, listado paginado y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (3/12/2026, 17:39).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con ejemplos de éxito y de error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan; justificas recursos, idempotencia, códigos y errores, con tabla endpoint-RF ligada a las historias de E1.
+Nota del trabajo: 10,00 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno y el documento.
+A2 Tiempo invertido y continuidad (15 %): nivel 4. Trabajaste del 1 al 4 de diciembre (b2749da, 7370253, 37fc46d y la reorganización final).
+A3 Complejidad técnica (20 %): nivel 4. Resolviste idempotencia, alternativas ante conflicto e intervalos con zona horaria.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es la base que otro integrante tomó para su propia entrega.
+A5 Autoría verificable (10 %): nivel 4. Los commits están en tu cuenta institucional y enlazados desde el documento.
+Nota de tu aporte individual: 10,00 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 10,00 + 0,40 x 10,00 = 10,00 / 10.
+No aplico penalizaciones.
+Nota final: 10,00 / 10.
+Recomendaciones:
+Mantén tu trabajo por etapas en la PE-U2.
+Cuando compartas tu base con el equipo, deja claro en el README qué es tuyo y qué deben hacer los demás.
+Implementa primero la idempotencia del POST, que es lo más delicado de tu contrato.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EGLM — Manotoa Álava Carlos Alexander
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Manotoa Álava Carlos Alexander
+Equipo y proyecto: EGLM, CLAB (reservas y agenda de laboratorios)
+Repositorio revisado: https://github.com/CarlosManotoa007/GA-TL-03-SUM (carpeta raíz del repositorio; hay una copia en docs/api/Carlos-Alexander-Manotoa-Alava/ del PFC), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción y servidor local.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Siete esquemas con required, formatos y 38 respuestas con ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único esquema Error en todas las respuestas de error.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, PATCH para cancelar, listado paginado y operación por identificador.
+C7 Validación y exportación: nivel 3, 0,375 de 0,50. Valida sin errores y la captura muestra la fecha y hora, pero la entrega del SGA apunta a un repositorio aparte y no al del PFC.
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con ejemplos de éxito y de error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 3, 0,75 de 1,00. Dos páginas que compilan con XeLaTeX según tu README, pero tu aporte declarado es la revisión de un contrato y una colección que, según tu propio documento, proceden de Byron Loor.
+Nota del trabajo: 9,63 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 1. Tu documento declara que la base del contrato y de la colección es de Byron Loor (b2749da y 37fc46d); tu aporte es una revisión con cambios menores.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Un solo commit de trabajo, el 4/12 a las 20:31.
+A3 Complejidad técnica (20 %): nivel 1. Las decisiones técnicas del contrato no son tuyas.
+A4 Importancia para la entrega (30 %): nivel 2. Agregaste un anexo con el diagrama y algunos ejemplos.
+A5 Autoría verificable (10 %): nivel 2. El commit es de tu cuenta, pero sube 4278 líneas de una vez.
+Nota de tu aporte individual: 3,50 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,63 + 0,40 x 3,50 = 7,18 / 10.
+Penalización de nivel B (-1,50). Hay dos indicios: un solo commit de 4278 líneas y una coincidencia del 57,7 % (8-gramas) entre tu contrato y el de Byron Loor, publicado tres horas antes.
+Criterio de piso registrado, sin descontar: El trabajo está en un repositorio distinto del PFC; el SGA apunta a ese repositorio.
+Nota final: 5,68 / 10.
+Recomendaciones:
+En una actividad individual, el contrato debe ser tuyo: partir de la base de un compañero no es tu aporte.
+Sube tu trabajo al repositorio del PFC, en tu carpeta, y por partes.
+Prepara para la PE-U2 tu propia explicación de cada operación, porque tendrás que defenderla.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EJPZ — España Vera Kenny Isaías
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: España Vera Kenny Isaías
+Equipo y proyecto: EJPZ, Bolsa de Empleos para Graduados UTEQ (servicio-postulaciones)
+Repositorio revisado: https://github.com/JeremyJaramillo72/TA-PFC-E1-PFC-Entrega-1-Propuesta-y-An-lisis-del-Sistema-Distribuido (carpeta GA-TL-03/Espana-Kenny/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción con convenciones, contacto, licencia y servidor de Kong.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Cinco operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Doce esquemas con required, formatos uuid, int32, int64, date-time, double y email, y 31 ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT RS256 global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único ErrorResponse en cinco respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 3, 1,125 de 1,50. Recursos en plural, PATCH para el estado, consulta por identificador y listado paginado, pero /api/v1 está en la URL del servidor y no en las rutas.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (4 de diciembre de 2026, 19:44).
+C8 Colección de Postman: nivel 3, 0,75 de 1,00. Cinco solicitudes con ejemplos de éxito y error, pero el entorno exportado trae un token de ejemplo en lugar del valor vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan; justificas recursos, verbos, versionado, paginación, códigos y errores, con tabla endpoint-RF, aportes por commit y declaración de IA.
+Nota del trabajo: 9,38 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, la captura y el informe.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Once commits entre las 19:56 y las 21:27 del 4/12, en una sola sesión.
+A3 Complejidad técnica (20 %): nivel 4. Resolviste idempotencia, transiciones de estado y la corrección de advertencias de Redocly y Swagger Editor.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato de postulaciones es propio y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta institucional, con mensajes descriptivos y enlazados en el informe.
+Nota de tu aporte individual: 9,25 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,38 + 0,40 x 9,25 = 9,33 / 10.
+No aplico penalizaciones.
+Nota final: 9,33 / 10.
+Recomendaciones:
+Pon /api/v1 en cada ruta del contrato, no solo en el servidor.
+Deja el token vacío en el entorno exportado.
+Empieza antes del último día para repartir tu buen trabajo progresivo en varias sesiones.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EJPZ — Jaramillo Acosta Luis Jeremy
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Jaramillo Acosta Luis Jeremy
+Equipo y proyecto: EJPZ, Bolsa de Empleos para Graduados UTEQ (servicio-ofertas)
+Repositorio revisado: https://github.com/JeremyJaramillo72/TA-PFC-E1-PFC-Entrega-1-Propuesta-y-An-lisis-del-Sistema-Distribuido (carpeta GA-TL-03/Jaramillo-Jeremy/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción completa con ADR y RF, contacto, licencia y dos servidores.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Seis operaciones completas con 201 y Location en las creaciones y 401 en todas las rutas, pero el listado GET /api/v1/ofertas no documenta 404.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Doce esquemas con required, formatos uuid, int32, date-time, email, double, date y uri, y 99 ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. BearerAuth JWT RS256 global con 401 en las seis operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único ErrorResponse en todos los errores, igual al formateador del gateway.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, revisiones como subrecurso en lugar de /aprobar, listado paginado y operaciones por UUID.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y las dos capturas muestran el reloj (04/12/2026, 22:35).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Seis solicitudes con ejemplos de éxito y error y entorno con un marcador en lugar del token.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan con biber; explicas qué rutas cambiaron respecto a E1 y por qué, con alternativas descartadas, tabla endpoint-RF y aportes por commit.
+Nota del trabajo: 9,50 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, las capturas y el informe, y además creaste las carpetas del equipo.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Trece commits entre las 13:19 y las 23:49 del 4/12, en varias sesiones del mismo día.
+A3 Complejidad técnica (20 %): nivel 4. Resolviste el cierre lógico con DELETE, la revisión como subrecurso y el 404 de página fuera de rango.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato de ofertas es el servicio central del PFC y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta institucional con prefijo común y mensajes claros.
+Nota de tu aporte individual: 9,63 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,50 + 0,40 x 9,63 = 9,55 / 10.
+No aplico penalizaciones.
+Nota final: 9,55 / 10.
+Recomendaciones:
+Agrega el 404 al listado, que es uno de los códigos exigidos en todas las operaciones.
+Mantén el trabajo progresivo y empieza un día antes.
+En la PE-U2, implementa el formato de errores igual en el servicio y en el gateway, como lo diseñaste.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EJPZ — Paca Pilataza Luis Alberto
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Paca Pilataza Luis Alberto
+Equipo y proyecto: EJPZ, Bolsa de Empleos para Graduados UTEQ (servicio de ofertas y validación)
+Repositorio revisado: https://github.com/JeremyJaramillo72/TA-PFC-E1-PFC-Entrega-1-Propuesta-y-An-lisis-del-Sistema-Distribuido (carpeta GA-TL-03/Paca-Luis/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción completa, contacto, licencia y dos servidores.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Seis operaciones con 200, 400, 404 y 500, 201 con Location en las creaciones y 401 en las rutas protegidas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Esquemas con enumeraciones, required, formatos int32, double, date-time, email, date, uuid y uri, y 120 ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. BearerAuth JWT en las cuatro rutas de escritura, con 401, y las dos consultas públicas excluidas con security: [].
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único ErrorResponse en los errores de las seis operaciones, con ejemplos propios de cada ruta.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, revisiones como subrecurso, listado paginado (page y limit) y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y las capturas muestran el reloj (4/12/2026, 19:44).
+C8 Colección de Postman: nivel 3, 0,75 de 1,00. Seis solicitudes con ejemplos de éxito y error, pero el entorno exportado trae un token de ejemplo en lugar del valor vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan; justificas versionado, subrecurso de revisiones, DELETE con 200 y formato de errores, con tabla endpoint-RF, aportes por commit y declaración de IA.
+Nota del trabajo: 9,75 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, las capturas, el informe y la hoja del SGA.
+A2 Tiempo invertido y continuidad (15 %): nivel 3. Diez commits entre el 3/12 (23:30) y el 4/12 (20:15), en varias sesiones.
+A3 Complejidad técnica (20 %): nivel 4. Diseñaste la separación entre consultas públicas y rutas protegidas y los ejemplos de error por ruta.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es propio y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta con mensajes que describen cada etapa.
+Nota de tu aporte individual: 9,63 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,75 + 0,40 x 9,63 = 9,70 / 10.
+No aplico penalizaciones.
+Nota final: 9,70 / 10.
+Recomendaciones:
+Deja el token vacío en el entorno exportado.
+Revisa la ortografía de los mensajes de commit («Redactacion», «Documentacionn»).
+Mantén el trabajo en varias sesiones, como hiciste esta vez.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+EJPZ — Zambrano Ronquillo Heiner Ariel
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Zambrano Ronquillo Heiner Ariel
+Equipo y proyecto: EJPZ, Bolsa de Empleos para Graduados UTEQ (servicio-ofertas)
+Repositorio revisado: https://github.com/JeremyJaramillo72/TA-PFC-E1-PFC-Entrega-1-Propuesta-y-An-lisis-del-Sistema-Distribuido (carpeta GA-TL-03/Zambrano-Heiner/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción con convenciones y servidor del gateway.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Seis operaciones con 201 y Location en las creaciones y 401 en todas las rutas, pero el DELETE responde 204 y no documenta 200.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Doce esquemas con required, formatos int32, uuid, date-time, double, email, date y uri, y ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. BearerAuth JWT RS256 global con 401 en las seis operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único ErrorResponse en seis respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, revisiones como subrecurso, listado paginado y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y las tres capturas muestran el reloj (04/12/2026, 23:19).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Seis solicitudes con 40 ejemplos de éxito y error, pruebas pm.test y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan con biber; justificas rutas, métodos, códigos, errores y paginación, con tabla endpoint-RF, aportes por commit y declaración de IA.
+Nota del trabajo: 9,50 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección con pruebas, el validador, las capturas y el informe.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Diecisiete commits entre las 21:35 y las 23:52 del 4/12, en una sola sesión.
+A3 Complejidad técnica (20 %): nivel 4. Agregaste pruebas automáticas en Postman y un script que comprueba la paridad entre contrato y colección.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es propio y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta institucional, uno por cada avance.
+Nota de tu aporte individual: 9,25 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,50 + 0,40 x 9,25 = 9,40 / 10.
+No aplico penalizaciones.
+Nota final: 9,40 / 10.
+Recomendaciones:
+Documenta 200 en el DELETE o justifica el 204 frente a la regla del taller.
+Empieza antes del último día; tu trabajo progresivo merece varias sesiones.
+Reutiliza tu validador de paridad en la PE-U2 para comprobar la implementación.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+GGMP — García Bazurto Kevin Leonel
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: García Bazurto Kevin Leonel
+Equipo y proyecto: GGMP, Revisión Técnica Vehicular (turnos y pagos)
+Repositorio revisado: https://github.com/NixonPiguave/AppWebRevisionVehicular (carpeta GA-TL-03/garcia-kevin/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción y servidor del gateway local.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Seis operaciones con 200, 400, 404 y 500 y 401 en todas las rutas, pero ninguna creación devuelve Location con su 201.
+C3 Esquemas de datos: nivel 3, 1,125 de 1,50. Ocho esquemas con required, formatos int64, uuid y date y 38 respuestas con ejemplo, sin formatos de fecha y hora ni restricciones en varios campos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerJwt global y una credencial interna para la ruta de autorización, con 401 en todas.
+C5 Formato único de errores: nivel 3, 0,75 de 1,00. Un único esquema Error, pero solo tiene el campo codigo, sin mensaje para el cliente.
+C6 Reglas de diseño REST: nivel 3, 1,125 de 1,50. Rutas en plural, listado paginado y operaciones por identificador, pero /turnos/{turnoId}/autorizaciones-inspeccion no lleva /api/v1.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (4/12/2026, 17:23).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Seis solicitudes con ejemplos de éxito y error y entorno con tokens vacíos.
+C9 Documento LaTeX breve: nivel 2, 0,50 de 1,00. Una página que compila, pero la tabla de trazabilidad no relaciona los endpoints con códigos de requisito (solo menciona RF-12) y la justificación es muy breve.
+Nota del trabajo: 8,00 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 3. Hiciste el contrato, la colección, el entorno y el informe de tu carpeta.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. El trabajo entra en un commit a las 16:04 del 4/12, más la captura a las 17:28.
+A3 Complejidad técnica (20 %): nivel 3. Contrato con idempotencia y montos en centavos, pero errores mínimos.
+A4 Importancia para la entrega (30 %): nivel 3. Entrega completa que se conserva.
+A5 Autoría verificable (10 %): nivel 3. Commits de tu cuenta, pero contrato y colección (3480 líneas) entran juntos.
+Nota de tu aporte individual: 6,75 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 8,00 + 0,40 x 6,75 = 7,50 / 10.
+No aplico penalizaciones.
+Nota final: 7,50 / 10.
+Recomendaciones:
+Relaciona cada endpoint con el código del requisito funcional que atiende.
+Agrega Location a cada 201 y un campo mensaje al esquema de error.
+Sube el contrato por partes y en varias sesiones.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+GGMP — Giraldo Cagua Diego José
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Giraldo Cagua Diego José
+Equipo y proyecto: GGMP, Revisión Técnica Vehicular (inspecciones)
+Repositorio revisado: https://github.com/NixonPiguave/AppWebRevisionVehicular (carpeta GA-TL-03/giraldo-diego/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción del componente RTV y servidor del gateway local.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Cinco operaciones con 200, 400, 404 y 500 y 401 en todas, pero ninguno de los dos 201 lleva Location.
+C3 Esquemas de datos: nivel 2, 0,75 de 1,50. Siete esquemas con required y ejemplos, pero sin ningún format: el identificador que llamas UUID, las fechas y las placas no tienen formato declarado.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerJwt global con 401 en las cinco operaciones.
+C5 Formato único de errores: nivel 3, 0,75 de 1,00. Un único esquema Error, pero solo tiene el campo codigo, sin mensaje para el cliente.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, pruebas como subrecurso, historial paginado y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (04/12/2026, 00:12).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con 30 ejemplos de éxito y error, variables y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 3, 0,75 de 1,00. Dos páginas que compilan, con justificación, tabla endpoint-RF y declaración de IA, pero tu tabla de aportes solo dice que validaste, configuraste Postman y asististe en la exportación.
+Nota del trabajo: 8,25 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 2. Según tu tabla de aportes y tu declaración, OpenAI Codex preparó el borrador del contrato y tú lo validaste y armaste la colección.
+A2 Tiempo invertido y continuidad (15 %): nivel 1. Diez commits en 12 minutos del 4/12 (15:04 a 15:16).
+A3 Complejidad técnica (20 %): nivel 2. No hay en el historial decisiones técnicas tuyas sobre el contrato.
+A4 Importancia para la entrega (30 %): nivel 3. Tu entrega está completa en el repositorio y se conserva.
+A5 Autoría verificable (10 %): nivel 2. Los commits usan un correo personal y no el institucional, y uno solo sube 3189 líneas.
+Nota de tu aporte individual: 5,38 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 8,25 + 0,40 x 5,38 = 7,10 / 10.
+Penalización de nivel B (-1,50). Hay dos indicios: todo el trabajo en 12 minutos, con un commit de 3189 líneas, y un contrato cuyo borrador, según tu propia declaración, preparó OpenAI Codex, mientras tu aporte declarado es solo validarlo.
+Nota después de la penalización: 5,60 / 10.
+Criterio de piso aplicado: P1: no subiste el PDF de una página al SGA; sin entrega en el SGA la calificación es CERO.
+Nota final: 0,00 / 10.
+Recomendaciones:
+Sube siempre el PDF al SGA: sin esa entrega tu trabajo no se califica, aunque esté en el repositorio.
+Escribe tú el contrato y usa la IA solo para revisar; en la PE-U2 tendrás que explicar cada operación.
+Configura Git con tu correo institucional y sube el trabajo por partes.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+GGMP — Mera Jumbo Allison Michelle
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Mera Jumbo Allison Michelle
+Equipo y proyecto: GGMP, Revisión Técnica Vehicular (vehículos y clasificación)
+Repositorio revisado: https://github.com/NixonPiguave/AppWebRevisionVehicular (carpeta GA-TL-03/mera-allison/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción completa (norma INEN 2656, roles, errores, paginación) y servidor.
+C2 Endpoints y respuestas: nivel 4, 2,00 de 2,00. Seis operaciones con 200, 400, 404 y 500, 201 con Location en el POST y 401 en todas las rutas.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Diez esquemas con required, formatos int32, date-time, uuid, double, email e int64, y 93 ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerAuth JWT global con 401 en las seis operaciones.
+C5 Formato único de errores: nivel 4, 1,00 de 1,00. Un único esquema Error (codigo, mensaje, detalles, fecha, ruta) en respuestas reutilizables.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, clasificación e historial como subrecursos, listados paginados y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (4/12/2026, 12:59).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Seis solicitudes con ejemplos de éxito y error y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Dos páginas que compilan; justificas recursos, verbos, códigos, errores y paginación, con tabla endpoint-RF, aportes y declaración de IA detallada.
+Nota del trabajo: 10,00 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, la captura y el documento, y creaste las carpetas del equipo.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Tres commits entre las 13:01 y las 14:51 del 4/12.
+A3 Complejidad técnica (20 %): nivel 4. Resolviste la clasificación automática, la idempotencia y los 409 de reglas de negocio.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es propio y se conserva completo.
+A5 Autoría verificable (10 %): nivel 3. Commits de tu cuenta institucional, pero el contrato (964 líneas) y la colección (2029) entran en el mismo minuto.
+Nota de tu aporte individual: 9,00 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 10,00 + 0,40 x 9,00 = 9,60 / 10.
+No aplico penalizaciones.
+Nota final: 9,60 / 10.
+Recomendaciones:
+Sube el contrato por partes, a medida que lo escribes.
+Mantén el nivel de tu justificación en la PE-U2.
+Revisa que la clasificación INEN que documentaste sea la que implementes.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+GGMP — Piguave Montaño Nixon Antonio
+======================================================================
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+GA-TL-03 —SUM— Taller de diseño y documentación del API REST con OpenAPI 3
+Estudiante: Piguave Montaño Nixon Antonio
+Equipo y proyecto: GGMP, Revisión Técnica Vehicular (usuarios, roles y auditoría)
+Repositorio revisado: https://github.com/NixonPiguave/AppWebRevisionVehicular (carpeta GA-TL-03/piguave-nixon/), último commit anterior al vencimiento del sábado 5/12/2026, 00:00
+Nota individual = 0,60 x nota del trabajo + 0,40 x nota de tu aporte individual - penalizaciones (guía-rúbrica, sección 6)
+Como la entrega fue individual, la nota del trabajo corresponde a tu propio contrato, tu colección y tu documento.
+
+PARTE 1. NOTA DEL TRABAJO
+C1 Información del API: nivel 4, 0,50 de 0,50. Título, versión, descripción y servidor local.
+C2 Endpoints y respuestas: nivel 3, 1,50 de 2,00. Cinco operaciones con 200, 400, 404 y 500 y 401, pero la creación de sesión responde 201 sin Location.
+C3 Esquemas de datos: nivel 4, 1,50 de 1,50. Diez esquemas con required, formatos int64, int32, date, password, email y date-time, y ejemplos.
+C4 Seguridad Bearer JWT: nivel 4, 1,00 de 1,00. bearerJwt global, la creación de sesión excluida como pública y 401 en las rutas protegidas.
+C5 Formato único de errores: nivel 3, 0,75 de 1,00. Un único esquema Error, pero solo tiene el campo codigo, sin mensaje para el cliente.
+C6 Reglas de diseño REST: nivel 4, 1,50 de 1,50. Rutas en plural con /api/v1, PUT sobre los roles, listados paginados y operaciones por identificador.
+C7 Validación y exportación: nivel 4, 0,50 de 0,50. Valida sin errores y la captura muestra el reloj (4/12/2026, 16:37).
+C8 Colección de Postman: nivel 4, 1,00 de 1,00. Cinco solicitudes con ejemplos de éxito y error, la sesión sin autenticación y entorno con token vacío.
+C9 Documento LaTeX breve: nivel 4, 1,00 de 1,00. Una página que compila con justificación de recursos, paginación, seguridad y códigos, tabla endpoint-RF, aportes y declaración de IA.
+Nota del trabajo: 9,25 / 10.
+
+PARTE 2. NOTA DE TU APORTE INDIVIDUAL
+Medí tu aporte en el historial del repositorio hasta el vencimiento: commits, sesiones de trabajo, lo que queda tuyo en la versión final y su importancia.
+A1 Cantidad de trabajo (25 %): nivel 4. Hiciste completos el contrato, la colección, el entorno, las capturas y el documento.
+A2 Tiempo invertido y continuidad (15 %): nivel 2. Cuatro commits entre las 16:42 y las 17:26 del 4/12.
+A3 Complejidad técnica (20 %): nivel 4. Resolviste la sesión pública, la sustitución idempotente de roles y la auditoría sin datos sensibles.
+A4 Importancia para la entrega (30 %): nivel 4. Tu contrato es propio y se conserva completo.
+A5 Autoría verificable (10 %): nivel 4. Commits de tu cuenta, con mensajes que describen cada parte.
+Nota de tu aporte individual: 9,25 / 10.
+
+PARTE 3. NOTA FINAL
+Nota previa: 0,60 x 9,25 + 0,40 x 9,25 = 9,25 / 10.
+No aplico penalizaciones.
+Nota final: 9,25 / 10.
+Recomendaciones:
+Agrega un campo mensaje al esquema de error.
+Pon Location en el 201 de la sesión o justifica por qué no aplica.
+Reparte el trabajo en varias sesiones.
+★ ★ ★  EN LA ERA DE LA IA, TU APRENDIZAJE ES TU RESPONSABILIDAD  ★ ★ ★
+
+======================================================================
+OBSERVACIONES PARA EL DOCENTE
+======================================================================
+Rúbrica aplicada: GA-TL-03_SUM_Guia_Rubrica.tex (criterios C1 a C9 del trabajo, A1 a A5 del aporte individual, penalizaciones B y C, pisos P1 a P5).
+Fórmula: nota individual = 0,60 x trabajo + 0,40 x aporte - penalización; trabajo = suma de nivel x peso / 4 sobre 10; aporte = suma de nivel x porcentaje / 4 / 10.
+Vencimiento: sábado 5/12/2026, 00:00 (UTC-05:00). Ningún estudiante tiene commits en su carpeta después de esa hora; los commits posteriores de los repositorios son de otras actividades (TA-PFC-E2).
+Modalidad: todos los equipos entendieron la actividad como individual dentro del repositorio del PFC; cada estudiante tiene su propia carpeta con su contrato, su colección y su documento. Por eso evalué la nota del trabajo sobre la entrega propia de cada estudiante y no sobre un contrato común.
+Criterios de piso: los registré sin descontar, como en las evaluaciones anteriores.
+
+Verificaciones realizadas:
+- SGA: 19 PDF de una página, cada uno con la URL en una sola línea; los 7 repositorios son públicos y accesibles (git ls-remote).
+- Contratos: los 19 validan sin errores con openapi-spec-validator (OpenAPI 3.0.3). Revisé por script códigos de respuesta por operación, Location en los 201, seguridad, paginación, formatos y ejemplos.
+- Colecciones: revisé solicitudes, ejemplos guardados, uso de {{baseUrl}} y {{token}} y entornos exportados.
+- Documentos: compilé los 19 desde git archive HEAD (pdflatex, biber cuando corresponde; XeLaTeX para Manotoa según su README). Solo falla Silva: su .tex no tiene \end{document}.
+- Referencias: verifiqué en Crossref los DOI citados (RFC 9110, 9457, 5789, 7519; Kim et al. 2022 y 2023; Laranjeiro 2021; Haindl 2024; Monteiro 2023). Todos existen y sus datos coinciden; nadie cae en el piso de referencias.
+- Capturas: revisé visualmente las 19 capturas de validación.
+- Similitud: comparé contratos y documentos por 8-gramas (Jaccard).
+
+Hallazgos que debe conocer:
+- Manotoa: su contrato coincide en 57,7 % con el de Loor, publicado tres horas antes; su propio documento declara que la base del contrato y la colección es de Loor (b2749da, 37fc46d). Loor trabajó del 1 al 4/12 y es el autor original; a Loor no le apliqué penalización. A Manotoa le apliqué B y niveles 1 y 2 en el aporte. Su entrega está en un repositorio propio (CarlosManotoa007/GA-TL-03-SUM) y se copió al PFC a las 20:41. Si considera que es copia entre compañeros (piso P4), su nota sería CERO; esa decisión es suya.
+- Coronel: su documento declara que OpenAI Codex preparó el contrato, la colección y el informe, y que su aporte fue solicitarlo. La captura de validación no muestra el reloj del sistema: tiene un pie de página añadido con la fecha y un hash SHA-256, típico de una captura automatizada. Entregó en un repositorio propio (khrizzcoronel/GA-TL-03-SUM), no en el PFC-SGRA de su equipo CLTZ. Le apliqué B y niveles 1 y 2 en el aporte. Si considera que es contenido generado por IA (piso P4), su nota sería CERO; aunque lo declaró, el trabajo no es suyo.
+- Calderón: su contrato parte del contrato base de Reinoso (fe03462), adaptado con ChatGPT según su declaración; coincidencia del 26,6 %. Lo declaró en su tabla de aportes. Le apliqué B por la coincidencia y por subir todo en un commit de 3823 líneas.
+- García Sangoquiza: el documento no tiene declaración de IA; el README dice solo «Declaro el uso de un asistente de IA». El texto tiene el estilo de un agente (descargos en primera persona, validación con openapi-spec-validator 0.9.0). Le apliqué B.
+- Toaquiza: su declaración de IA menciona solo corregir el YAML y buscar bibliografía, pero su tabla de aportes habla de «elaboración asistida» del contrato, y todo entró en un commit de 3636 líneas. Le apliqué B.
+- Silva: piso P2 registrado sin descontar (el .tex no compila; el PDF del repositorio no sale de ese archivo). Si aplica P2, su nota sería CERO.
+- España y Reinoso usan casi la misma frase sobre un «nullable sin type y un null dentro de un enum» en estadoAnterior, en equipos distintos; sus contratos no coinciden (menos de 8 %). Es el rastro de la misma herramienta de IA, que ambos declararon; no lo conté como indicio.
+- España y Paca exportaron el entorno con un token de ejemplo (firma «firma-de-ejemplo»), no con un token real; lo bajé solo en C8.
+- Casi todos trabajaron solo el 4/12, el último día. Por eso A2 es bajo en la mayoría; solo Reinoso, Loor, Paca, Lombeida y Zambrano Párraga trabajaron en más de un día o en sesiones separadas.
+
+Estudiante sin entrega en el SGA:
+- Giraldo Cagua Diego José (GGMP) no subió el PDF al SGA, aunque tiene su carpeta GA-TL-03/giraldo-diego/ con contrato válido, colección, entorno, capturas y documento. Ahora tiene su informe: trabajo 8,25, aporte 5,38, nota previa 7,10, penalización B (-1,50) y 5,60; por el piso P1 su nota final es CERO. Si decide aceptar la entrega del repositorio, su nota sería 5,60. (Corrijo el 8,05 que di antes: no había considerado que su declaración atribuye el borrador del contrato a OpenAI Codex ni que su error solo tiene el campo codigo.)
+
+Riesgos éticos resumidos: Manotoa (copia declarada de un compañero), Coronel (trabajo hecho por IA, declarado) y Silva (PDF no reproducible) son los casos que pueden llegar a CERO si aplica los pisos.
+
+NOTA MÁXIMA SIN NINGUNA RESTRICCIÓN NI PENALIZACIÓN
+Para calcularla quité las penalizaciones B, los criterios de piso y los niveles que bajé solo por restricciones (repositorio fuera del PFC, captura sin reloj, token de ejemplo, IA declarada, base ajena declarada, commit único, falta de declaración de IA, PDF no reproducible).
+No cambié los niveles bajos que se deben a la calidad del contenido ni el tiempo real de trabajo (A2).
+Como en las tareas anteriores, la máxima no queda por debajo de ninguno de los dos componentes: es el mayor entre el trabajo sin restricciones, el aporte sin restricciones y 0,60 x trabajo + 0,40 x aporte.
+Estudiante | Final aplicada | Trabajo sin restr. | Aporte sin restr. | Máxima | Qué se quitó
+Calderón Saltos Joseph Alexander | 7,20 | 10,00 | 8,88 | 10,00 | sin la penalización B y sin bajar A1, A3, A4 y A5 por el contrato base de Reinoso y el commit único
+Herrera Barco Humberto Aldair | 9,48 | 9,63 | 9,25 | 9,63 | no tiene restricciones; C6 y A2 son de calidad y tiempo
+Reinoso Vélez Eduardo David | 10,00 | 10,00 | 10,00 | 10,00 | ya tiene la máxima
+Silva Triviño John Jairo | 8,85 | 10,00 | 8,88 | 10,00 | sin el piso P2: C9 sube a 4 y A4, A5 a 4
+Coronel Gómez Khriz Alexander | 5,15 | 9,25 | 8,88 | 9,25 | sin la penalización B, sin bajar C7 y C9 por el repositorio aparte, la captura y la IA declarada, ni el aporte por la IA; C3 queda en 2 por calidad
+Lombeida Escaleras Bryan Humberto | 9,25 | 9,00 | 9,63 | 9,63 | no tiene restricciones
+Toaquiza Zambrano Belinda Betzabeth | 6,60 | 9,00 | 8,38 | 9,00 | sin la penalización B y sin bajar A1, A4 y A5 por la elaboración asistida y el commit único
+Zambrano Párraga Luis Mario | 9,35 | 9,50 | 9,13 | 9,50 | no tiene restricciones
+Emanuel Pino Juliana Romina | 7,90 | 8,38 | 7,38 | 8,38 | sin bajar C7 por la captura sin reloj; lo demás es calidad
+García Sangoquiza Roger Steven | 6,90 | 10,00 | 8,38 | 10,00 | sin la penalización B y sin bajar C9 por la falta de declaración de IA ni A1, A4 y A5 por el commit único
+Loor Mendoza Byron Daniel | 10,00 | 10,00 | 10,00 | 10,00 | ya tiene la máxima
+Manotoa Álava Carlos Alexander | 5,68 | 10,00 | 8,88 | 10,00 | sin la penalización B, sin bajar C7 y C9 por el repositorio aparte y la base de Loor, ni el aporte por la base ajena
+España Vera Kenny Isaías | 9,33 | 9,63 | 9,25 | 9,63 | sin bajar C8 por el token de ejemplo; C6 es calidad
+Jaramillo Acosta Luis Jeremy | 9,55 | 9,50 | 9,63 | 9,63 | no tiene restricciones
+Paca Pilataza Luis Alberto | 9,70 | 10,00 | 9,63 | 10,00 | sin bajar C8 por el token de ejemplo
+Zambrano Ronquillo Heiner Ariel | 9,40 | 9,50 | 9,25 | 9,50 | no tiene restricciones
+García Bazurto Kevin Leonel | 7,50 | 8,00 | 7,00 | 8,00 | sin bajar A5 por el commit único; lo demás es calidad
+Mera Jumbo Allison Michelle | 9,60 | 10,00 | 9,25 | 10,00 | sin bajar A5 por el commit único
+Piguave Montaño Nixon Antonio | 9,25 | 9,25 | 9,25 | 9,25 | no tiene restricciones
+Giraldo Cagua Diego José (sin entrega en el SGA) | 0,00 | 8,50 | 8,88 | 8,88 | sin el piso P1, sin la penalización B, sin bajar C9 ni el aporte por la IA declarada y el commit único
