@@ -1,0 +1,169 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{EV-PRAC-03 $\cdot$ Planteamiento}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Evaluación de progreso, Unidad 3: planteamiento del componente práctico}\\[0.15cm]
+	{\large\bfseries EV-PRAC-03}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} EV-PRAC-03 --- SUM --- Evaluación de progreso, Unidad 3: componente práctico (60 \%) \textbar{} \textbf{Duración del componente práctico:} 2 horas 45 minutos \textbar{} \textbf{Modalidad:} Individual, en el laboratorio
+
+\hypertarget{contexto}{%
+\section*{Contexto}\label{contexto}}
+
+La cooperativa de transporte interprovincial «RutaSur» vende pasajes en tres terminales: Quevedo, Guayaquil y Quito. Hoy usa una sola base de datos central y, cuando se cae el enlace con la oficina central, ninguna terminal puede vender. La gerencia quiere una base de datos distribuida en tres nodos, uno por terminal, que siga vendiendo aunque falle un nodo y que nunca venda dos veces el mismo asiento.
+
+\hypertarget{esquema-luxf3gico}{%
+\section*{Esquema lógico}\label{esquema-luxf3gico}}
+
+\begin{itemize}
+\tightlist
+\item
+  viaje(id, origen, destino, fecha\_salida, bus, terminal\_origen)
+\item
+  asiento(viaje\_id, numero, estado, pasajero\_cedula, vendido\_en, vendido\_at)
+\item
+  pasajero(cedula, nombres, telefono, correo)
+\end{itemize}
+
+\hypertarget{requerimientos}{%
+\section*{Requerimientos}\label{requerimientos}}
+
+\textbf{Parte A. Diseño (criterio C2).} Proponga la fragmentación horizontal de viaje y de asiento por terminal de origen. Escriba los predicados de cada fragmento y demuestre completitud, reconstrucción y disyunción. Indique si pasajero se fragmenta o se replica completa, y por qué. Escriba la decisión en una tabla dentro del README.md.
+
+\textbf{Parte B. Clúster (criterio C4).} Con docker-compose.yml, levante un clúster de tres nodos de CockroachDB (o YugabyteDB), uno por terminal, con verificaciones de salud y volúmenes. Configure un factor de replicación de 3 y muestre con la consulta del motor dónde están las réplicas.
+
+\textbf{Parte C. Esquema y datos (criterio C5).} Cree las tablas aplicando su diseño (particiones o distribución por terminal y llaves adecuadas). Cargue con un script al menos 30 viajes por terminal, 40 asientos por viaje y 500 pasajeros. Escriba tres consultas: los asientos libres de un viaje; las ventas del día por terminal; y los viajes de un pasajero en todas las terminales. Indique cuál de ellas necesita más de un fragmento.
+
+\textbf{Parte D. Concurrencia (criterio C6).} Escriba un script que lance 20 intentos simultáneos de comprar el último asiento libre de un viaje. Ejecútelo 5 veces y registre en un CSV cuántos intentos confirman, cuántos abortan y cuántos se reintentan. Demuestre que nunca se vende dos veces el mismo asiento.
+
+\textbf{Parte E. Fallo (criterio C6).} Mientras un script vende pasajes de forma continua, detenga el nodo de Quito y vuélvalo a iniciar. Registre los errores que ve el cliente, el tiempo sin servicio y el tiempo hasta que el nodo vuelve a estar al día. Repita 3 veces.
+
+\hypertarget{preguntas-de-anuxe1lisis-criterio-c2-y-c6}{%
+\section*{Preguntas de análisis (criterio C2 y C6)}\label{preguntas-de-anuxe1lisis-criterio-c2-y-c6}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Según el teorema CAP, ¿qué eligió el motor cuando cayó el nodo y qué evidencia de su prueba lo muestra?
+\item
+  ¿Por qué, en la Parte D, algunos intentos abortan en lugar de esperar? Relacione su respuesta con el nivel de aislamiento del motor.
+\item
+  Si la cooperativa abre una cuarta terminal, ¿qué cambia en su diseño de fragmentación y qué no?
+\end{enumerate}
+
+\hypertarget{capturas-obligatorias}{%
+\section*{Capturas obligatorias}\label{capturas-obligatorias}}
+
+Clúster saludable con los tres nodos; ubicación de las réplicas; carga de datos; ejecución de la Parte D; caída y recuperación del nodo en la Parte E. En cada captura deben verse su usuario del sistema y la fecha y hora de la máquina.
+
+\hypertarget{recordatorio-de-entrega}{%
+\section*{Recordatorio de entrega}\label{recordatorio-de-entrega}}
+
+Commits del código hasta el fin de la sesión. El documento de presentación en LaTeX (diseño, evidencias, resultados y respuestas) y su PDF hasta las 23:59 del mismo día. En el SGA, solamente el PDF de una página con la URL del repositorio en una sola línea.
+
+\end{document}

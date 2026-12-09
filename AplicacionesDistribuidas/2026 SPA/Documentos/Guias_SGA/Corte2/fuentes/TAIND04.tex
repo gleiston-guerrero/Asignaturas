@@ -1,0 +1,459 @@
+%============================================================
+% TA-IND-04 -- Informe individual: speedup, ley de Amdahl e integracion en el PFC
+% Guia y rubrica para el estudiante
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_TA-IND-04.bib}
+
+\newcommand{\doccode}{TA-IND-04 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\modulo}[1]{\Needspace{6\baselineskip}\subsection*{\color{uteqMid}#1}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Informe individual: \emph{speedup}, ley de Amdahl}\\[0.1cm]
+	{\LARGE\bfseries\color{uteqBlue} e integración del procesamiento distribuido en el PFC}\\[0.15cm]
+	{\large\bfseries TA-IND-04 $\cdot$ Guía para el estudiante y rúbrica de calificación}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Código & TA-IND-04 \\
+	Componente & Trabajo Autónomo (TA), cuarto informe individual \\
+	Modalidad & Individual \\
+	Carácter & Sumativa \\
+	Semana & 15 (1 al 7 de febrero de 2027; el lunes 1 es feriado) \\
+	Cierre & Sábado 6 de febrero de 2027, 23:59 \\
+	Ampliación del plazo & Si el equipo o el estudiante necesita más tiempo, puede solicitar al docente la ampliación del plazo de los \emph{commits} en el repositorio; la entrega en el SGA mantiene la fecha configurada en la tarea. \\
+	Peso en la nota & 0,75 de los 10 puntos del segundo corte \\
+	Formativa vinculada & TA-IC-03 Calidad y pruebas en sistemas distribuidos (semana 14) \\
+	Actividad de partida & Práctica experimental PE-U4, procesamiento distribuido con Apache Spark (semana 14) \\
+	Extensión & Mínimo 4 páginas de desarrollo (secciones 2 a 6), sin contar la portada, las referencias ni los anexos \\
+	Docente & Gleiston C. Guerrero-Ulloa, PhD (\texttt{gguerrero@uteq.edu.ec}) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Propósito del informe}
+%============================================================
+
+En la práctica PE-U4 su equipo midió cuánto se aceleraba un procesamiento de datos al ejecutarlo con Apache Spark. Este informe es individual y tiene dos propósitos. El primero es que usted analice críticamente esas mediciones: si se comportaron como predice la ley de Amdahl y, si no, por qué. El segundo es que use ese análisis para proponer, con argumentos y números propios, cómo se integraría el procesamiento distribuido de datos en el Proyecto Fin de Curso (PFC) de su equipo.
+
+El informe aplica el resultado de aprendizaje de la Unidad 4: \emph{implementa soluciones de computación paralela y distribuida con procesamiento concurrente y plataformas en la nube, evaluando su rendimiento}.
+
+\begin{infoBox}[title={Lo que distingue un análisis de una descripción}]
+	Describir es decir «con 4 núcleos el \emph{speedup} fue 2,68». Analizar es explicar por qué no fue 4, cuánto del trabajo resultó no escalable, de dónde viene esa parte y qué decisión de ingeniería se deriva de ello. En la práctica, cada afirmación del informe debe responder a un «¿por qué?» con un dato medido o con una fuente.
+\end{infoBox}
+
+%============================================================
+\section{Conceptos que debe dominar}\label{sec:conceptos}
+%============================================================
+
+\subsection{Aceleración y eficiencia}
+
+Si un trabajo tarda $T(1)$ con una unidad de procesamiento y $T(N)$ con $N$ unidades \textbf{del mismo motor y con el mismo código}, la \textbf{aceleración} (\emph{speedup}) y la \textbf{eficiencia} son:
+
+\[ S(N) = \frac{T(1)}{T(N)}, \qquad E(N) = \frac{S(N)}{N}. \]
+
+Una eficiencia de 1 significa que cada unidad añadida rinde completamente; una eficiencia de 0,5 significa que la mitad de la capacidad añadida se pierde en esperas, coordinación o trabajo que no se reparte. En la práctica, se calcula a partir de las medianas de los tiempos medidos con $N = 1, 2, 4$ y se presenta en una tabla y en un gráfico.
+
+\subsection{Ley de Amdahl}
+
+Si una fracción $f$ del trabajo se puede repartir entre $N$ unidades y el resto, $1-f$, se ejecuta siempre en una sola, la aceleración máxima es \cite{amdahl1967validity}:
+
+\[ S(N) = \frac{1}{(1-f) + \dfrac{f}{N}}, \qquad S_{\max} = \lim_{N\to\infty} S(N) = \frac{1}{1-f}. \]
+
+La consecuencia práctica es fuerte: si el 10\,\% del trabajo no se reparte ($f = 0{,}9$), ningún número de núcleos logrará acelerar el trabajo más de 10 veces. En los procesadores actuales con muchos núcleos, esta limitación sigue condicionando el diseño de los sistemas \cite{hill2008amdahl}.
+
+\subsection{Fracción no escalable observada (métrica de Karp y Flatt)}
+
+Con un \emph{speedup} medido $S$ y $N > 1$, se puede despejar de la ecuación de Amdahl la fracción del trabajo que, en los hechos, no se aceleró \cite{karp1990measuring}:
+
+\[ e = \frac{\dfrac{1}{S} - \dfrac{1}{N}}{1 - \dfrac{1}{N}}, \qquad f = 1 - e. \]
+
+\begin{avisoBox}[title={Dos errores conceptuales que se penalizan}]
+	\begin{enumerate}
+		\item \textbf{Confundir $e$ con la fracción secuencial del algoritmo.} La magnitud $e$ incluye todo lo que impidió escalar: el código secuencial, pero también la planificación de tareas, la serialización de datos, el intercambio de datos entre tareas (\emph{shuffle}) y la competencia por memoria o disco. Por eso se llama fracción \emph{no escalable observada}.
+		\item \textbf{Confundir $e$ con $f$.} La fórmula de arriba entrega la fracción \emph{no} escalable. Si en la práctica PE-U4 usted llamó $p$ a la magnitud calculada con esa fórmula, lo que obtuvo es $1-f$, no la fracción paralelizable. Defina cada símbolo en su informe y verifique cuál calculó: reemplazando su valor en la ecuación de Amdahl debe recuperar el \emph{speedup} medido.
+	\end{enumerate}
+\end{avisoBox}
+
+Una señal útil: si $e$ crece al aumentar $N$, la pérdida no es un trozo fijo de código secuencial, sino una sobrecarga que aumenta con el número de unidades (coordinación o comunicación).
+
+\subsection{Ley de Gustafson}
+
+La ley de Amdahl supone que el tamaño del problema es fijo. Gustafson observó que, en la práctica, al disponer de más unidades se procesan problemas más grandes, y que en ese caso la aceleración escalada crece casi linealmente \cite{gustafson1988reevaluating}:
+
+\[ S_G(N) = N - (1-f)\,(N-1). \]
+
+Para su PFC esta diferencia importa: no es lo mismo querer procesar \emph{el mismo} volumen de datos más rápido (Amdahl) que procesar \emph{más} datos en el mismo tiempo cuando el sistema crezca (Gustafson).
+
+\subsection{Tres trampas frecuentes al medir con Spark}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Trampa} & \hdr{Por qué invalida la comparación con Amdahl} \\
+	\midrule
+	\endhead
+	Comparar pandas con Spark & El cociente $T_{\text{pandas}}/T_{\text{Spark}}$ compara dos programas distintos, con motores y estructuras de datos distintas. Es una comparación útil para decidir qué herramienta usar, pero no es el \emph{speedup} de Amdahl, que exige el mismo código con $1$ y con $N$ unidades. \\
+	\addlinespace
+	Creer que cambió el paralelismo & En modo local, Spark ejecuta todo en un solo proceso, y el paralelismo lo fija el número de hilos de \texttt{local[K]} \cite{spark2026submitting}. Si la sesión se creó con \texttt{local[*]} y solo se cambió el número de ejecutores (\emph{executors}), el paralelismo real pudo no cambiar entre las mediciones. \\
+	\addlinespace
+	Pedir más núcleos de los que hay & Si la máquina tiene 2 núcleos lógicos (como un entorno gratuito de cuadernos en la nube), medir con 4 o con 8 hilos no puede dar más aceleración que con 2: los hilos compiten por los mismos núcleos. \\
+	\bottomrule
+\end{xltabular}
+
+Spark está diseñado para distribuir el trabajo entre muchas máquinas y para reconstruir los datos perdidos a partir del linaje de transformaciones \cite{zaharia2016apache}; esa maquinaria tiene un costo fijo por tarea que, con pocos datos o pocas unidades, puede ser comparable al trabajo útil.
+
+%============================================================
+\section{Estructura del documento}\label{sec:estructura}
+%============================================================
+
+El informe se escribe en \LaTeX{} y sigue este orden. Las preguntas de cada sección son guías: el informe no se escribe como una lista de respuestas, sino como un texto técnico que las responde con sus datos.
+
+\subsection*{1. Portada}
+
+Código TA-IND-04, nombre del informe, universidad, facultad, carrera, asignatura, nombre completo del estudiante, equipo del PFC y nombre del proyecto, equipo con el que realizó PE-U4 (si fue distinto), paralelo, fecha y URL del repositorio en una sola línea.
+
+\subsection*{2. Análisis de los resultados de \emph{speedup} de PE-U4}
+
+\begin{enumerate}
+	\item Resuma en una tabla los tiempos de PE-U4 (mediana de cada configuración) y declare de dónde provienen: repositorio y \emph{commit} de la práctica, conjunto de datos y número de registros, entorno de ejecución y número de núcleos lógicos disponibles.
+	\item Calcule $S(N)$, $E(N)$ y $e$ para la transformación que se midió con varias configuraciones (en PE-U4, la unión T3 con 1, 2 y 4 hilos), con la sustitución numérica de cada fórmula.
+	\item Superponga en un mismo gráfico el \emph{speedup} medido y las curvas de Amdahl para varios valores de $f$, incluido el que usted estimó.
+	\item Responda con argumentos: \textbf{¿coinciden los resultados con la predicción de Amdahl? ¿Por qué sí o por qué no?} Revise en particular las tres trampas de la sección \ref{sec:conceptos}: ¿el paralelismo realmente cambió entre las mediciones?, ¿cuántos núcleos había?, ¿qué comparación es la de Amdahl y cuál la de pandas frente a Spark?
+\end{enumerate}
+
+\subsection*{3. Medición propia de comprobación}
+
+Esta sección es la evidencia individual del informe. Repita usted mismo, en su propio computador, una medición controlada que permita contrastar lo obtenido en PE-U4:
+
+\begin{enumerate}
+	\item Ejecute la transformación de unión (u otra de PE-U4 que justifique) con PySpark en modo local con $K = 1, 2, 4$ hilos (\texttt{local[1]}, \texttt{local[2]}, \texttt{local[4]}), y con más si su equipo tiene más núcleos lógicos. Si tiene menos de 4, mida hasta el máximo y explíquelo.
+	\item Use el mismo conjunto de datos de PE-U4 o, si no es posible, uno de tamaño comparable, y declárelo.
+	\item Descarte una ejecución de calentamiento y mida al menos cinco repeticiones por configuración con \texttt{time.perf\_counter()}, forzando el cálculo con una acción.
+	\item Reporte la mediana y el rango intercuartílico de cada configuración. Reportar solo el promedio de pocas mediciones oculta la variabilidad que en sistemas paralelos suele ser grande \cite{hoefler2015scientific}.
+	\item Registre la máquina: procesador, núcleos físicos y lógicos, memoria, sistema operativo, versión de Java y versión de PySpark.
+	\item Incluya una captura de la ejecución en la que se vea su usuario del sistema y la fecha y hora de la máquina.
+\end{enumerate}
+
+\subsection*{4. Diagnóstico de la fracción no escalable}
+
+Compare los valores de $e$ de PE-U4 con los de su medición propia y explique sus causas. Preguntas que orientan el diagnóstico: ¿$e$ se mantiene o crece con $N$? ¿Qué parte del trabajo hace el \emph{driver} sin repartir? ¿Hay intercambio de datos entre tareas en la transformación medida? ¿Qué muestra la interfaz web de Spark (pestaña \emph{Stages}) sobre la duración de las tareas? ¿Cuánto pesa el tiempo de arranque frente al trabajo útil con el tamaño de datos usado?
+
+\subsection*{5. Propuesta de integración del procesamiento distribuido en el PFC}
+
+\begin{enumerate}
+	\item \textbf{Qué procesar.} Identifique un procesamiento concreto del dominio de su PFC que justifique Spark (un reporte, una agregación histórica, una detección de patrones), con su entrada, su salida y quién usa el resultado.
+	\item \textbf{Volumen.} Estime el volumen de datos actual y el esperado en un año, con el cálculo que lo sustenta. Si el volumen no justifica un motor distribuido, dígalo y proponga la alternativa: esa conclusión, bien argumentada, es tan válida como la contraria.
+	\item \textbf{Dónde va en la arquitectura.} Ubique el componente en el diagrama de contenedores del PFC (modelo C4, nivel 2): de qué base de datos lee, dónde guarda sus resultados, cómo se dispara (por calendario, por evento o a demanda) y cómo lo consumen los demás servicios. El procesamiento por lotes no debe ejecutarse dentro de la transacción de una solicitud del usuario \cite{kleppmann2026designing}.
+	\item \textbf{Cuánto se ganaría.} Con su estimación de $f$, prediga con Amdahl el tiempo con 4 y con 8 unidades para el volumen esperado, y discuta con Gustafson qué pasa si el volumen crece al mismo ritmo que los recursos.
+	\item \textbf{Cuánto costaría.} Indique dónde se ejecutaría (equipo propio, servicio administrado de Spark en la nube u otro) y su costo mensual estimado con la calculadora oficial del proveedor, con la captura fechada.
+\end{enumerate}
+
+\subsection*{6. Conclusiones}
+
+Tres conclusiones propias, cada una con el dato que la sostiene, y una limitación de su análisis.
+
+\subsection*{7. Declaración de uso de inteligencia artificial y referencias}
+
+Declaración de uso de IA (herramienta, versión, para qué y cómo verificó el resultado; si no la usó, declárelo). Referencias en formato IEEE con \texttt{biblatex}: al menos cinco, de las cuales al menos tres son artículos de revistas o congresos indexados, todas citadas en el texto donde se usan.
+
+%============================================================
+\section{Entregables}\label{sec:entregables}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Repositorio GitHub público e individual}, \texttt{TA-IND-04-Apellido-Nombre}, con:
+	\begin{itemize}
+		\item \texttt{/docs/}: el \texttt{.tex}, el \texttt{.bib}, las figuras y el PDF compilado del informe;
+		\item \texttt{/medicion/}: el \emph{script} o cuaderno de la medición propia, los tiempos crudos en CSV (una fila por repetición), el archivo \texttt{maquina.txt} con los datos del equipo y el \emph{script} que genera las tablas y los gráficos;
+		\item \texttt{README.md} con las instrucciones para repetir la medición y para compilar el informe (compilador, archivo principal, orden de comandos y dependencias).
+	\end{itemize}
+	\item \textbf{Documento en el SGA:} \textbf{solamente un documento PDF de UNA SOLA página} con los datos identificativos y la URL del repositorio escrita completa en una sola línea.
+\end{enumerate}
+
+\begin{lstlisting}
+pdflatex informe.tex
+biber informe
+pdflatex informe.tex
+pdflatex informe.tex
+\end{lstlisting}
+
+%============================================================
+\section{Evidencias de autoría}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Medición propia.} Los tiempos de la sección 3 se regeneran al ejecutar el \emph{script} de \texttt{/medicion/}, y la captura muestra su usuario y la fecha y hora de su máquina. Los datos de \texttt{maquina.txt} deben ser coherentes con los tiempos obtenidos.
+	\item \textbf{Historial del repositorio.} El informe se construye a lo largo de la semana, con \emph{commits} propios y mensajes descriptivos. Un informe subido en uno o dos \emph{commits} al final es un indicio de autoría no propia.
+	\item \textbf{Propuesta específica.} La sección 5 se refiere al dominio, a los datos y a la arquitectura del PFC de su equipo; una propuesta que serviría para cualquier sistema es un indicio de contenido genérico.
+	\item \textbf{Coherencia numérica.} Todas las cifras del texto coinciden con las de las tablas y con los CSV.
+\end{enumerate}
+
+%============================================================
+\section{Criterios de piso}
+%============================================================
+
+\begin{pisoBox}[title={Su incumplimiento implica calificación CERO en el informe}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+		\item \textbf{PDF de una sola página con carátula y URL.} El estudiante debe subir al SGA solamente un documento PDF de UNA SOLA página con los datos identificativos y, en una sola línea, la URL del repositorio donde está todo el trabajo. Si el PDF tiene más de una página, si se suben otros archivos en lugar de este PDF, si la URL no cabe en una sola línea o está rota, o si el repositorio no es accesible (privado o inexistente), la calificación es CERO.
+		\item \textbf{PDF reproducible.} Si el PDF del informe no se genera correctamente al clonar el repositorio y compilar el archivo \texttt{.tex}, la calificación es CERO. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el \texttt{README.md}.
+		\item \textbf{Plazo.} El contenido evaluable se subió al repositorio después del sábado 6 de febrero de 2027 a las 23:59.
+		\item \textbf{Integridad.} Plagio, contenido generado por IA generativa presentado como propio, mediciones, capturas o resultados fabricados, o \textbf{una sola} referencia inexistente o cuyo DOI lleve a una obra con datos diferentes a los citados \cite{acm2018ethics}.
+		\item \textbf{Formativa vinculada.} Quien no entregó la formativa TA-IC-03 no puede presentar este informe y obtiene CERO en él, salvo justificación aprobada.
+	\end{enumerate}
+\end{pisoBox}
+
+%============================================================
+\section{Cómo se calcula la nota}
+%============================================================
+
+Cada indicador se califica con un nivel de 0 a 4 según su calidad, no por su sola presencia: el nivel es el que corresponde al aspecto de calidad peor cumplido (veracidad, precisión técnica, profundidad, pertinencia, suficiencia de la evidencia, coherencia, autoría, reproducibilidad y calidad de las fuentes). Conocer de antemano estos criterios permite revisar el propio trabajo antes de entregarlo \cite{panadero2020critical}.
+
+\[ \text{Nota previa} = \sum_{i} \frac{w_i \times n_i}{4} \times \frac{10}{100}, \qquad \text{Nota final} = \max\bigl(0,\ \text{Nota previa} - \text{Penalizaciones}\bigr) \]
+
+donde $w_i$ es el peso del indicador en porcentaje y $n_i$ su nivel. En la retroalimentación se informan siempre la nota previa y la nota final. La nota aporta al segundo corte con su peso: $\text{Nota}/10 \times 0.75$.
+
+%============================================================
+\section{Rúbrica}\label{sec:rubrica}
+%============================================================
+
+Los pesos de las dimensiones son los del encuadre para los informes individuales (D1 10, D2 25, D3 20, D4 25, D5 10, D6 10).
+
+\begin{xltabular}{\linewidth}{@{}L{1.0cm}L{5.4cm}YC{1.0cm}@{}}
+	\caption{Indicadores del informe}\label{tab:indicadores}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Ind.} & \hdr{Indicador} & \hdr{Sección y evidencia} & \hdr{Peso} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Ind.} & \hdr{Indicador} & \hdr{Sección y evidencia} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D1 Cumplimiento y completitud (10)}} \\
+	1.1 & Estructura, extensión y entregables & Siete secciones en orden, mínimo cuatro páginas de desarrollo, repositorio completo & 10 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D2 Fundamentación conceptual (25)}} \\
+	2.1 & Amdahl, aceleración y eficiencia & Secciones 2 y 4: definiciones correctas y fórmulas con sustitución numérica & 10 \\
+	2.2 & Fracción no escalable observada & Secciones 2 y 4: $e$ calculada, distinguida de $f$ y de la fracción secuencial del algoritmo & 8 \\
+	2.3 & Gustafson y escalado & Sección 5: aplicación a la proyección del volumen del PFC & 7 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D3 Desarrollo técnico y evidencia (20)}} \\
+	3.1 & Medición propia de comprobación & Sección 3 y \texttt{/medicion/}: protocolo, CSV crudos, \texttt{maquina.txt}, captura & 12 \\
+	3.2 & Tablas y gráficos & Secciones 2 y 3: datos con su procedencia, \emph{speedup} medido frente a curvas de Amdahl & 8 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D4 Análisis crítico y resultados (25)}} \\
+	4.1 & ¿Coinciden los resultados con Amdahl? & Sección 2: respuesta argumentada, revisión de las tres trampas & 10 \\
+	4.2 & Diagnóstico de causas & Sección 4: comparación PE-U4 frente a medición propia y causas de $e$ & 7 \\
+	4.3 & Propuesta de integración en el PFC & Sección 5: qué, volumen, ubicación en la arquitectura, ganancia y costo & 8 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D5 Comunicación (10)}} \\
+	5.1 & Documento \LaTeX{} & Redacción técnica clara, sin desbordes ni referencias sin resolver & 10 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D6 Referencias, ética e integridad (10)}} \\
+	6.1 & Referencias y declaración de IA & Al menos cinco fuentes IEEE, tres indexadas, citadas donde se usan; declaración de IA & 10 \\
+	\midrule
+	& \textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+\begin{landscape}
+{\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{3.0cm}YYYYL{2.4cm}@{}}
+	\caption{Rúbrica del informe: descriptores de nivel por indicador}\label{tab:rubrica}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endhead
+	\textbf{1.1 Estructura y entregables (10)} & Siete secciones en orden, al menos cuatro páginas de desarrollo, repositorio con \texttt{/docs/}, \texttt{/medicion/} y README completos. & Falta un elemento menor. & Falta una sección o el desarrollo tiene menos de cuatro páginas. & Solo una parte mínima de lo pedido. & No hay informe. \\
+	\addlinespace
+	\textbf{2.1 Amdahl, aceleración y eficiencia (10)} & Define con precisión $S(N)$, $E(N)$ y la ley de Amdahl, con sustitución numérica de cada cálculo, y usa $T(1)$ del mismo motor. & Correcto con una imprecisión menor. & Fórmulas correctas sin sustitución, o aceleración calculada contra pandas como si fuera la de Amdahl. & Errores en las fórmulas o en los cálculos. & Sin fundamentación. \\
+	\addlinespace
+	\textbf{2.2 Fracción no escalable (8)} & Calcula $e$ para cada $N$, la distingue de $f$ y de la fracción secuencial del algoritmo, y verifica su valor reemplazándolo en Amdahl. & Correcta con una distinción poco clara. & Calcula $e$ pero la presenta como fracción secuencial o como $f$. & Cálculo erróneo. & No calcula $e$. \\
+	\addlinespace
+	\textbf{2.3 Gustafson y escalado (7)} & Aplica Gustafson a la proyección de volumen del PFC y contrasta con Amdahl. & Aplicación correcta con poco contraste. & Presenta la ecuación sin aplicarla. & Aplicación errónea. & Ausente. \\
+	\addlinespace
+	\textbf{3.1 Medición propia (12)} & \texttt{local[1]}, \texttt{local[2]} y \texttt{local[4]} (o el máximo justificado), calentamiento descartado, cinco repeticiones o más, mediana y rango intercuartílico, CSV crudos, \texttt{maquina.txt} y captura con usuario y fecha; se regenera con el \emph{script}. & Completa con un detalle de protocolo faltante. & Menos repeticiones, sin calentamiento o sin datos de la máquina. & Una sola corrida o sin \emph{script}. & Sin medición propia. \\
+	\addlinespace
+	\textbf{3.2 Tablas y gráficos (8)} & Tablas con procedencia de los datos; gráfico del \emph{speedup} medido con las curvas de Amdahl para varios $f$, ejes y unidades. & Correctos con un detalle faltante. & Sin procedencia o sin curvas teóricas. & Gráficos ilegibles o incoherentes con las tablas. & Sin tablas ni gráficos. \\
+	\addlinespace
+	\textbf{4.1 Coincidencia con Amdahl (10)} & Responde con argumentos y datos si los resultados coinciden con Amdahl, y revisa las tres trampas (comparación con pandas, paralelismo real, núcleos disponibles). & Respuesta argumentada que omite una trampa. & Respuesta sin argumentar con datos. & Afirmación genérica («se cumple la ley»). & Sin respuesta. \\
+	\addlinespace
+	\textbf{4.2 Diagnóstico de causas (7)} & Compara $e$ de PE-U4 y de la medición propia, analiza si crece con $N$ y atribuye causas concretas con evidencia (interfaz de Spark, tamaño de datos, intercambio entre tareas). & Correcto con una causa sin evidencia. & Causas listadas sin relación con los datos. & Causas genéricas. & Sin diagnóstico. \\
+	\addlinespace
+	\textbf{4.3 Propuesta en el PFC (8)} & Procesamiento concreto del dominio, volumen calculado, ubicación en el diagrama C4 con disparo y consumo de resultados, predicción con Amdahl y costo con captura fechada; o conclusión argumentada de que no se justifica, con alternativa. & Completa con un elemento débil. & Propuesta sin números o sin ubicación en la arquitectura. & Propuesta genérica aplicable a cualquier sistema. & Sin propuesta. \\
+	\addlinespace
+	\textbf{5.1 Documento (10)} & Redacción técnica clara y propia; sin desbordes ni referencias sin resolver; ecuaciones numeradas. & Defectos menores. & Varios defectos que dificultan la lectura. & Documento desordenado. & Sin documento legible. \\
+	\addlinespace
+	\textbf{6.1 Referencias e integridad (10)} & Cinco referencias IEEE o más, al menos tres indexadas, verificables y citadas donde se usan; declaración de IA completa. & Reales y correctas con algún campo omitido. & Menos de cinco, o menos de tres indexadas. & Mal citadas, o sin declaración de IA. & Sin referencias o en formato distinto de IEEE. \\
+	\bottomrule
+\end{xltabular}
+\textbf{Nota sobre 6.1:} una referencia inexistente, o cuyo DOI lleve a una obra con datos diferentes a los citados, no se califica aquí: implica calificación CERO en el informe (criterio de piso P4).
+}
+\end{landscape}
+
+%============================================================
+\section{Penalizaciones que no anulan la nota}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}YC{2.6cm}@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Situación detectada} & \hdr{Efecto (sobre 10)} \\
+	\midrule
+	\endhead
+	Falta la declaración de uso de inteligencia artificial & $-0.3$ \\
+	Referencias en formato APA u otro distinto de IEEE & 6.1 $=0$ \\
+	Dos indicios de uso de IA generativa o de autoría no propia, I1 e I3 a I8 del encuadre (nivel B) & $-1.5$ \\
+	Tres o más indicios, o resultados no verificados presentados como verificados (nivel C) & $-3.0$ \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Ejemplo de cálculo (datos ficticios)}
+%============================================================
+
+Este ejemplo muestra el nivel de detalle esperado en los cálculos. Sus números serán distintos.
+
+\begin{xltabular}{\linewidth}{@{}C{1.4cm}C{2.4cm}C{2.4cm}C{2.4cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{$N$} & \hdr{$T(N)$ (s)} & \hdr{$S(N)$} & \hdr{$E(N)$} & \hdr{$e$} \\
+	\midrule
+	\endhead
+	1 & 48,0 & 1,000 & 1,000 & --- \\
+	2 & 27,5 & 1,745 & 0,873 & 0,146 \\
+	4 & 17,9 & 2,682 & 0,670 & 0,164 \\
+	\bottomrule
+\end{xltabular}
+
+Con $N = 4$: $S = 48{,}0 / 17{,}9 = 2{,}682$, y
+\[ e = \frac{1/2{,}682 - 1/4}{1 - 1/4} = \frac{0{,}3729 - 0{,}2500}{0{,}75} = 0{,}164, \qquad f = 1 - e = 0{,}836. \]
+Verificación: $1 / \bigl(0{,}164 + 0{,}836/4\bigr) = 1 / 0{,}373 = 2{,}68$, que recupera el \emph{speedup} medido. Con ese valor, el límite de Amdahl es $S_{\max} = 1/0{,}164 \approx 6{,}1$, y las predicciones para 8 y 16 unidades son $3{,}73$ y $4{,}63$. Como $e$ pasa de 0,146 con $N = 2$ a 0,164 con $N = 4$, la pérdida crece con el número de unidades: además de un trozo secuencial, hay una sobrecarga de coordinación que aumenta al repartir más. Un buen informe explica de dónde puede venir esa sobrecarga en la transformación medida.
+
+%============================================================
+\section{Lista de verificación antes de entregar}
+%============================================================
+
+\begin{okBox}[title={Revise su informe con esta lista}]
+	\begin{itemize}
+		\item[$\square$] La portada tiene el código TA-IND-04, sus datos y la URL del repositorio en una sola línea.
+		\item[$\square$] Cada \emph{speedup} se calcula con $T(1)$ del mismo motor y del mismo código.
+		\item[$\square$] Cada símbolo está definido, y $e$ reemplazada en Amdahl recupera el \emph{speedup} medido.
+		\item[$\square$] La respuesta a «¿coinciden con Amdahl?» revisa las tres trampas de la sección \ref{sec:conceptos}.
+		\item[$\square$] La medición propia se regenera con el \emph{script} y tiene CSV crudos, \texttt{maquina.txt} y captura.
+		\item[$\square$] La propuesta usa el dominio, los datos y el diagrama de contenedores de su PFC.
+		\item[$\square$] El desarrollo tiene al menos cuatro páginas, sin contar portada, referencias y anexos.
+		\item[$\square$] Hay al menos cinco referencias IEEE verificadas, tres de ellas indexadas, citadas donde se usan.
+		\item[$\square$] El PDF se compila desde un clon limpio y no tiene \texttt{??} ni desbordes.
+		\item[$\square$] El informe termina con la declaración de uso de IA.
+	\end{itemize}
+\end{okBox}
+
+%============================================================
+\section{Retroalimentación y revisión}
+%============================================================
+
+El docente publica en el SGA la calificación con la retroalimentación individual, que incluye la nota previa y la nota final. Ante un desacuerdo, el estudiante lo plantea primero al docente, que responde en tres días; si persiste, acude a la Coordinación de Carrera.
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

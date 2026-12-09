@@ -1,0 +1,259 @@
+%============================================================
+% EV-PRAC-02 -- Examen parcial I: planteamiento del examen practico
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Ingeniería de Software $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\sem}{\cellcolor{uteqGray}}
+
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+\newcommand{\doccode}{EV-PRAC-02 $\cdot$ Planteamiento}
+
+\begin{document}
+
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Examen parcial I: unidades 1 y 2}\\[0.15cm]
+	{\large\bfseries EV-PRAC-02 $\cdot$ Planteamiento del problema}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027 $\cdot$ Semana 9}
+\end{center}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Datos del estudiante} & \hdr{(llenar al inicio de la sesión)} \\
+	\midrule
+	\endhead
+	Apellidos y nombres & \\[1pt]
+	Cédula & \\[1pt]
+	Fecha & \\[1pt]
+	URL del repositorio & \\[1pt]
+	Firma del estudiante & \\[1pt]
+	Visto bueno del docente (inicio de la sesión) & \\[1pt]
+	\bottomrule
+\end{xltabular}
+
+\begin{avisoBox}[title={Antes de empezar}]
+	\begin{itemize}[itemsep=1pt]
+		\item El planteamiento se entrega al inicio de la sesión. El repositorio se crea vacío en ese momento; cualquier \emph{commit} de código anterior a la hora de inicio anula el examen práctico.
+		\item Duración: 3 horas 30 minutos de desarrollo y una defensa oral individual de unos 5 minutos. Examen individual, sin asistentes de inteligencia artificial generativa.
+		\item La rúbrica, los entregables y los criterios de piso están en la guía EV-PRAC-02, publicada en el SGA. El examen práctico vale el 70\,\% de la evaluación; el cuestionario formativo del SGA, el 30\,\%.
+	\end{itemize}
+\end{avisoBox}
+
+%============================================================
+\section{Contexto}
+%============================================================
+
+La misma cooperativa de transporte interprovincial con oficinas en Quevedo, Buena Fe y Valencia quiere ofrecer un servicio de \textbf{encomiendas}: el cliente entrega un paquete en una oficina, la cooperativa lo transporta y el destinatario lo retira en otra. Hoy el registro se lleva en cuadernos y los clientes no saben en qué estado está su envío. La cooperativa quiere un sistema llamado \textbf{EncomiendasDistribuidas}, construido con microservicios, en el que cada servicio pueda desplegarse y fallar por separado sin detener a los demás.
+
+Su tarea es construir un prototipo funcional y pequeño de este sistema que demuestre los mecanismos de las unidades 1 y 2. No se evalúan la interfaz gráfica ni la cantidad de funciones, sino la correcta aplicación de la arquitectura de microservicios, del contrato del API, de la comunicación sincrónica y asincrónica, de la contenerización y del manejo de fallos.
+
+\Needspace{12\baselineskip}
+%============================================================
+\section{Arquitectura mínima}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Contenedor} & \hdr{Responsabilidad} \\
+	\midrule
+	\endhead
+	\texttt{gateway} & Punto de entrada único (puerto 8080). Valida el JWT y enruta a los servicios. Puede ser Nginx, Spring Cloud Gateway o un servicio propio. \\
+	\texttt{usuarios} & Autentica a los empleados de las oficinas y emite el JWT. Mantiene el registro de clientes (cédula, nombre, teléfono). Base de datos propia. \\
+	\texttt{encomiendas} & Servicio principal. Registra encomiendas, consulta su estado y lo actualiza. Base de datos propia en PostgreSQL. \\
+	\texttt{notificaciones} & Consume los eventos de encomiendas y registra la notificación que se enviaría al cliente. \\
+	\texttt{rabbitmq} & Broker de mensajería, con colas durables. \\
+	\texttt{db-usuarios}, \texttt{db-encomiendas} & Una base de datos por servicio, con volumen persistente. \\
+	\bottomrule
+\end{xltabular}
+
+Lenguaje: Python 3.11 o superior (por ejemplo, FastAPI) o Java 21 (por ejemplo, Spring Boot 3). Todo se levanta con \texttt{docker compose up}.
+
+%============================================================
+\section{Requerimientos}
+%============================================================
+
+\subsection*{Parte A. Microservicio de encomiendas y contrato OpenAPI (criterio C4)}
+
+\begin{enumerate}
+	\item Escriba primero el contrato \texttt{docs/api/openapi.yaml} (OpenAPI 3) del servicio de encomiendas, con estos endpoints, su esquema de seguridad Bearer JWT, sus esquemas de datos y un formato único de errores:
+	\begin{itemize}
+		\item \texttt{POST /api/v1/encomiendas}: registra una encomienda (cédula del remitente, nombre y teléfono del destinatario, oficina de origen, oficina de destino, peso en kg). Responde 201, 400 o 422 (remitente inexistente).
+		\item \texttt{GET /api/v1/encomiendas/\{id\}}: consulta una encomienda. Responde 200 o 404.
+		\item \texttt{GET /api/v1/encomiendas?estado=\&page=}: lista paginada filtrada por estado.
+		\item \texttt{PATCH /api/v1/encomiendas/\{id\}/estado}: cambia el estado (\texttt{REGISTRADA}, \texttt{EN\_TRANSITO}, \texttt{EN\_DESTINO}, \texttt{ENTREGADA}); rechaza con 409 una transición inválida.
+	\end{itemize}
+	\item Implemente el servicio de modo que sus respuestas coincidan con el contrato. Exporte una colección de Postman con pruebas automáticas de cada endpoint.
+\end{enumerate}
+
+\subsection*{Parte B. API Gateway y autenticación (criterio C5)}
+
+\begin{enumerate}
+	\item \texttt{POST /api/v1/auth/login} en el servicio de usuarios devuelve un JWT con vigencia de 15 minutos. El secreto se toma de una variable de entorno.
+	\item Todas las rutas, salvo el inicio de sesión, pasan por el gateway, que rechaza con 401 las solicitudes sin token, con token vencido o con firma alterada.
+\end{enumerate}
+
+\subsection*{Parte C. Mensajería asincrónica y relojes de Lamport (criterio C6)}
+
+\begin{enumerate}
+	\item Al registrar una encomienda o cambiar su estado, el servicio de encomiendas publica en RabbitMQ un evento (\texttt{EncomiendaRegistrada} o \texttt{EstadoActualizado}) en una cola durable.
+	\item Los servicios de encomiendas y de notificaciones mantienen cada uno un reloj de Lamport: lo incrementan antes de cada evento local o publicación y, al consumir un evento, lo fijan en $\max(\text{local}, \text{recibido}) + 1$. Cada evento lleva la marca de su emisor.
+	\item Cada servicio escribe sus eventos en \texttt{/logs/<servicio>.log}. Un script \texttt{orden\_total} une los registros y produce el orden total, desempatando por nombre del servicio.
+\end{enumerate}
+
+Formato sugerido del evento (puede adaptarlo, pero debe documentarlo):
+
+\begin{lstlisting}
+{"tipo": "EncomiendaRegistrada", "id": 42, "remitente": "0912345678",
+ "origen": "Quevedo", "destino": "Valencia", "emisor": "encomiendas", "lamport": 17}
+\end{lstlisting}
+
+\subsection*{Parte D. Contenerización (criterio C7)}
+
+\begin{enumerate}
+	\item Un \texttt{Dockerfile} multietapa por servicio, con imagen base de versión fija, usuario que no sea \texttt{root} y verificación de salud.
+	\item Un \texttt{docker-compose.yml} con todos los contenedores, redes, volúmenes, orden de arranque condicionado a que las bases de datos y el broker estén saludables, y política de reinicio automático.
+	\item Configuración por \texttt{.env} (no se sube) y \texttt{.env.example} (sí se sube). Ningún secreto escrito en el código ni en la configuración.
+\end{enumerate}
+
+\subsection*{Parte E. Resiliencia (criterio C8)}
+
+\begin{enumerate}
+	\item Al registrar una encomienda, el servicio de encomiendas consulta de forma sincrónica al servicio de usuarios si el remitente existe.
+	\item Esa llamada tiene un tiempo de espera de 2 segundos, como máximo 2 reintentos con espera creciente y un disyuntor (\emph{circuit breaker}) que se abre tras 3 fallos seguidos y vuelve a probar a los 20 segundos.
+	\item Con el disyuntor abierto, el registro responde 503 con un mensaje claro, sin bloquearse, y el sistema se recupera solo cuando el servicio de usuarios vuelve.
+\end{enumerate}
+
+%============================================================
+\section{Escenarios que debe ejecutar y documentar (criterio C9)}
+%============================================================
+
+Para cada escenario tome al menos una captura donde se vean su usuario en el prompt, el nombre del equipo y la fecha y hora del sistema. Conserve los registros en \texttt{/logs/}. En el documento de presentación, cada escenario lleva su captura y la interpretación de lo observado.
+
+\begin{xltabular}{\linewidth}{@{}C{0.8cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{E} & \hdr{Escenario} \\
+	\midrule
+	\endhead
+	E1 & Flujo normal: un empleado de Quevedo inicia sesión, registra una encomienda hacia Valencia a través del gateway y la lleva hasta \texttt{ENTREGADA}; el servicio de notificaciones registra los cuatro eventos. \\
+	E2 & Contrato y seguridad: solicitudes sin token, con token alterado, con datos inválidos, con un identificador inexistente y con una transición de estado inválida; cada una devuelve el código del contrato. \\
+	E3 & Caída del servicio de usuarios: se detiene \texttt{usuarios} y se intentan 5 registros seguidos; se observan los tiempos de espera, los reintentos y la apertura del disyuntor; luego se reinicia y el registro vuelve a funcionar sin intervención. \\
+	E4 & Caída del servicio de notificaciones: se detiene \texttt{notificaciones}, se registran 3 encomiendas y se reinicia; los 3 eventos pendientes se procesan sin pérdida. \\
+	E5 & Caída de la base de datos de encomiendas: se detiene \texttt{db-encomiendas}; se observan la verificación de salud y la respuesta del servicio; al reiniciarla, los datos registrados antes siguen ahí. \\
+	E6 & Orden total: se ejecuta \texttt{orden\_total} sobre los registros de E1 a E5 y se muestra que el orden respeta la causalidad entre publicación y consumo. \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Preguntas de análisis (criterio C2)}
+%============================================================
+
+Responda en el documento de presentación, apoyándose en lo que observó en su propia solución:
+
+\begin{enumerate}
+	\item En E3, su sistema rechaza el registro cuando no puede verificar al remitente. Relaciónelo con el teorema CAP y con PACELC: ¿qué prioriza esa decisión? Proponga la alternativa opuesta y diga qué riesgo tendría para la cooperativa.
+	\item ¿Qué transparencias de distribución obtiene el empleado gracias al API Gateway y cuáles no? Justifique cada una con un ejemplo de su prototipo.
+	\item ¿Por qué la notificación se comunica de forma asincrónica y la verificación del remitente de forma sincrónica? ¿Qué pasaría en E4 si la notificación fuera una llamada REST sincrónica?
+	\item Si cada servicio de la cadena gateway, encomiendas y usuarios tiene una disponibilidad del 99,9\,\% y dependen en serie unos de otros, calcule la disponibilidad del registro de encomiendas y los minutos de inactividad que admite al mes. ¿Cómo cambia el resultado con el disyuntor y con dos réplicas del servicio de usuarios?
+	\item Para el tamaño de esta cooperativa, ¿un monolito modular habría sido una mejor opción que los microservicios? Argumente con al menos tres criterios de la Unidad 2.
+	\item El reloj de Lamport ordena los eventos, pero no indica si dos actualizaciones de estado fueron concurrentes. Explique por qué y qué mecanismo lo permitiría en su sistema.
+\end{enumerate}
+
+%============================================================
+\section{Recordatorio de entrega}
+%============================================================
+
+\begin{itemize}
+	\item \textbf{Repositorio} público \texttt{EV-PRAC-02-Apellido-Nombre}, creado vacío al inicio de la sesión, con al menos 8 \emph{commits} de código durante ella, y con \texttt{/src}, \texttt{/gateway}, \texttt{/docs/api}, \texttt{/logs}, \texttt{/docs}, \texttt{docker-compose.yml}, \texttt{.env.example} y \texttt{README.md}.
+	\item \textbf{Documento de presentación} (\LaTeX{} y PDF en \texttt{/docs}) hasta las 23:59 del mismo día; su \textbf{última página} es la captura del resumen del cuestionario formativo del SGA, en una sola página.
+	\item \textbf{SGA:} solamente un PDF de UNA SOLA página con los datos identificativos y la URL del repositorio en una sola línea.
+\end{itemize}
+
+\end{document}

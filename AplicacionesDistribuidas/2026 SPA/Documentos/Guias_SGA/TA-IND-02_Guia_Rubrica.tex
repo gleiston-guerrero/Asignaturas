@@ -1,0 +1,194 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{TA-IND-02 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Taller individual de diseño y documentación del API REST con OpenAPI 3}\\[0.15cm]
+	{\large\bfseries TA-IND-02}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} TA-IND-02 --- SUM --- Taller individual de diseño y documentación del API REST con OpenAPI 3 \textbar{} \textbf{Componente:} Trabajo Autónomo (TA) \textbar{} \textbf{Modalidad:} Individual \textbar{} \textbf{Carácter:} Sumativa \textbar{} \textbf{Semana:} 6 (30 de noviembre al 6 de diciembre de 2026) \textbar{} \textbf{Cierre en el SGA:} paralelo A, 5 de diciembre de 2026 a las 00:00 (fin del viernes 4); paralelo B, 6 de diciembre de 2026 a las 00:00 (fin del sábado 5). Prevalece la configuración de la tarea en el SGA \textbar{} \textbf{Peso:} 0,75 de los 10 puntos del primer corte
+
+\textbf{Prepara:} la práctica experimental GA-PE-U2 (semana 7) y la entrega 2 del Proyecto Fin de Curso, TA-PFC-E2.
+
+Este taller práctico es individual y sumativo. Cada estudiante documenta el API REST del proyecto de su equipo, que luego se implementa en GA-PE-U2. Un contrato OpenAPI es un archivo que describe con precisión qué ofrece un API: qué rutas tiene, qué datos recibe y devuelve, y qué errores puede responder. Así, quien lo implementa y quien lo consume trabajan con la misma definición.
+
+\hypertarget{instrucciones}{%
+\section*{Instrucciones}\label{instrucciones}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Contrato OpenAPI 3.} En Swagger Editor (editor.swagger.io), cada estudiante define el contrato OpenAPI 3.0 del microservicio principal del PFC de su equipo, el que atiende el proceso central del negocio según el diagrama de componentes de GA-TL-02. El contrato debe incluir: título, versión y descripción del API; al menos 5 endpoints REST, con método HTTP, ruta, parámetros, cuerpo de la solicitud y respuestas 200, 400, 404 y 500, más 201 en las creaciones y 401 en las rutas protegidas; los esquemas de datos con tipos correctos, campos obligatorios, formatos (fecha, correo, número) y ejemplos con datos realistas del dominio del PFC; el esquema de autenticación Bearer JWT, aplicado a las rutas que lo requieran; un formato único para los mensajes de error, el mismo en todos los endpoints.
+\item
+  \textbf{Reglas de diseño.} Los endpoints deben seguir las reglas de diseño REST vistas en clase: recursos con sustantivos en plural, no verbos (/reservas, no /crearReserva); el verbo HTTP adecuado a cada operación; versionado en la ruta (/api/v1/\ldots); paginación en los listados. Al menos un endpoint debe consultar o modificar un recurso por su identificador.
+\item
+  \textbf{Validación.} El contrato debe validar sin errores en Swagger Editor. El estudiante toma una captura de la validación en la que se vean la fecha y hora del sistema.
+\item
+  \textbf{Exportación del contrato.} El contrato se exporta como openapi.yaml y se sube a su repositorio GitHub individual en la carpeta /docs/api/.
+\item
+  \textbf{Colección de Postman.} El estudiante crea en Postman una colección con los 5 endpoints documentados, con ejemplos de solicitud y de respuesta, y con una variable de entorno para la URL base y otra para el token. La colección se exporta como JSON y se sube a /docs/api/. Los ejemplos de la colección deben coincidir con los del contrato.
+\item
+  \textbf{Documento breve en LaTeX (1 a 2 páginas)}, con: la justificación de las decisiones de diseño (nombres de recursos, códigos de estado elegidos y formato de errores); una tabla que relacione cada endpoint con el requisito funcional del PFC que atiende; la declaración de uso de inteligencia artificial. Va en /docs/ con su PDF compilado.
+\item
+  \textbf{Autoría.} El historial de commits del repositorio es la evidencia de la autoría del trabajo.
+\item
+  \textbf{SGA.} En la tarea del SGA se sube solamente un documento PDF de UNA SOLA página con sus datos identificativos y la URL del repositorio, escrita completa en una sola línea.
+\item
+  \textbf{Retroalimentación.} El docente revisa el contrato y deja su retroalimentación en el repositorio, mediante un issue de GitHub, antes de que comience la Semana 7. El estudiante responde el issue indicando qué cambió, y aplica los cambios antes de implementar el contrato en GA-PE-U2.
+\end{enumerate}
+
+\hypertarget{criterios-de-piso-calificaciuxf3n-cero}{%
+\section*{Criterios de piso (calificación CERO)}\label{criterios-de-piso-calificaciuxf3n-cero}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{P1.} El PDF del SGA no es de una sola página, no está, la URL está rota o no cabe en una línea, o el repositorio es privado o no existe.
+\item
+  \textbf{P2.} El PDF no se regenera al clonar el repositorio y compilar el .tex con las instrucciones del README.md.
+\item
+  \textbf{P3.} El contenido evaluable se subió al repositorio después de la fecha y hora de cierre.
+\item
+  \textbf{P4.} Hay plagio, contenido generado por IA presentado como propio, datos, mediciones o capturas fabricadas, una referencia inexistente o una referencia cuyo DOI lleve a una obra con datos diferentes.
+\end{itemize}
+
+\hypertarget{calificaciuxf3n}{%
+\section*{Calificación}\label{calificaciuxf3n}}
+
+Sobre 10 puntos, con la rúbrica general del encuadre para trabajos individuales:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimensión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Peso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué se valora en este taller
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 Cumplimiento y completitud & 10 \% & Contrato, colección, documento y entregables en el repositorio \\
+D2 Fundamentación conceptual & 25 \% & Reglas de diseño REST, códigos de estado y formato de errores justificados \\
+D3 Desarrollo técnico y evidencia & 20 \% & Contrato válido con al menos 5 endpoints, esquemas y ejemplos; colección de Postman coherente \\
+D4 Análisis crítico y resultados & 25 \% & Relación de cada endpoint con un requisito funcional del PFC y decisiones de diseño argumentadas \\
+D5 Comunicación & 10 \% & Documento claro y compilable \\
+D6 Referencias, ética e integridad & 10 \% & Referencias IEEE verificables y declaración de IA \\
+\end{longtable}
+
+\textbf{Niveles:} 4 Excelente, 3 Bueno, 2 Aceptable, 1 Insuficiente, 0 Ausente, según los descriptores por dimensión del encuadre.
+
+\textbf{Penalizaciones} (descuentos sobre la nota de 10): falta la declaración de uso de IA: −0,3; referencias en formato distinto de IEEE: D6 = 0; dos indicios de uso de IA generativa o de autoría no propia: −1,5; tres o más indicios, o resultados no verificados presentados como verificados: −3,0.
+
+\textbf{Cálculo:} Nota previa = Σ (peso de la dimensión × nivel de 0 a 4) / 4 × 10 / 100; Nota final = máx(0, Nota previa − Penalizaciones). Cada indicador se valora por su calidad (veracidad, precisión, profundidad, pertinencia, suficiencia de la evidencia, coherencia, originalidad, reproducibilidad y actualidad de las fuentes), no por su sola presencia.
+
+\end{document}

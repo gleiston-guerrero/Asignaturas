@@ -1,0 +1,343 @@
+%============================================================
+% EV-PRAC-02 -- Examen parcial I: guia y rubrica para el estudiante
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Ingeniería de Software $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\sem}{\cellcolor{uteqGray}}
+
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+\newcommand{\doccode}{EV-PRAC-02 $\cdot$ Guía y rúbrica}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Examen parcial I: unidades 1 y 2}\\[0.15cm]
+	{\large\bfseries EV-PRAC-02 $\cdot$ Guía para el estudiante y rúbrica de calificación}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Código & EV-PRAC-02 (Examen parcial I) \\
+	Componente & Evaluaciones (EV) \\
+	Modalidad & Individual, presencial, en el laboratorio \\
+	Semana & 9 (21 al 27 de diciembre de 2026; el viernes 25 es feriado); el día y la hora exactos se publican en el SGA \\
+	Duración de la sesión & 4 horas: 3 h 30 min de desarrollo y 30 min de defensa oral por turnos \\
+	Peso en la nota & 2,00 de los 10 puntos del primer corte \\
+	Composición & 30\,\% cuestionario formativo en el SGA + 70\,\% examen práctico en el laboratorio \\
+	Unidades evaluadas & Unidad 1: Generalidades de los sistemas distribuidos; Unidad 2: Arquitecturas distribuidas \\
+	Docente & Gleiston C. Guerrero-Ulloa, PhD (\texttt{gguerrero@uteq.edu.ec}) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Qué se evalúa}
+%============================================================
+
+Esta evaluación comprueba los resultados de aprendizaje de las dos primeras unidades: \emph{analiza las características y principios de los sistemas distribuidos, evaluando sus ventajas, limitaciones y retos desde una perspectiva crítica e interdisciplinaria} (Unidad 1), y \emph{aplica arquitecturas y patrones de diseño distribuido (microservicios, API REST, mensajería asíncrona, arquitectura en capas) para construir sistemas escalables, disponibles y seguros} (Unidad 2). En concreto, el estudiante demuestra que sabe construir y explicar, sobre un caso pequeño y ejecutable, un sistema de microservicios que integra los mecanismos estudiados en las semanas 1 a 7:
+
+\begin{itemize}
+	\item microservicios con responsabilidad única y base de datos propia;
+	\item un API REST que cumple un contrato OpenAPI 3, con códigos de estado y formato de errores coherentes;
+	\item un API Gateway como punto de entrada único, con autenticación mediante JWT;
+	\item comunicación asincrónica por mensajería (publicación y consumo de eventos) con marcas de reloj de Lamport y orden total de los eventos;
+	\item contenerización con Docker y orquestación local con Docker Compose, con verificaciones de salud y configuración por variables de entorno;
+	\item resiliencia ante fallos parciales: tiempos de espera, reintentos y disyuntor (\emph{circuit breaker});
+	\item análisis de lo implementado con el teorema CAP y PACELC, las transparencias de distribución, los estilos de arquitectura y los acuerdos de nivel de servicio (SLA).
+\end{itemize}
+
+%============================================================
+\section{Componentes y cálculo de la nota}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}L{4.4cm}C{1.4cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Componente} & \hdr{Peso} & \hdr{Descripción} \\
+	\midrule
+	\endhead
+	Cuestionario formativo ($Q$) & 30\,\% & Cuestionario individual en el SGA sobre las unidades 1 y 2, con preguntas de opción múltiple y de relacionar. Se resuelve antes de la sesión del examen práctico, en el plazo publicado en el SGA, y el SGA lo califica sobre 10. \\
+	\addlinespace
+	Examen práctico ($P$) & 70\,\% & Desarrollo, en el laboratorio, de la solución al problema del planteamiento; documento de presentación en \LaTeX{}; defensa oral individual. Se califica sobre 10 con la rúbrica de la sección \ref{sec:rubrica}. \\
+	\bottomrule
+\end{xltabular}
+
+\[ \text{Nota EV-PRAC-02} = 0.30\,Q + 0.70\,P \qquad (Q \text{ y } P \text{ sobre } 10) \]
+
+Ejemplo: con $Q = 8.0$ y $P = 7.0$, la nota es $2.40 + 4.90 = 7.3$. Esa nota aporta al primer corte con su peso de 2,00 puntos: $7.3/10 \times 2.00 = 1.46$.
+
+%============================================================
+\section{Desarrollo de la sesión}\label{sec:sesion}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}L{2.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Momento} & \hdr{Qué hace el estudiante} \\
+	\midrule
+	\endhead
+	Antes de la sesión & Resuelve el cuestionario formativo en el SGA y guarda la captura del resumen de su intento (sección \ref{sec:entregables}). Comprueba que su equipo tiene instalados y funcionando Docker Desktop con Docker Compose v2, Git, Postman y el lenguaje con el que trabajará (Python 3.11 o superior, o Java 21), y que puede descargar las imágenes oficiales de RabbitMQ y PostgreSQL. \\
+	\addlinespace
+	Minuto 0 & Presenta su cédula y recibe del docente el planteamiento del examen. Crea un repositorio GitHub público y vacío, con el nombre indicado en la sección \ref{sec:entregables}, y escribe su URL en la hoja de asistencia. \\
+	\addlinespace
+	Minutos 0 a 210 & Desarrolla la solución en el repositorio, con \emph{commits} frecuentes. Toma las capturas de pantalla de cada escenario exigido en el planteamiento. \\
+	\addlinespace
+	Minutos 210 a 240 & Defensa oral individual por turnos, de unos 5 minutos: el estudiante ejecuta su solución, provoca los fallos que el docente le indique y responde preguntas sobre su código y sobre la teoría. \\
+	\addlinespace
+	Hasta las 23:59 del mismo día & Completa en el repositorio el documento de presentación en \LaTeX{} y su PDF, y sube al SGA el PDF de una página con la URL. Después de terminar la sesión solo se aceptan \emph{commits} en la carpeta \texttt{/docs}; cualquier cambio posterior en el código no se considera. \\
+	\bottomrule
+\end{xltabular}
+
+\subsection{Reglas durante el examen}
+
+\begin{itemize}
+	\item El examen es individual. No se permite comunicarse con otras personas por ningún medio.
+	\item Está prohibido usar asistentes de inteligencia artificial generativa (ChatGPT, Copilot, Gemini, Claude u otros), incluidos los integrados en el editor. El docente puede revisar el equipo y el historial del navegador en cualquier momento.
+	\item Se permite consultar los apuntes propios, el texto guía de la asignatura y la documentación oficial de Python, Java, Docker, RabbitMQ, PostgreSQL y OpenAPI.
+	\item No se permite copiar código de repositorios de terceros ni de compañeros. Se pueden consultar los repositorios propios de PE-U1, PE-U2 y del PFC, pero el código y la configuración del examen se escriben en la sesión.
+	\item Si el equipo del laboratorio falla, el estudiante avisa de inmediato al docente, que deja constancia y concede el tiempo perdido.
+\end{itemize}
+
+%============================================================
+\section{Entregables}\label{sec:entregables}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Repositorio GitHub público} (\texttt{EV-PRAC-02-Apellido-Nombre}) con esta estructura mínima:
+	\begin{itemize}
+		\item \texttt{/src/<servicio>/} con el código, el \texttt{Dockerfile} y el \texttt{.dockerignore} de cada servicio;
+		\item \texttt{/gateway/} con la configuración del API Gateway;
+		\item \texttt{/docs/api/} con el \texttt{openapi.yaml} y la colección de Postman;
+		\item \texttt{/logs/} con los registros de eventos generados en los escenarios y el orden total producido;
+		\item \texttt{/docs/} con el \texttt{.tex}, las capturas y el PDF compilado del documento de presentación;
+		\item en la raíz, \texttt{docker-compose.yml}, \texttt{.env.example}, \texttt{.gitignore} y \texttt{README.md} con las instrucciones para levantar la solución y para compilar el documento (compilador, archivo principal, orden de comandos y dependencias). El archivo \texttt{.env} con valores reales no se sube.
+	\end{itemize}
+	\item \textbf{Documento de presentación del examen práctico (PDF compilado desde \LaTeX{})}, con este orden:
+	\begin{enumerate}[label=\alph*)]
+		\item carátula con los datos del estudiante, el código de la actividad, la fecha y la URL del repositorio;
+		\item descripción breve de la solución, con un diagrama de contenedores (servicios, bases de datos, broker, API Gateway, redes y volúmenes);
+		\item una sección por cada escenario exigido en el planteamiento, con su captura y la interpretación de lo observado;
+		\item respuestas a las preguntas de análisis del planteamiento;
+		\item declaración de uso de inteligencia artificial (en este examen debe declarar que no la usó);
+		\item \textbf{al final, en una sola página, la captura del resumen del cuestionario formativo del SGA}. En la captura deben verse el nombre del estudiante, la calificación obtenida, la fecha y la hora del intento. La captura ocupa por sí sola la última página del PDF.
+	\end{enumerate}
+	\item \textbf{Documento en el SGA:} en la tarea del SGA se sube \textbf{solamente un documento PDF de UNA SOLA página}, con los datos identificativos (universidad, facultad, carrera, asignatura, código de la actividad, nombre, paralelo y fecha) y la URL del repositorio escrita completa en una sola línea. El documento de presentación, el código y las capturas van en el repositorio, no en el SGA.
+\end{enumerate}
+
+%============================================================
+\section{Evidencias de autoría}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Historial de la sesión.} El repositorio se crea vacío al inicio de la sesión. Debe tener al menos 8 \emph{commits} de código distribuidos a lo largo de la sesión, con mensajes descriptivos escritos por el estudiante. Una solución subida en uno o dos \emph{commits} al final es un indicio de autoría no propia.
+	\item \textbf{Capturas con datos propios.} Cada captura de los escenarios debe mostrar el usuario del sistema en el prompt, el nombre del equipo del laboratorio y la fecha y hora del sistema.
+	\item \textbf{Sistema reproducible.} La solución debe levantarse con \texttt{docker compose up} desde un clon limpio del repositorio, siguiendo el \texttt{README.md}.
+	\item \textbf{Registros reales.} Los archivos de \texttt{/logs/} deben coincidir con lo que muestran las capturas y regenerarse al ejecutar la solución.
+	\item \textbf{Defensa oral.} El estudiante debe poder explicar y modificar en el momento cualquier parte de su código. Si no puede hacerlo, se aplica el indicio I8 del encuadre (incapacidad de explicar lo entregado).
+\end{enumerate}
+
+%============================================================
+\section{Criterios de piso}
+%============================================================
+
+\begin{pisoBox}[title={Su incumplimiento implica calificación CERO en el examen práctico ($P = 0$)}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+		\item \textbf{PDF de una sola página con carátula y URL.} En el SGA se sube solamente un documento PDF de UNA SOLA página con los datos identificativos y la URL del repositorio en una sola línea. Si el PDF tiene más de una página, si se suben otros archivos en lugar de este PDF, si la URL no cabe en una línea o está rota, o si el repositorio no es accesible, la calificación es CERO.
+		\item \textbf{PDF reproducible.} Si el documento de presentación no se genera correctamente al clonar el repositorio y compilar el \texttt{.tex}, la calificación es CERO. Las instrucciones de compilación deben estar en el \texttt{README.md}.
+		\item \textbf{Plazo y ventana de la sesión.} Hay \emph{commits} de código anteriores a la hora de inicio o posteriores al fin de la sesión, o el documento se completó después de las 23:59 del mismo día.
+		\item \textbf{Integridad.} Plagio, uso de IA generativa, código copiado, capturas o registros fabricados, o una referencia inexistente o cuyo DOI lleve a una obra con datos diferentes a los citados.
+		\item \textbf{Secretos.} El \texttt{.env} con valores reales está publicado en el repositorio, o hay contraseñas, claves o tokens reales escritos en el código o en la configuración.
+		\item \textbf{Asistencia y defensa.} Inasistencia no justificada a la sesión, o no presentarse a la defensa oral.
+		\item \textbf{Captura del cuestionario.} El documento de presentación no termina con la captura del resumen del cuestionario formativo, o la captura no corresponde al estudiante.
+	\end{enumerate}
+	La calificación del cuestionario ($Q$) se registra tal como la entrega el SGA; si se aplica un criterio de piso, la nota de la evaluación queda en $0.30\,Q$.
+\end{pisoBox}
+
+%============================================================
+\section{Rúbrica del examen práctico}\label{sec:rubrica}
+%============================================================
+
+La rúbrica aplica la escala y las dimensiones de la rúbrica general del encuadre para evaluaciones (EV). Cada criterio se califica con un nivel de 0 a 4 y se valora por su calidad, no por su sola presencia: veracidad, precisión técnica, profundidad, pertinencia, suficiencia de la evidencia, coherencia, originalidad y reproducibilidad. Un criterio ausente, que no se ejecuta o cuyo contenido es falso vale 0.
+
+\[ P = \sum_{i=1}^{10} \frac{w_i \times n_i}{4} \times \frac{10}{100} \]
+
+donde $w_i$ es el peso del criterio en porcentaje y $n_i$ el nivel obtenido (0 a 4).
+
+\begin{xltabular}{\linewidth}{@{}L{6.6cm}L{4.2cm}C{1.6cm}@{}}
+	\caption{Criterios del examen práctico y su dimensión en la rúbrica general}\label{tab:criterios}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Dimensión del encuadre} & \hdr{Peso} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Dimensión del encuadre} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	C1 Entregables completos y ejecución desde un clon limpio & D1 Cumplimiento & 10 \\
+	C2 Respuestas a las preguntas de análisis & D2 Fundamentación & 15 \\
+	C3 Dominio conceptual en la defensa oral & D2 Fundamentación & 15 \\
+	C4 Microservicios y cumplimiento del contrato OpenAPI & D3 Desarrollo técnico & 8 \\
+	C5 API Gateway y autenticación con JWT & D3 Desarrollo técnico & 6 \\
+	C6 Mensajería asincrónica, relojes de Lamport y orden total & D3 Desarrollo técnico & 6 \\
+	C7 Contenerización y orquestación con Docker Compose & D3 Desarrollo técnico & 5 \\
+	C8 Resiliencia: tiempos de espera, reintentos y disyuntor & D3 Desarrollo técnico & 5 \\
+	C9 Escenarios de fallo: evidencia e interpretación & D4 Análisis y resultados & 20 \\
+	C10 Documento de presentación y claridad de la defensa & D5 Comunicación & 10 \\
+	\midrule
+	\textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+\begin{landscape}
+{\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{3.2cm}YYYYL{2.4cm}@{}}
+	\caption{Rúbrica del examen práctico: descriptores de nivel}\label{tab:rubrica}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endhead
+	\textbf{C1 Entregables y ejecución (10)} & Repositorio con la estructura exigida; todo se levanta con \texttt{docker compose up} desde un clon limpio siguiendo el README; el documento tiene todas sus partes. & Se levanta con un ajuste menor o falta una parte menor del documento. & Se levanta con ayuda o faltan varias partes. & Se levanta solo en parte y el documento está muy incompleto. & No se levanta o no hay entregables. \\
+	\addlinespace
+	\textbf{C2 Preguntas de análisis (15)} & Responde todas con precisión, apoyándose en el comportamiento observado en su propia solución; cálculos correctos. & Respuestas correctas con alguna imprecisión menor. & Respuestas teóricas sin relación con su solución, o con errores parciales. & Respuestas genéricas o con errores graves. & Sin respuestas. \\
+	\addlinespace
+	\textbf{C3 Defensa conceptual (15)} & Explica sin leer los conceptos de las dos unidades que aplicó y responde con acierto preguntas imprevistas. & Explica bien con alguna duda menor. & Explicación dubitativa o incompleta. & No logra relacionar su código con la teoría. & No se presenta a la defensa o no responde. \\
+	\addlinespace
+	\textbf{C4 Microservicios y contrato (8)} & Cada servicio tiene una sola responsabilidad y su propia base de datos; todos los endpoints exigidos responden exactamente como dice el \texttt{openapi.yaml} (rutas, esquemas, códigos y errores), que valida sin errores. & Diferencias menores entre el contrato y las respuestas. & Faltan endpoints, o el contrato y las respuestas difieren en varios puntos. & Servicios que comparten base de datos o API que no sigue el contrato. & Sin microservicio funcional. \\
+	\addlinespace
+	\textbf{C5 Gateway y JWT (6)} & El gateway es el único punto de entrada; enruta a cada servicio; rechaza con 401 las solicitudes sin token o con token vencido o alterado, y deja pasar las válidas. & Funciona con un caso de token mal resuelto. & Enruta, pero la validación del token es evadible o se hace solo en un servicio. & Gateway incompleto o sin autenticación. & Sin gateway. \\
+	\addlinespace
+	\textbf{C6 Mensajería y Lamport (6)} & Se publican y consumen los eventos exigidos sin pérdida; cada evento lleva marca de Lamport bien aplicada y el orden total respeta la causalidad. & Funciona con un detalle menor en las reglas o en el desempate. & Eventos sin marca de Lamport, o una regla mal aplicada. & Mensajería que pierde eventos o no se consume. & Sin comunicación asincrónica. \\
+	\addlinespace
+	\textbf{C7 Contenedores y Compose (5)} & Dockerfile multietapa con usuario no root; Compose con todos los servicios, verificaciones de salud, orden de arranque condicionado, volúmenes y configuración por \texttt{.env}. & Falta un elemento menor. & Imagen de una sola etapa o sin verificaciones de salud. & Compose incompleto que requiere pasos manuales. & Sin contenedores. \\
+	\addlinespace
+	\textbf{C8 Resiliencia (5)} & La llamada sincrónica exigida tiene tiempo de espera, reintentos limitados y disyuntor; ante la caída del servicio llamado, responde con un error controlado y se recupera sola cuando el servicio vuelve. & Funciona con un mecanismo mal configurado. & Solo tiempo de espera, sin reintentos ni disyuntor. & El fallo del servicio llamado bloquea o tumba al que llama. & Sin manejo de fallos. \\
+	\addlinespace
+	\textbf{C9 Escenarios de fallo (20)} & Ejecuta todos los escenarios del planteamiento con capturas y registros propios que coinciden, e interpreta cada uno con los conceptos de las dos unidades. & Todos los escenarios con evidencia; interpretación con alguna imprecisión. & Falta un escenario o la interpretación es descriptiva. & Faltan varios escenarios o la evidencia no coincide con los registros. & Sin escenarios o con evidencia fabricada. \\
+	\addlinespace
+	\textbf{C10 Documento y claridad (10)} & Documento \LaTeX{} limpio, sin desbordes ni referencias sin resolver, redacción técnica clara y captura final correcta; defensa ordenada dentro del tiempo. & Defectos menores de formato o redacción. & Varios defectos que dificultan la lectura. & Documento desordenado o defensa confusa. & Sin documento legible. \\
+	\bottomrule
+\end{xltabular}
+}
+\end{landscape}
+
+%============================================================
+\section{Penalizaciones que no anulan la nota}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}YC{2.6cm}@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Situación detectada} & \hdr{Efecto sobre $P$} \\
+	\midrule
+	\endhead
+	Falta la declaración de uso de inteligencia artificial & $-0.3$ \\
+	Dos indicios de uso de IA generativa o de autoría no propia, I1 e I3 a I8 del encuadre (por ejemplo, \emph{commits} masivos al final, código que no sabe explicar, redacción uniforme en el documento) & $-1.5$ \\
+	Tres o más indicios & $-3.0$ \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Retroalimentación y revisión}
+%============================================================
+
+El docente publica la calificación con la retroalimentación individual en el SGA. Conforme al reglamento de la UTEQ, la revisión de los trabajos evaluados se realiza en un plazo máximo de tres días, y cualquier reclamo se presenta primero al docente, que responde en tres días; si persiste, el estudiante acude a la Coordinación de Carrera.
+
+\end{document}

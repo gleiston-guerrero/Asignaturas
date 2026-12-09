@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=2.5cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=26pt]{geometry}
+\usepackage{graphicx,array,tabularx,longtable,colortbl,enumitem,fancyhdr,lastpage,amsmath,needspace}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../img/}}
+\definecolor{utegreen}{HTML}{0B7A3B}
+\definecolor{utegreendk}{HTML}{075C2C}
+\definecolor{midblue}{HTML}{1F5C8B}
+\definecolor{gold}{HTML}{D4A017}
+\definecolor{boxgray}{HTML}{F4F6F4}
+\definecolor{lightred}{HTML}{FBEAEA}
+\definecolor{lightgold}{HTML}{FBF3DC}
+\definecolor{lightblue}{HTML}{EAF1F7}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\thdr}[1]{\cellcolor{utegreen}\textcolor{white}{\textbf{#1}}}
+\newtcolorbox{cajapiso}[1][]{colback=lightred,colframe=red!60!black,boxrule=0.9pt,arc=2mm,fonttitle=\bfseries,breakable,#1}
+\newtcolorbox{cajaclave}[1][]{colback=boxgray,colframe=utegreen,boxrule=0.8pt,arc=2mm,fonttitle=\bfseries,breakable,#1}
+\newtcolorbox{cajaaviso}[1][]{colback=lightgold,colframe=gold!85!black,boxrule=0.8pt,arc=2mm,fonttitle=\bfseries,breakable,#1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.25}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize UTEQ $\cdot$ Ingeniería de Requerimientos (ISR-401) $\cdot$ SPA 2026--2027}
+\rhead{\footnotesize Guía-rúbrica TA-TAR-02}
+\lfoot{\footnotesize Prof. Gleiston C. Guerrero Ulloa, PhD}
+\rfoot{\footnotesize Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\begin{document}
+\noindent\includegraphics[width=\linewidth]{logoband.png}
+\begin{center}
+	{\large Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[8pt]
+	{\LARGE\textbf{\textcolor{utegreendk}{GUÍA-RÚBRICA}}}\\[4pt]
+	{\Large\textbf{TA-TAR-02 --- SUM}}\\[4pt]
+	{\large Trabajo individual: priorización de requisitos con MoSCoW, Kano y votación ponderada}
+\end{center}
+\noindent\textcolor{gold}{\rule{\linewidth}{1.5pt}}
+
+\section{Datos de la actividad}
+\noindent\begin{tabularx}{\linewidth}{|L{0.27\linewidth}|Y|}
+	\hline
+	\thdr{Campo} & \thdr{Detalle}\\
+	\hline
+	Código y nombre en el SGA & TA-TAR-02 — SUM — Trabajo individual: priorización de requisitos con MoSCoW, Kano y votación ponderada\\
+	\hline
+	Asignatura & Ingeniería de Requerimientos (ISR-401), cuarto nivel, paralelo A\\
+	\hline
+	Componente & Trabajo Autónomo (TA)\\
+	\hline
+	Modalidad & Individual\\
+	\hline
+	Carácter & Sumativa (se califica)\\
+	\hline
+	Semana y unidad & Semana 6 del sílabo; unidad 2\\
+	\hline
+	Resultado de aprendizaje & Aplica técnicas de elicitación y análisis de requisitos para identificar, clasificar y modelar requisitos.\\
+	\hline
+	Apertura & lunes 30 de noviembre de 2026 en el SGA (semana 6); esta guía se publica el miércoles 9 de diciembre de 2026\\
+	\hline
+	Cierre & domingo 6 de diciembre de 2026, 23:59 en el SGA; los commits en el repositorio se aceptan hasta el miércoles 16 de diciembre de 2026, 23:59\\
+	\hline
+	Peso & 0,75 de los 10 puntos del primer corte\\
+	\hline
+	Actividades vinculadas & Formativa que la prepara: GA-SIM-01 (no condiciona la nota). Dominio: el asignado en el sorteo del paralelo A (anexo de esta guía).\\
+	\hline
+\end{tabularx}
+
+\section{Propósito}
+
+Comprobar que la prioridad de un requisito es una decisión respaldada por las partes interesadas y no una opinión del analista, aplicando tres técnicas de priorización a un dominio asignado con datos de personas reales.
+
+\section{Instrucciones}
+\begin{enumerate}[leftmargin=18pt,itemsep=3pt]
+	\item Con el dominio asignado por sorteo (anexo), que no puede ser el de su PFC, redacte 20 requisitos según ISO/IEC/IEEE 29148: al menos 12 funcionales y 8 de calidad cuantificados.
+	\item Asigne una categoría MoSCoW a cada requisito con una justificación de una línea; el grupo Must no puede superar el 60 \% del esfuerzo estimado.
+	\item Aplique el cuestionario Kano (pregunta funcional y disfuncional) a 8 características con al menos 5 personas reales del dominio; tabule las respuestas y clasifique cada característica.
+	\item Pida a al menos 3 personas reales que repartan 100 puntos entre los 20 requisitos (votación ponderada) y calcule el orden resultante.
+	\item Compare los tres órdenes (coincidencias, discrepancias y su explicación) y calcule la correlación de rangos de Spearman entre MoSCoW y la votación.
+	\item Proponga la lista priorizada final para una primera versión del sistema y justifique los requisitos que quedan fuera.
+\end{enumerate}
+\section{Entregables y evidencias de autoría}
+\begin{enumerate}[leftmargin=18pt,itemsep=3pt]
+	\item Carpeta TA-TAR-02/ del repositorio personal con main.tex (6 a 10 páginas de contenido), referencias.bib y main.pdf.
+	\item TA-TAR-02/datos/ con las respuestas Kano y las votaciones en CSV y sus cálculos; TA-TAR-02/evidencias/MANIFIESTO.md con el registro de participantes sin datos personales.
+	\item README.md con las instrucciones de compilación.
+	\item En el SGA, un PDF de una sola página con sus datos, la tarea, la fecha límite y la URL del repositorio en una sola línea.
+\end{enumerate}
+\textbf{Evidencias de autoría.} Trabajo individual: los commits deben ser del propio estudiante y mostrar trabajo en al menos tres días distintos; las respuestas Kano y las votaciones deben tener respaldo real. Todo informe incluye una sección de declaración de uso de inteligencia artificial (herramienta, versión, para qué se usó y cómo se verificó), y las referencias van en estilo IEEE.
+
+\begin{cajapiso}[title={Criterios de piso: su incumplimiento implica calificación CERO}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=24pt,itemsep=3pt]
+		\item PDF de una sola página en el SGA con la URL del repositorio en una sola línea. En el SGA se sube solo un documento PDF de una página con los datos de identificación (estudiante o integrantes, asignatura, código y nombre de la tarea, fecha límite) que muestre claramente, en una sola línea, la URL del repositorio donde está el trabajo. Si la URL está rota, el repositorio no es accesible o no se cumple esta directriz, la calificación es CERO.
+		\item PDF regenerable desde el LaTeX del repositorio. Si el PDF no se genera correctamente al clonar el repositorio y compilar el archivo .tex, la calificación es CERO. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el README.md del repositorio.
+		\item Plazo. Se evalúa el contenido del repositorio hasta el miércoles 16 de diciembre de 2026 a las 23:59, fecha límite de los commits; lo subido después no se considera. La tarea del SGA cierra el domingo 6 de diciembre de 2026 a las 23:59.
+		\item Integridad. Plagio verificado, cualquiera de los indicios graves de uso de IA (G1 a G6 del encuadre) o contenido generado por IA y presentado como propio implican CERO, sin perjuicio de las acciones disciplinarias que correspondan.
+	\end{enumerate}
+	Ninguna actividad formativa condiciona ni penaliza la presentación o la calificación de esta actividad.
+\end{cajapiso}
+
+\section{Rúbrica por dimensiones}
+
+Cada dimensión se califica con un nivel de 0 a 4 según los descriptores de la Tabla~\ref{tab:desc}; el nivel asignado es el del aspecto de calidad peor cumplido entre los que aplican. La Tabla~\ref{tab:ind} dice qué se observa en esta actividad.
+
+{\small
+\begin{longtable}{|L{3.9cm}|C{1.2cm}|L{9.9cm}|}
+	\caption{Dimensiones, pesos e indicadores de esta actividad.}\label{tab:ind}\\
+	\hline
+	\thdr{Dimensión} & \thdr{Peso} & \thdr{Qué se observa en esta actividad}\\
+	\hline
+	D1 Cumplimiento y completitud & 10\,\% & Están los 20 requisitos, MoSCoW, Kano, votación, comparación y lista final.\\
+	\hline
+	D2 Fundamentación conceptual & 25\,\% & Uso correcto de ISO/IEC/IEEE 29148, MoSCoW, Kano, votación ponderada y Spearman.\\
+	\hline
+	D3 Desarrollo técnico y evidencia & 20\,\% & Datos reales y tabulados; cálculos correctos y reproducibles desde los CSV.\\
+	\hline
+	D4 Análisis crítico y calidad de los requisitos & 25\,\% & Comparación interpretada y lista final justificada con los datos.\\
+	\hline
+	D5 Comunicación (documento o exposición) & 10\,\% & Documento LaTeX limpio y tablas legibles.\\
+	\hline
+	D6 Referencias, ética e integridad & 10\,\% & Referencias IEEE verificables; declaración de uso de IA.\\
+	\hline
+	\multicolumn{1}{|r|}{\textbf{Total}} & \textbf{100\,\%} & \\
+	\hline
+\end{longtable}
+}
+{\footnotesize
+\begin{longtable}{|L{2.3cm}|L{2.5cm}|L{2.2cm}|L{2.2cm}|L{2.2cm}|L{1.9cm}|}
+	\caption{Descriptores de nivel (rúbrica general del encuadre).}\label{tab:desc}\\
+	\hline
+	\thdr{Dimensión} & \thdr{4 Excelente} & \thdr{3 Bueno} & \thdr{2 Aceptable} & \thdr{1 Insuficiente} & \thdr{0 Ausente}\\
+	\hline
+	\endfirsthead
+	\hline
+	\thdr{Dimensión} & \thdr{4 Excelente} & \thdr{3 Bueno} & \thdr{2 Aceptable} & \thdr{1 Insuficiente} & \thdr{0 Ausente}\\
+	\hline
+	\endhead
+	D1 Cumplimiento y completitud & Entrega todos los productos pedidos, completos, con la estructura exigida y en el repositorio. & Falta un elemento menor o uno está incompleto sin afectar el conjunto. & Faltan varios elementos o hay productos incompletos que limitan la evaluación. & Entrega una parte mínima de lo pedido. & No entrega o lo entregado no corresponde a la actividad.\\
+	\hline
+	D2 Fundamentación conceptual & Define y aplica con precisión los conceptos de la unidad, los relaciona y los sustenta en la bibliografía y las normas. & Conceptos correctos con alguna imprecisión menor. & Conceptos repetidos de la fuente sin aplicarlos, o con errores que no invalidan el trabajo. & Errores conceptuales graves o confusión entre conceptos clave. & No hay fundamentación o es ajena al tema.\\
+	\hline
+	D3 Desarrollo técnico y evidencia & Artefactos completos y correctos; cada afirmación está respaldada por evidencia verificable en el repositorio. & Artefactos correctos con fallos menores; casi todo tiene evidencia. & Artefactos parciales o evidencia incompleta. & Artefactos incorrectos o evidencia que no permite verificar casi nada. & No hay artefactos ni evidencia verificable.\\
+	\hline
+	D4 Análisis crítico y calidad de los requisitos & Requisitos claros, verificables, consistentes y trazables; interpreta, compara alternativas y concluye con sustento. & Análisis correcto con alguna conclusión sin sustento suficiente. & Describe sin interpretar, o los requisitos tienen ambigüedades que afectan su verificación. & Conclusiones o requisitos genéricos que no se derivan de lo realizado. & No hay análisis ni conclusiones.\\
+	\hline
+	D5 Comunicación (documento o exposición) & Documento LaTeX limpio (sin desbordes ni referencias sin resolver) y redacción clara; en exposición, dominio del tema, tiempo respetado y respuestas precisas. & Defectos menores de formato, redacción o fluidez. & Varios defectos que dificultan la lectura o la comprensión. & Documento desordenado o exposición leída sin dominio del tema. & No hay documento legible o no expone.\\
+	\hline
+	D6 Referencias, ética e integridad & Referencias IEEE recientes y verificables, todas citadas; declaración de uso de IA completa; autoría propia evidente. & Reales y correctas, con algún campo omitido o una cita sin respaldo. & Reales y correctas, pero escasas, antiguas o de baja calidad. & Reales pero mal citadas, o sin declaración de uso de IA. & Sin referencias o en formato distinto de IEEE.\\
+	\hline
+\end{longtable}
+}
+\begin{cajaclave}[title={Cálculo de la nota}]
+	$\text{Nota previa} = \dfrac{\sum_{i=1}^{6} w_i \times n_i}{4} \times \dfrac{10}{100}$, \quad $\text{Nota final} = \max(0,\ \text{Nota previa} - \text{Penalizaciones})$.
+
+	Donde $w_i$ es el peso de la dimensión y $n_i$ el nivel (0 a 4). En la retroalimentación se informan la nota previa y la nota final.
+\end{cajaclave}
+\section{Penalizaciones que no anulan la nota}
+
+\noindent\begin{tabularx}{\linewidth}{|Y|C{0.2\linewidth}|}
+	\hline
+	\thdr{Situación detectada} & \thdr{Efecto (sobre 10)}\\
+	\hline
+	Falta la declaración de uso de inteligencia artificial & $-0{,}3$\\
+	\hline
+	Referencias en formato distinto de IEEE & D6 = 0\\
+	\hline
+	Trabajo a última hora: más del 50 \% del contenido evaluable subido en las 24 horas previas al cierre, o trabajo en menos de tres días distintos & $-1{,}5$\\
+	\hline
+	Trabajo a última hora: más del 80 \% del contenido evaluable subido en las 24 horas previas al cierre & $-3{,}0$\\
+	\hline
+	Dos indicios complementarios de uso de IA o de autoría no propia, I1 a I7 del encuadre (nivel B) & $-1{,}5$\\
+	\hline
+	Tres o más indicios complementarios (nivel C) & $-3{,}0$\\
+	\hline
+\end{tabularx}
+
+Las penalizaciones por trabajo a última hora no se aplican cuando el retraso se debe a la planificación de la asignatura (por ejemplo, un tema o un caso asignado después de la apertura).
+
+\section{Referentes}
+
+ISO/IEC/IEEE 29148:2018, Systems and software engineering --- Life cycle processes --- Requirements engineering; ISO/IEC 25010:2023, Product quality model; SWEBOK v4.0 (IEEE Computer Society, 2024), capítulo de requisitos del software; K. Pohl, Requirements Engineering: Fundamentals, Principles, and Techniques. Use en el trabajo solo referencias que haya consultado y cuyos datos coincidan con la obra real.
+
+\section*{Anexo. Dominio asignado a cada estudiante (sorteo del paralelo A)}
+
+El sorteo se hizo con una semilla fija (Python \texttt{random.Random(20261125)}), sin repetir dominios dentro del paralelo y sin coincidir con el PFC del estudiante.
+
+{\small
+\begin{longtable}{|C{0.8cm}|L{6.0cm}|C{0.9cm}|L{7.0cm}|}
+	\hline
+	\thdr{N.º} & \thdr{Estudiante} & \thdr{Dom.} & \thdr{Dominio}\\
+	\hline
+	\endhead
+	1 & Alcívar Vélez Anderson Adonis & 17 & Academia de idiomas: cursos, horarios y pagos\\
+	\hline
+	2 & Aldas Zambrano Alan Andrés & 21 & Panadería y pastelería: pedidos, producción y entregas\\
+	\hline
+	3 & Álvarez Rubio Rai Eduardo & 9 & Biblioteca universitaria: préstamos y reservas\\
+	\hline
+	4 & Alvia Villegas Erick Adalberto & 14 & Hostal turístico: reservas y check-in\\
+	\hline
+	5 & Basurto Anchaguano Jordan Steven & 8 & Clínica veterinaria: historias clínicas y vacunas\\
+	\hline
+	6 & Briones Solórzano William Adrián & 4 & GAD parroquial: trámites y permisos\\
+	\hline
+	7 & Chalacán Toala Yerai David & 13 & Ferretería: cotizaciones, ventas y crédito\\
+	\hline
+	8 & Contreras Chávez Kevin Germán & 22 & Agencia de encomiendas: envíos, rastreo y entregas\\
+	\hline
+	9 & Córdova Carreño Mayra Lucila & 5 & Unidad educativa: matrícula y calificaciones\\
+	\hline
+	10 & Espinoza Pivaque Angelo Maximiliano & 18 & Cooperativa de ahorro y crédito: solicitudes de microcrédito\\
+	\hline
+	11 & Fuertes Calvo Landy Lorena & 6 & Asociación de productores de cacao: acopio y pagos\\
+	\hline
+	12 & Herrera Morán Gilmar Javier & 2 & Cooperativa de transporte interparroquial: boletos y turnos\\
+	\hline
+	13 & Holguín Mendoza Jonathan Alexander & 3 & Centro de salud tipo A: agendamiento y triaje\\
+	\hline
+	14 & Lavayen Bone Cristopher Javier & 16 & Consultorio odontológico: citas y tratamientos\\
+	\hline
+	15 & Llerena Abril Angelina Julexy & 12 & Restaurante con entrega a domicilio\\
+	\hline
+	16 & Monserrate Ochoa Erick Ariel & 1 & Farmacia de barrio: inventario, recetas y ventas\\
+	\hline
+	17 & Morán Pilaguano Frixon Fernando & 10 & Laboratorio clínico: órdenes, muestras y resultados\\
+	\hline
+	18 & Naranjo Flores Anderson Jeampiere & 20 & Tienda de abarrotes: fiado, proveedores y caja\\
+	\hline
+	19 & Rivas Bodero Jordy Fabián & 7 & Taller mecánico: órdenes de trabajo y repuestos\\
+	\hline
+	20 & Rivera Rodríguez Joseph Jeremy & 15 & Centro de acopio de banano: pesaje y liquidaciones\\
+	\hline
+	21 & Saltos Tello Joseph Orlando & 23 & Peluquería y barbería: turnos, servicios y caja\\
+	\hline
+	22 & Vaca Romero David Octavio & 11 & Gimnasio: membresías, asistencia y rutinas\\
+	\hline
+	23 & Yépez Guagua Luis Antonio & 19 & Servicio técnico de celulares: recepción y garantías\\
+	\hline
+\end{longtable}
+}
+
+\end{document}

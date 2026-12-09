@@ -1,0 +1,167 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{GA-TL-05 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Taller: selección de proveedor de nube para el PFC}\\[0.15cm]
+	{\large\bfseries GA-TL-05}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} GA-TL-05 --- FORM --- Taller: selección de proveedor de nube para el PFC \textbar{} \textbf{Componente:} Gestión de Aula (GA) \textbar{} \textbf{Modalidad:} Grupal, equipos del PFC de 3 o 4 integrantes \textbar{} \textbf{Carácter:} Formativa \textbar{} \textbf{Semana:} 12 (11 al 17 de enero de 2027) \textbar{} \textbf{Cierre:} sábado 16 de enero de 2027, 23:59
+
+\textbf{Prepara:} TA-PFC-E3 (entrega 3 del PFC, semana 13), cuyo módulo E es el plan de despliegue en la nube.
+
+\hypertarget{propuxf3sito}{%
+\section*{Propósito}\label{propuxf3sito}}
+
+El equipo decide, con criterios explícitos y costos reales, en qué proveedor de nube desplegaría su PFC. Esa decisión se registra como una decisión de arquitectura (ADR) y se usa en la entrega 3.
+
+\hypertarget{instrucciones}{%
+\section*{Instrucciones}\label{instrucciones}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Inventario.} Liste cada contenedor del docker-compose.yml del PFC y la base de datos distribuida, con sus necesidades: CPU, memoria, almacenamiento, tráfico esperado y disponibilidad requerida.
+\item
+  \textbf{Correspondencia de servicios.} Para tres proveedores (por ejemplo, AWS, Microsoft Azure y Google Cloud), indique en una tabla qué servicio administrado usaría para cada componente: contenedores, base de datos distribuida, balanceador, registro de imágenes, monitoreo y secretos.
+\item
+  \textbf{Costo.} Estime el costo mensual de cada alternativa con la calculadora oficial del proveedor, para la carga esperada del PFC. Incluya una captura de cada estimación con la fecha visible y el enlace de la estimación guardada.
+\item
+  \textbf{Matriz de decisión.} Pondere al menos cinco criterios (costo, disponibilidad por regiones cercanas a Ecuador, servicios administrados de base de datos distribuida, facilidad de CI/CD, créditos o niveles gratuitos para estudiantes) y calcule el puntaje de cada proveedor.
+\item
+  \textbf{ADR.} Registre la decisión en docs/adr/ con el formato de las entregas anteriores: contexto, decisión, alternativas consideradas y consecuencias.
+\item
+  \textbf{Documento breve en LaTeX (2 a 3 páginas)} en /docs/tl05/ con los puntos 1 a 5, la tabla de aportes y la declaración de uso de IA. Los datos de servicios y precios citan la documentación oficial en formato IEEE con biblatex.
+\item
+  \textbf{SGA.} Solamente un PDF de UNA SOLA página con los datos del equipo y la URL del repositorio en una sola línea.
+\end{enumerate}
+
+\hypertarget{lista-de-verificaciuxf3n-sin-calificaciuxf3n}{%
+\section*{Lista de verificación (sin calificación)}\label{lista-de-verificaciuxf3n-sin-calificaciuxf3n}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Aspecto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Se cumple si
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Inventario & Todos los componentes del PFC tienen sus necesidades estimadas \\
+Servicios & Cada componente tiene su servicio equivalente en los tres proveedores \\
+Costo & Hay una estimación con captura fechada por proveedor \\
+Decisión & La matriz ponderada y el ADR justifican la elección \\
+\end{longtable}
+
+Esta formativa no tiene calificación, pero su entrega es requisito para presentar TA-PFC-E3 (criterio de piso P5 del encuadre). El equipo puede pedir la retroalimentación en cuanto entregue, para aplicarla en la entrega 3.
+
+\end{document}

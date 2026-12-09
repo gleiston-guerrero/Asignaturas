@@ -1,0 +1,163 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{GA-SIM-02 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Simulacro y autoevaluación de computación paralela}\\[0.15cm]
+	{\large\bfseries GA-SIM-02}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} GA-SIM-02 --- FORM --- Simulacro y autoevaluación de computación paralela \textbar{} \textbf{Componente:} Gestión de Aula (GA) \textbar{} \textbf{Modalidad:} Individual, en clase y con trabajo autónomo \textbar{} \textbf{Carácter:} Formativa \textbar{} \textbf{Semana:} 12 (11 al 17 de enero de 2027) \textbar{} \textbf{Cierre:} sábado 16 de enero de 2027, 23:59
+
+\textbf{Prepara:} el examen parcial II de las unidades 3 y 4 (EV-PRAC-04 y EV-CUES-04, semana 16).
+
+\hypertarget{propuxf3sito}{%
+\section*{Propósito}\label{propuxf3sito}}
+
+El simulacro permite que cada estudiante compruebe, antes del examen, si domina los fundamentos de la computación paralela: paralelismo de datos y de tareas, memoria compartida y paso de mensajes, aceleración (speedup), eficiencia, y las leyes de Amdahl y de Gustafson. La aceleración S(p) = T(1)/T(p) dice cuántas veces más rápido corre un programa con p procesadores; la eficiencia E(p) = S(p)/p dice qué parte de cada procesador se aprovechó.
+
+\hypertarget{instrucciones}{%
+\section*{Instrucciones}\label{instrucciones}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Ejercicios de cálculo (en clase).} Resuelva los cinco ejercicios que el docente proyecta en la sesión: dos de Amdahl, uno de Gustafson, uno de aceleración y eficiencia con tiempos medidos, y uno de estimación de la fracción no escalable con la métrica de Karp y Flatt. Escriba la sustitución numérica completa de cada uno.
+\item
+  \textbf{Programa paralelo propio.} Escriba un programa corto (Java con ExecutorService o Python con multiprocessing) que resuelva un problema divisible, por ejemplo contar primos en un rango o sumar una matriz grande. El número de trabajadores p debe ser un parámetro.
+\item
+  \textbf{Medición.} Ejecute con p = 1, 2, 4 y el número de núcleos de su máquina, con 5 repeticiones por valor y una ejecución previa de calentamiento. Calcule S(p) y E(p) con la mediana y compare con la predicción de Amdahl para la fracción paralelizable que estime.
+\item
+  \textbf{Autoevaluación.} Con la solución que el docente publica al cierre, marque cada ejercicio como correcto o incorrecto y escriba en un párrafo qué temas debe repasar.
+\item
+  \textbf{Entrega.} Un documento LaTeX breve (2 a 3 páginas) con los ejercicios, la medición (tabla y gráfico), la autoevaluación y la declaración de uso de IA, en un repositorio GitHub público individual con el código, los datos crudos en CSV y el PDF compilado. En el SGA se sube solamente un PDF de UNA SOLA página con sus datos y la URL del repositorio en una sola línea.
+\end{enumerate}
+
+\hypertarget{lista-de-verificaciuxf3n-sin-calificaciuxf3n}{%
+\section*{Lista de verificación (sin calificación)}\label{lista-de-verificaciuxf3n-sin-calificaciuxf3n}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Aspecto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Se cumple si
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cálculos & Los cinco ejercicios tienen la sustitución numérica completa \\
+Programa & p es un parámetro y el resultado es el mismo con cualquier p \\
+Medición & Hay 5 repeticiones por valor de p, calentamiento, mediana y gráfico \\
+Autoevaluación & Identifica con precisión los temas por repasar \\
+\end{longtable}
+
+Esta formativa no tiene calificación, pero su entrega es requisito para presentar el examen parcial II (criterio de piso P5 del encuadre).
+
+\end{document}

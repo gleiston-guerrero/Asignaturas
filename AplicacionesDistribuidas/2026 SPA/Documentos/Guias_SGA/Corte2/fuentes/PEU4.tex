@@ -1,0 +1,499 @@
+%============================================================
+% GA-PE-U4 / PE-U4 -- Practica experimental: procesamiento distribuido con Apache Spark
+% Guia y rubrica para el estudiante
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_PE-U4.bib}
+
+\newcommand{\doccode}{GA-PE-U4 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\modulo}[1]{\Needspace{6\baselineskip}\subsection*{\color{uteqMid}#1}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Práctica experimental de la Unidad 4:}\\[0.1cm]
+	{\LARGE\bfseries\color{uteqBlue} procesamiento distribuido con Apache Spark}\\[0.15cm]
+	{\large\bfseries GA-PE-U4 $\cdot$ Guía para el estudiante y rúbrica de calificación}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Código & GA-PE-U4 \\
+	Componente & Gestión de Aula (GA), práctica experimental \\
+	Modalidad & Grupal, equipos de 3 o 4 integrantes \\
+	Carácter & Sumativa \\
+	Semana & 14 (25 al 31 de enero de 2027) \\
+	Cierre & Sábado 30 de enero de 2027, 23:59 (etiqueta de Git \texttt{pe-u4}) \\
+	Peso en la nota & 0,90 de los 10 puntos del segundo corte \\
+	Entorno & Google Colab o Databricks Free Edition; además, un computador del equipo para la medición de escalabilidad si el entorno en la nube no ofrece al menos 4 núcleos \\
+	Actividad posterior & TA-IND-04 (semana 15), en la que cada estudiante analiza individualmente los resultados de esta práctica \\
+	Docente & Gleiston C. Guerrero-Ulloa, PhD (\texttt{gguerrero@uteq.edu.ec}) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Propósito de la práctica}
+%============================================================
+
+En esta práctica el equipo procesa un conjunto de datos real relacionado con el dominio de su Proyecto Fin de Curso (PFC) con Apache Spark, mide cuánto tarda cada operación y comprueba experimentalmente si la aceleración que obtiene al usar más unidades de procesamiento se comporta como predice la ley de Amdahl. El resultado se documenta con calidad académica en \LaTeX{}.
+
+La práctica aplica el resultado de aprendizaje de la Unidad 4: \emph{implementa soluciones de computación paralela y distribuida con procesamiento concurrente y plataformas en la nube, evaluando su rendimiento}.
+
+\begin{infoBox}[title={Qué se busca, en una frase}]
+	No basta con que el código de Spark funcione: el equipo debe demostrar, con mediciones repetidas y reproducibles, cuánto se acelera su procesamiento, por qué no se acelera más y qué parte del trabajo lo impide. En la práctica, cada cifra del documento debe salir de un archivo de datos crudos del repositorio y poder regenerarse con un \emph{script}.
+\end{infoBox}
+
+%============================================================
+\section{Fundamento mínimo}\label{sec:fundamento}
+%============================================================
+
+\subsection{Cómo trabaja Spark}
+
+Spark reparte el procesamiento de un conjunto de datos entre varias unidades de trabajo. El programa principal (\emph{driver}) construye un plan con las transformaciones pedidas y lo divide en tareas que ejecutan los ejecutores (\emph{executors}) sobre particiones de los datos \cite{zaharia2016apache}. Las transformaciones sobre DataFrames (filtrar, agrupar, unir) son perezosas: no se ejecutan cuando se escriben, sino cuando una acción (\texttt{count()}, \texttt{collect()}, escribir un archivo) pide el resultado. Antes de ejecutar, el optimizador de Spark SQL reorganiza el plan y elige, por ejemplo, la estrategia de unión \cite{armbrust2015spark}. En la práctica, esto tiene una consecuencia directa para medir: si no se ejecuta una acción, no se está midiendo nada.
+
+\subsection{Aceleración, eficiencia y ley de Amdahl}
+
+Con $T(1)$ el tiempo con una unidad y $T(N)$ el tiempo con $N$ unidades, \textbf{con el mismo motor y el mismo código}, la aceleración y la eficiencia son $S(N) = T(1)/T(N)$ y $E(N) = S(N)/N$. Si una fracción $f$ del trabajo se reparte y el resto no, la ley de Amdahl da la aceleración máxima \cite{amdahl1967validity}:
+
+\begin{equation}
+	S(N) = \frac{1}{(1-f) + \dfrac{f}{N}}, \qquad S_{\max} = \frac{1}{1-f}.
+\end{equation}
+
+A partir de un \emph{speedup} medido $S$ con $N > 1$ se despeja la \textbf{fracción no escalable observada} $e$ (métrica de Karp y Flatt) \cite{karp1990measuring}, y de ella la fracción paralelizable estimada:
+
+\begin{equation}
+	e = \frac{\dfrac{1}{S} - \dfrac{1}{N}}{1 - \dfrac{1}{N}}, \qquad f = 1 - e.
+\end{equation}
+
+Cuando los recursos crecen junto con el volumen de datos, la ley de Gustafson describe mejor la aceleración escalada \cite{gustafson1988reevaluating}:
+
+\begin{equation}
+	S_G(N) = N - (1-f)\,(N-1).
+\end{equation}
+
+\begin{avisoBox}[title={Errores conceptuales que se penalizan}]
+	\begin{enumerate}
+		\item \textbf{Llamar $f$ a lo que da la ecuación (2).} La ecuación (2) entrega la fracción que \emph{no} escaló. La fracción paralelizable es $f = 1 - e$. Compruebe siempre: al reemplazar $f$ en la ecuación (1) debe recuperar el \emph{speedup} medido.
+		\item \textbf{Llamar a $e$ «fracción secuencial del algoritmo».} $e$ incluye también la sobrecarga de planificar tareas, serializar datos e intercambiarlos entre tareas (\emph{shuffle}). Por eso es una fracción no escalable \emph{observada}.
+		\item \textbf{Llamar \emph{speedup} de Amdahl al cociente $T_{\text{pandas}}/T_{\text{Spark}}$.} Ese cociente compara dos herramientas distintas. Es útil, pero se reporta aparte y no se usa en las ecuaciones (1) a (3).
+	\end{enumerate}
+\end{avisoBox}
+
+\subsection{Paralelismo real en cada entorno}
+
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Entorno} & \hdr{Cómo se controla el número de unidades} \\
+	\midrule
+	\endhead
+	Google Colab o computador propio & Spark corre en modo local: un solo proceso cuyo número de hilos se fija con \texttt{local[K]} en la sesión \cite{spark2026submitting}. Cambiar el número de ejecutores no tiene efecto en este modo. El número de núcleos disponibles se consulta con \texttt{os.cpu\_count()}; pedir más hilos que núcleos no acelera. \\
+	\addlinespace
+	Databricks Free Edition & Databricks retiró su Community Edition en 2025 y la reemplazó por Free Edition \cite{databricks2026migration}, que solo ofrece cómputo sin servidor (\emph{serverless}) y no admite configuraciones de cómputo personalizadas \cite{databricks2026free}. Sirve para implementar y verificar las transformaciones, pero \textbf{no permite fijar el número de unidades}, por lo que la medición de escalabilidad (paso 4) se hace en Colab o en un computador del equipo. \\
+	\bottomrule
+\end{xltabular}
+
+PySpark 4.2 requiere Python 3.10 o superior y Java 17, 21 o 25 \cite{spark2026overview}. En Colab, verifique ambos con \texttt{!python --version} y \texttt{!java -version} antes de instalar PySpark con \texttt{!pip install pyspark==4.2.0}.
+
+%============================================================
+\section{Desarrollo de la práctica}\label{sec:pasos}
+%============================================================
+
+\subsection*{Paso 1 --- Conjunto de datos \emph{[Responsable de datos]}}
+
+\begin{enumerate}
+	\item Elija un conjunto de datos \textbf{real}, de una fuente pública verificable, relacionado con el dominio del PFC del equipo, con \textbf{al menos 100\,000 registros} en la tabla principal. Fuentes posibles: el portal oficial de datos abiertos del Ecuador (\url{https://www.datosabiertos.gob.ec}), los portales de datos de instituciones públicas, Kaggle u otros repositorios con licencia explícita.
+	\item La transformación T3 necesita \textbf{al menos dos tablas} que se puedan unir por una clave común. Pueden venir del mismo conjunto de datos o de dos fuentes distintas; si una de ellas se deriva de la otra (por ejemplo, un catálogo extraído de la tabla principal), declárelo.
+	\item Documente en \texttt{data/README\_dataset.md} y en una tabla del documento: fuente, URL, licencia, fecha de descarga, número de registros y columnas de cada tabla, y tamaño en disco.
+	\item Cargue los datos en pandas y en Spark y verifique que ambos leen el mismo número de registros y el mismo esquema.
+\end{enumerate}
+
+\begin{avisoBox}[title={Datos inventados}]
+	Un conjunto de datos generado al azar no es un conjunto de datos real. Si el volumen real disponible para el dominio del PFC es menor de 100\,000 registros, consulte al docente antes de la semana 14 en lugar de completarlo con datos sintéticos.
+\end{avisoBox}
+
+\subsection*{Paso 2 --- Tres transformaciones equivalentes \emph{[Responsable de procesamiento]}}
+
+Implemente las mismas tres transformaciones en pandas (versión secuencial de referencia) y con DataFrames de Spark:
+
+\begin{xltabular}{\linewidth}{@{}L{1.0cm}L{4.4cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{T} & \hdr{Transformación} & \hdr{Requisito} \\
+	\midrule
+	\endhead
+	T1 & Filtrado y selección & Al menos dos condiciones de filtrado y una selección de columnas con sentido para el dominio del PFC. \\
+	\addlinespace
+	T2 & Agrupación y agregación & Agrupar por al menos una columna y calcular al menos dos agregados (por ejemplo, conteo y promedio). \\
+	\addlinespace
+	T3 & Unión (\emph{join}) & Unir al menos dos DataFrames por una clave común y aplicar después una acción. \\
+	\bottomrule
+\end{xltabular}
+
+\begin{enumerate}
+	\item Escriba cada transformación en su propia celda o función, sin reutilizar resultados intermedios de otra transformación.
+	\item Fuerce la ejecución con una acción (por ejemplo, \texttt{count()}) y no guarde resultados en memoria entre mediciones; si usa \texttt{cache()}, libérela con \texttt{spark.catalog.clearCache()}.
+	\item \textbf{Verifique la equivalencia}: para cada transformación, el resultado de pandas y el de Spark deben tener el mismo número de filas y los mismos valores (compare los resultados ordenados o una suma de control de las columnas numéricas). Registre la verificación en el cuaderno.
+	\item Guarde el plan físico de T3 con \texttt{explain(mode="formatted")} e identifique la estrategia de unión que eligió Spark (por ejemplo, \texttt{BroadcastHashJoin} o \texttt{SortMergeJoin}) y si hay intercambio de datos entre tareas (\texttt{Exchange}).
+\end{enumerate}
+
+\subsection*{Paso 3 --- Medición de herramientas: pandas frente a Spark \emph{[Responsable de medición]}}
+
+Mida T1, T2 y T3 en pandas y en Spark (\texttt{local[*]}) con este protocolo, que sigue las recomendaciones para reportar rendimiento en sistemas paralelos \cite{hoefler2015scientific}:
+
+\begin{enumerate}
+	\item Una ejecución de calentamiento que no se registra.
+	\item Al menos cinco repeticiones por transformación, medidas con \texttt{time.perf\_counter()}.
+	\item Reporte de la mediana y del rango intercuartílico; nunca solo el promedio.
+	\item Todas las repeticiones en \texttt{resultados/tiempos\_crudos.csv}, una fila por repetición.
+	\item Declare si el tiempo medido incluye la lectura del archivo o solo la transformación, y use el mismo criterio en pandas y en Spark.
+\end{enumerate}
+
+\subsection*{Paso 4 --- Medición de escalabilidad: Spark con 1, 2 y 4 hilos \emph{[Responsable de medición]}}
+
+Mida T3 (y, si lo desea, T2) con Spark en modo local con $K = 1, 2, 4$, creando una sesión nueva para cada $K$, con el mismo protocolo del paso 3. Registre en \texttt{resultados/maquina.txt} el entorno: sistema operativo, procesador, núcleos lógicos (\texttt{os.cpu\_count()}), memoria, versión de Python, de Java y de PySpark. Si el entorno en la nube tiene menos de 4 núcleos lógicos, mida allí hasta el máximo disponible \textbf{y repita} la medición completa en un computador del equipo con al menos 4. El listado \ref{lst:medicion} es un punto de partida probado con PySpark 4.2.0.
+
+\lstinputlisting[language=Python,firstline=1,lastline=43,caption={Punto de partida para medir T3 con $K = 1, 2, 4$ hilos},label={lst:medicion}]{medicion_escalabilidad.py}
+
+\subsection*{Paso 5 --- Análisis cuantitativo \emph{[todo el equipo]}}
+
+\begin{enumerate}
+	\item Calcule, con sustitución numérica, $S(N)$, $E(N)$, $e$ y $f$ para $N = 2$ y $N = 4$ a partir de las medianas del paso 4, y verifique $f$ reemplazándola en la ecuación (1).
+	\item Calcule el límite $S_{\max}$ y prediga con Amdahl el tiempo de T3 con 8 y 16 unidades.
+	\item Reporte aparte, para T1, T2 y T3, el cociente $T_{\text{pandas}}/T_{\text{Spark}}$ del paso 3 e interprételo como comparación de herramientas.
+	\item Construya tres figuras con ejes, unidades y leyenda: (a) barras de tiempos de pandas y Spark por transformación, con su dispersión; (b) \emph{speedup} medido frente a $N$ con las curvas de Amdahl para $f = 0{,}5;\ 0{,}75;\ 0{,}9;\ 0{,}95$ y para la $f$ estimada; (c) eficiencia frente a $N$.
+	\item Explique las diferencias entre lo medido y lo ideal con evidencia: ¿crece $e$ con $N$?, ¿cuántos núcleos había?, ¿qué estrategia de unión eligió Spark y cuánto intercambio de datos implica?, ¿cuánto pesa el arranque frente al trabajo útil con este volumen de datos?
+	\item Discuta con la ley de Gustafson qué ocurriría si el volumen de datos del PFC creciera al mismo ritmo que los recursos.
+\end{enumerate}
+
+\subsection*{Paso 6 --- Documento \LaTeX{} \emph{[Responsable del documento, con todo el equipo]}}
+
+El documento, en \texttt{docs/}, tiene este orden:
+
+\begin{enumerate}[label=\alph*)]
+	\item portada con el código GA-PE-U4, el PFC del equipo, los integrantes con sus roles, la fecha y la URL del repositorio en una sola línea;
+	\item introducción: qué procesamiento del dominio del PFC se estudia y por qué;
+	\item fundamento: Spark (\emph{driver}, ejecutores, evaluación perezosa, optimizador) y las ecuaciones (1) a (3) con sus símbolos definidos;
+	\item conjunto de datos: tabla del paso 1;
+	\item implementación: las tres transformaciones, la verificación de equivalencia y el plan físico de T3;
+	\item método de medición: entornos, protocolo y tabla de la máquina;
+	\item resultados: tablas con medianas y rangos intercuartílicos, y las tres figuras;
+	\item análisis: el del paso 5, con las respuestas argumentadas;
+	\item conclusiones: tres conclusiones propias, cada una con su dato, y las limitaciones;
+	\item tabla de aportes: qué hizo cada integrante, con los identificadores de sus \emph{commits};
+	\item declaración de uso de inteligencia artificial y referencias en formato IEEE (al menos seis, cuatro de ellas indexadas).
+\end{enumerate}
+
+%============================================================
+\section{Entregables}\label{sec:entregables}
+%============================================================
+
+\begin{lstlisting}[numbers=none,caption={Estructura mínima del repositorio},label={lst:repo}]
+/                         README.md, .gitignore
+/notebooks/               cuaderno ejecutado (.ipynb) con todas las salidas visibles
+/src/                     transformaciones.py, medicion_herramientas.py,
+                          medicion_escalabilidad.py, graficos.py
+/data/                    README_dataset.md (fuente, URL, licencia, fecha, registros)
+/resultados/              tiempos_crudos.csv, tiempos_resumen.csv, maquina.txt,
+                          plan_T3.txt, figuras/ (tres figuras en PNG o PDF)
+/docs/                    documento .tex, .bib, figuras y PDF compilado
+\end{lstlisting}
+
+\begin{enumerate}
+	\item Si los datos pesan más de lo que GitHub admite, no se suben: \texttt{data/README\_dataset.md} explica cómo descargarlos y un \emph{script} los prepara.
+	\item El \texttt{README.md} indica cómo reproducir todo: instalar dependencias, obtener los datos, ejecutar las mediciones, generar las figuras y compilar el documento (compilador, archivo principal, orden de comandos y dependencias).
+	\item La entrega se marca con la etiqueta \texttt{pe-u4}, creada y enviada hasta el sábado 30 de enero de 2027 a las 23:59:
+\end{enumerate}
+
+\begin{lstlisting}[numbers=none]
+git tag -a pe-u4 -m "PE-U4: procesamiento distribuido con Apache Spark"
+git push origin pe-u4
+\end{lstlisting}
+
+\begin{enumerate}[resume]
+	\item En la tarea del SGA, cada integrante sube \textbf{solamente un documento PDF de UNA SOLA página} con los datos identificativos (universidad, facultad, carrera, asignatura, código y nombre de la actividad, integrantes, paralelo y fecha) y la URL del repositorio escrita completa en una sola línea.
+\end{enumerate}
+
+%============================================================
+\section{Evidencias de autoría}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Historial continuo.} \emph{Commits} de cada integrante a lo largo de la semana, con mensajes descriptivos propios; una entrega en uno o pocos \emph{commits} masivos al final es un indicio de autoría no propia.
+	\item \textbf{Resultados que se regeneran.} Cada cifra del documento está en un CSV de \texttt{resultados/} y se regenera con los \emph{scripts} de \texttt{src/}. Los tiempos escritos a mano o producidos por un programa que los inventa se consideran fabricados.
+	\item \textbf{Cuaderno ejecutado.} El cuaderno conserva sus salidas, incluida la de \texttt{os.cpu\_count()} y la del plan físico de T3.
+	\item \textbf{Capturas propias.} Las capturas de la ejecución muestran el usuario o la cuenta del integrante que la hizo y la fecha.
+\end{enumerate}
+
+%============================================================
+\section{Criterios de piso}
+%============================================================
+
+\begin{pisoBox}[title={Su incumplimiento implica calificación CERO en la práctica}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+		\item \textbf{PDF de una sola página con carátula y URL.} Cada estudiante sube al SGA solamente un documento PDF de UNA SOLA página con los datos identificativos y, en una sola línea, la URL del repositorio donde está todo el trabajo. Si el PDF tiene más de una página, si se suben otros archivos en lugar de este PDF, si la URL no cabe en una sola línea o está rota, o si el repositorio no es accesible (privado o inexistente), la calificación es CERO.
+		\item \textbf{PDF reproducible.} Si el PDF del documento no se genera correctamente al clonar el repositorio en la etiqueta \texttt{pe-u4} y compilar el archivo \texttt{.tex}, la calificación es CERO. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el \texttt{README.md}.
+		\item \textbf{Plazo.} La etiqueta \texttt{pe-u4} no existe o apunta a contenido subido después del sábado 30 de enero de 2027 a las 23:59.
+		\item \textbf{Integridad.} Plagio, contenido generado por IA generativa presentado como propio, datos o tiempos fabricados, un conjunto de datos sintético presentado como real, o \textbf{una sola} referencia inexistente o cuyo DOI lleve a una obra con datos diferentes a los citados \cite{acm2018ethics}.
+	\end{enumerate}
+	Esta práctica no tiene una formativa vinculada, por lo que el criterio de piso de la formativa no se aplica.
+\end{pisoBox}
+
+%============================================================
+\section{Cómo se calcula la nota}
+%============================================================
+
+Como en toda actividad grupal de la asignatura, la nota es individual:
+
+\[ \text{Nota individual} = 0.60 \times \text{Nota del equipo} + 0.40 \times \text{Nota del aporte individual} \]
+
+Cada indicador se califica con un nivel de 0 a 4 según su calidad, no por su sola presencia; un indicador ausente, no verificable o falso vale 0. Conocer estos criterios de antemano permite revisar el trabajo antes de entregarlo \cite{panadero2020critical}.
+
+\[ \text{Nota previa} = \sum_{i} \frac{w_i \times n_i}{4} \times \frac{10}{100}, \qquad \text{Nota final} = \max\bigl(0,\ \text{Nota previa} - \text{Penalizaciones}\bigr) \]
+
+En la retroalimentación se informan siempre la nota previa y la nota final. La nota aporta al segundo corte con su peso: $\text{Nota}/10 \times 0.90$.
+
+%============================================================
+\section{Rúbrica del equipo}\label{sec:rubrica}
+%============================================================
+
+Los pesos de las dimensiones son los del encuadre para las prácticas experimentales (D1 15, D2 15, D3 30, D4 20, D5 10, D6 10).
+
+\begin{xltabular}{\linewidth}{@{}L{1.0cm}L{5.2cm}YC{1.0cm}@{}}
+	\caption{Indicadores de la nota del equipo}\label{tab:indicadores}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Ind.} & \hdr{Indicador} & \hdr{Paso y evidencia} & \hdr{Peso} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Ind.} & \hdr{Indicador} & \hdr{Paso y evidencia} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D1 Cumplimiento y completitud (15)}} \\
+	1.1 & Entregables y reproducibilidad & Estructura del repositorio, README, etiqueta \texttt{pe-u4}, cuaderno con salidas & 15 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D2 Fundamentación conceptual (15)}} \\
+	2.1 & Spark y ecuaciones & Paso 6 c): \emph{driver}, ejecutores, evaluación perezosa, optimizador; ecuaciones con símbolos definidos & 15 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D3 Desarrollo técnico y evidencia (30)}} \\
+	3.1 & Conjunto de datos & Paso 1: real, al menos 100\,000 registros, dos tablas unibles, documentado & 6 \\
+	3.2 & Transformaciones y equivalencia & Paso 2: T1, T2 y T3 en pandas y Spark, equivalencia verificada, plan físico de T3 & 10 \\
+	3.3 & Protocolo de medición & Pasos 3 y 4: calentamiento, cinco repeticiones, mediana y rango intercuartílico, CSV crudos, \texttt{maquina.txt} & 8 \\
+	3.4 & Escalabilidad real & Paso 4: $K = 1, 2, 4$ en un entorno con al menos 4 núcleos y sesión nueva por $K$ & 6 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D4 Análisis crítico y resultados (20)}} \\
+	4.1 & Amdahl y fracción no escalable & Paso 5: $S$, $E$, $e$ y $f$ con sustitución, verificación, $S_{\max}$ y predicciones & 8 \\
+	4.2 & Interpretación con evidencia & Paso 5: causas de la diferencia con lo ideal, estrategia de unión, núcleos, Gustafson & 8 \\
+	4.3 & Figuras & Paso 5: tres figuras con curvas teóricas, ejes, unidades y dispersión & 4 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D5 Comunicación (10)}} \\
+	5.1 & Documento \LaTeX{} & Orden del paso 6, redacción técnica clara, sin desbordes ni referencias sin resolver & 10 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D6 Referencias, ética e integridad (10)}} \\
+	6.1 & Referencias, aportes y declaración de IA & Al menos seis fuentes IEEE, cuatro indexadas; tabla de aportes; declaración de IA & 10 \\
+	\midrule
+	& \textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+\begin{landscape}
+{\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{3.0cm}YYYYL{2.4cm}@{}}
+	\caption{Rúbrica del equipo: descriptores de nivel por indicador}\label{tab:rubrica}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endhead
+	\textbf{1.1 Entregables (15)} & Repositorio completo en la etiqueta; desde un clon limpio, siguiendo el README, se obtienen los datos, se repiten las mediciones, se generan las figuras y se compila el documento; cuaderno con todas sus salidas. & Un paso del README requiere un ajuste menor. & Falta un componente (cuaderno, \emph{scripts} o datos) o un paso no se reproduce. & Solo una parte mínima de lo pedido. & No hay entrega. \\
+	\addlinespace
+	\textbf{2.1 Spark y ecuaciones (15)} & Explica \emph{driver}, ejecutores, particiones, evaluación perezosa y optimizador con referencia a su propio código; ecuaciones (1) a (3) con todos los símbolos definidos y sin confundir $e$ con $f$. & Correcto con una imprecisión menor. & Definiciones copiadas sin relación con su código, o símbolos sin definir. & Errores conceptuales (por ejemplo, $e$ presentada como $f$). & Sin fundamento. \\
+	\addlinespace
+	\textbf{3.1 Datos (6)} & Real, fuente pública verificable, al menos 100\,000 registros, dos tablas unibles, relacionado con el PFC, con fuente, URL, licencia, fecha y registros documentados. & Falta un dato de la documentación. & Menos de 100\,000 registros o relación débil con el PFC. & Fuente no verificable. & Datos sintéticos o ausentes. \\
+	\addlinespace
+	\textbf{3.2 Transformaciones (10)} & T1, T2 y T3 con sentido para el dominio, en pandas y Spark, en celdas independientes, con acción, equivalencia verificada y plan físico de T3 con la estrategia de unión identificada. & Una verificación o el plan físico incompleto. & Falta la equivalencia o una transformación no cumple su requisito. & Solo funcionan en una herramienta. & Sin transformaciones. \\
+	\addlinespace
+	\textbf{3.3 Protocolo (8)} & Calentamiento descartado, cinco repeticiones o más, mediana y rango intercuartílico, CSV crudos con todas las repeticiones, criterio de lectura declarado, \texttt{maquina.txt}. & Falta un elemento menor. & Menos repeticiones, sin calentamiento o solo promedios. & Una sola corrida. & Sin mediciones. \\
+	\addlinespace
+	\textbf{3.4 Escalabilidad (6)} & $K = 1, 2, 4$ con sesión nueva por $K$ en un entorno con al menos 4 núcleos lógicos verificados. & Completo en un entorno con menos núcleos, explicado. & Solo dos valores de $K$, o se cambiaron ejecutores en modo local creyendo cambiar el paralelismo. & Medición sin control del paralelismo. & Sin medición de escalabilidad. \\
+	\addlinespace
+	\textbf{4.1 Amdahl (8)} & $S$, $E$, $e$ y $f$ con sustitución numérica para $N = 2$ y $4$, verificación en la ecuación (1), $S_{\max}$ y predicciones para 8 y 16. & Un cálculo sin sustitución o sin verificación. & Cálculos correctos sin predicciones, o \emph{speedup} calculado contra pandas. & Errores de cálculo. & Sin cálculos. \\
+	\addlinespace
+	\textbf{4.2 Interpretación (8)} & Explica con evidencia propia por qué el resultado difiere de lo ideal (núcleos, crecimiento de $e$, estrategia de unión, intercambio de datos, arranque) y aplica Gustafson al PFC. & Correcta con una causa sin evidencia. & Describe sin explicar. & Explicaciones genéricas. & Sin interpretación. \\
+	\addlinespace
+	\textbf{4.3 Figuras (4)} & Tres figuras con ejes, unidades, leyenda, dispersión y curvas de Amdahl para los cuatro valores de $f$ y la estimada. & Falta un elemento en una figura. & Falta una figura o las curvas teóricas. & Figuras ilegibles o incoherentes con las tablas. & Sin figuras. \\
+	\addlinespace
+	\textbf{5.1 Documento (10)} & Orden del paso 6, redacción técnica clara y propia, sin desbordes ni referencias sin resolver, tablas \texttt{booktabs}. & Defectos menores. & Varios defectos que dificultan la lectura. & Documento desordenado o incompleto. & Sin documento legible. \\
+	\addlinespace
+	\textbf{6.1 Referencias e integridad (10)} & Seis referencias IEEE o más, cuatro indexadas, verificables y citadas donde se usan; tabla de aportes con \emph{commits}; declaración de IA completa. & Algún campo omitido. & Menos de seis referencias o menos de cuatro indexadas. & Mal citadas, sin tabla de aportes o sin declaración de IA. & Sin referencias o en formato distinto de IEEE. \\
+	\bottomrule
+\end{xltabular}
+\textbf{Nota sobre 6.1:} una referencia inexistente, o cuyo DOI lleve a una obra con datos diferentes a los citados, no se califica aquí: implica calificación CERO en la práctica (criterio de piso P4).
+}
+\end{landscape}
+
+%============================================================
+\section{Rúbrica del aporte individual}
+%============================================================
+
+El aporte individual se califica con el historial del repositorio hasta la etiqueta \texttt{pe-u4} (unificando las distintas identidades de Git de cada estudiante) y con la tabla de aportes del documento.
+
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}YC{1.1cm}@{}}
+	\caption{Criterios del aporte individual}\label{tab:individual}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Nivel 4 (Excelente)} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	A1 Amplitud e importancia & Sus \emph{commits} cubren al menos un paso completo de la práctica y son necesarios para que existan los resultados. & 30 \\
+	\addlinespace
+	A2 Complejidad técnica & Su aporte incluye trabajo técnico no trivial (transformaciones, medición, análisis o figuras), no solo formato. & 25 \\
+	\addlinespace
+	A3 Autoría en el documento & Redactó secciones que corresponden a lo que construyó, verificables en el historial del \texttt{.tex}. & 20 \\
+	\addlinespace
+	A4 Continuidad & \emph{Commits} distribuidos en la semana, con mensajes propios, sin cargas masivas al final. & 25 \\
+	\midrule
+	\textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+Los niveles 3, 2, 1 y 0 siguen la escala general del encuadre. Un estudiante sin \emph{commits} propios obtiene 0 en el aporte individual.
+
+%============================================================
+\section{Penalizaciones que no anulan la nota}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}YC{2.6cm}@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Situación detectada} & \hdr{Efecto (sobre 10)} \\
+	\midrule
+	\endhead
+	Falta la declaración de uso de inteligencia artificial & $-0.3$ \\
+	Referencias en formato APA u otro distinto de IEEE & 6.1 $=0$ \\
+	Dos indicios de uso de IA generativa o de autoría no propia, I1 e I3 a I8 del encuadre (nivel B) & $-1.5$ \\
+	Tres o más indicios, o resultados no verificados presentados como verificados (nivel C) & $-3.0$ \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Lista de verificación antes de crear la etiqueta}
+%============================================================
+
+\begin{okBox}[title={Revise la entrega con esta lista}]
+	\begin{itemize}
+		\item[$\square$] El conjunto de datos es real, tiene al menos 100\,000 registros y está documentado.
+		\item[$\square$] T1, T2 y T3 dan el mismo resultado en pandas y en Spark, y la verificación está en el cuaderno.
+		\item[$\square$] Cada medición tiene calentamiento descartado, cinco repeticiones y su fila en el CSV crudo.
+		\item[$\square$] La escalabilidad se midió con \texttt{local[1]}, \texttt{local[2]} y \texttt{local[4]} en un entorno con al menos 4 núcleos.
+		\item[$\square$] $f = 1 - e$ reemplazada en la ecuación (1) recupera el \emph{speedup} medido.
+		\item[$\square$] El cociente pandas/Spark se reporta aparte y no se llama \emph{speedup} de Amdahl.
+		\item[$\square$] Desde un clon limpio en la etiqueta \texttt{pe-u4} se reproducen las mediciones, las figuras y el PDF.
+		\item[$\square$] Hay al menos seis referencias IEEE verificadas, cuatro indexadas, citadas donde se usan.
+		\item[$\square$] El documento tiene la tabla de aportes y la declaración de uso de IA.
+	\end{itemize}
+\end{okBox}
+
+%============================================================
+\section{Retroalimentación y revisión}
+%============================================================
+
+El docente publica en el SGA la calificación con la retroalimentación individual de cada integrante, que incluye la nota del equipo, la nota del aporte individual, la nota previa y la nota final. Ante un desacuerdo, el estudiante lo plantea primero al docente, que responde en tres días; si persiste, acude a la Coordinación de Carrera.
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

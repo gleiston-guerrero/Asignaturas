@@ -1,0 +1,298 @@
+%============================================================
+% GA-IC-04 -- Formativa individual: portafolio de evidencias del segundo corte
+% Guia y rubrica para el estudiante
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_GA-IC-04.bib}
+
+\newcommand{\doccode}{GA-IC-04 $\cdot$ Guía del portafolio}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\modulo}[1]{\Needspace{6\baselineskip}\subsection*{\color{uteqMid}#1}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Portafolio de evidencias de aprendizaje}\\[0.1cm]
+	{\LARGE\bfseries\color{uteqBlue} del segundo corte}\\[0.15cm]
+	{\large\bfseries GA-IC-04 $\cdot$ Guía para el estudiante}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Código & GA-IC-04 \\
+	Modalidad & Individual \\
+	Carácter & Formativa: no tiene calificación, pero es requisito para presentar la sumativa que prepara \\
+	Prepara & EV-PRAC-04 Examen parcial II, unidades 3 y 4 (semana 16) \\
+	Semana & 15 (1 al 7 de febrero de 2027; el lunes 1 es feriado) \\
+	Cierre & Sábado 6 de febrero de 2027, 23:59 \\
+	Ampliación del plazo & Si el equipo o el estudiante necesita más tiempo, puede solicitar al docente la ampliación del plazo de los \emph{commits} en el repositorio; la entrega en el SGA mantiene la fecha configurada en la tarea. \\
+	Extensión & Tres páginas de contenido, sin contar la portada ni las referencias \\
+	Docente & Gleiston C. Guerrero-Ulloa, PhD (\texttt{gguerrero@uteq.edu.ec}) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Propósito}
+%============================================================
+
+Antes del examen parcial II, cada estudiante reúne en un documento breve las pruebas de lo que aprendió en el segundo corte, valora con honestidad cuánto ha logrado de cada resultado de aprendizaje y escribe las preguntas técnicas que todavía no sabe responder. Valorar el propio trabajo con criterios explícitos ayuda a aprender cuando la valoración se compara con evidencia y con la retroalimentación del docente, y no solo con la impresión personal \cite{andrade2019critical,panadero2016future}. En la práctica, el portafolio sirve para dos cosas: le muestra a usted qué debe repasar antes del examen y le muestra al docente qué temas reforzar en la semana 16.
+
+\begin{infoBox}[title={Una evidencia no es una afirmación}]
+	«Aprendí a fragmentar una base de datos» es una afirmación. Una evidencia es el fragmento del esquema que usted escribió, con el enlace al \emph{commit} donde lo hizo y una explicación de por qué eligió esa clave de fragmentación. El portafolio solo admite evidencias.
+\end{infoBox}
+
+%============================================================
+\section{Contenido del portafolio}
+%============================================================
+
+El documento tiene portada y cuatro secciones, en este orden.
+
+\subsection*{Portada}
+
+Código GA-IC-04, nombre del documento, universidad, facultad, carrera, asignatura, nombre completo del estudiante, equipo y proyecto del PFC, paralelo, fecha y URL del repositorio en una sola línea.
+
+\subsection*{(a) Tres evidencias concretas de aprendizaje}
+
+Elija tres trabajos propios del segundo corte (semanas 10 a 15) que muestren aprendizajes distintos. Pueden ser fragmentos de código, análisis de resultados o reflexiones escritas en otras actividades. Para cada evidencia incluya:
+
+\begin{enumerate}
+	\item \textbf{Qué es}: el fragmento (máximo 15 líneas de código, o una tabla o figura) y la actividad de la que proviene.
+	\item \textbf{Dónde está}: el enlace permanente a las líneas en GitHub o la referencia exacta al documento.
+	\item \textbf{Qué demuestra}: el concepto de la Unidad 3 o 4 que aplicó y la decisión que tomó.
+	\item \textbf{Qué haría distinto hoy}: una mejora concreta que hoy ve y entonces no vio.
+\end{enumerate}
+
+Al menos una evidencia debe ser de la Unidad 3 y al menos una de la Unidad 4.
+
+\subsection*{(b) Contribución individual al PFC documentada con commits}
+
+Presente una tabla con sus \emph{commits} del segundo corte en el repositorio del PFC: identificador corto, fecha, mensaje y archivos principales. Destaque los cinco \emph{commits} más importantes y explique en una línea cada uno qué aportó al sistema. Los datos se obtienen del propio repositorio, desde PowerShell:
+
+\begin{lstlisting}
+git log --author="su-correo@uteq.edu.ec" --since="2026-12-28" --date=short --pretty=format:"%h | %ad | %s"
+git log --author="su-correo@uteq.edu.ec" --since="2026-12-28" --numstat --pretty=format:"%h"
+git shortlog -sne --since="2026-12-28"
+\end{lstlisting}
+
+Si usó más de una identidad de Git (correos distintos), inclúyalas todas e indíquelo. La última orden muestra los \emph{commits} de cada integrante y sirve para ubicar su aporte dentro del equipo.
+
+\subsection*{(c) Valoración del nivel de logro de cada resultado de aprendizaje}
+
+Valore su logro de los dos resultados de aprendizaje del segundo corte con la escala de la tabla \ref{tab:escala}, que es la misma de las rúbricas del curso \cite{panadero2020critical}.
+
+\begin{xltabular}{\linewidth}{@{}C{1.0cm}L{3.0cm}Y@{}}
+	\caption{Resultados de aprendizaje del segundo corte}\label{tab:ra}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{U.} & \hdr{Unidad} & \hdr{Resultado de aprendizaje} \\
+	\midrule
+	\endhead
+	3 & Bases de datos distribuidas & Implementa soluciones de datos distribuidos (fragmentación, replicación, control de concurrencia y recuperación) evaluando su rendimiento e impacto. \\
+	\addlinespace
+	4 & Computación paralela y distribuida & Implementa soluciones de computación paralela y distribuida con procesamiento concurrente y plataformas en la nube, evaluando su rendimiento. \\
+	\bottomrule
+\end{xltabular}
+
+\begin{xltabular}{\linewidth}{@{}C{1.0cm}L{3.0cm}Y@{}}
+	\caption{Escala de autovaloración}\label{tab:escala}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Nivel} & \hdr{Denominación} & \hdr{Cuándo elegirlo} \\
+	\midrule
+	\endhead
+	4 & Excelente & Puedo aplicarlo solo en un caso nuevo y explicar por qué funciona; tengo evidencia propia completa. \\
+	3 & Bueno & Lo aplico bien en casos parecidos a los vistos; me quedan dudas puntuales. \\
+	2 & Aceptable & Lo aplico con ayuda o con ejemplos a la vista; no sabría justificar todas las decisiones. \\
+	1 & Insuficiente & Reconozco los conceptos, pero no sé aplicarlos todavía. \\
+	\bottomrule
+\end{xltabular}
+
+Para cada resultado de aprendizaje escriba el nivel elegido y una justificación de tres a cinco líneas que remita a sus evidencias de la sección (a) o a sus \emph{commits} de la sección (b), y a la retroalimentación que recibió en las actividades del corte. Una valoración sin evidencia que la respalde no cumple esta sección.
+
+\subsection*{(d) Las tres preguntas técnicas que más le cuesta responder}
+
+Escriba las tres preguntas sobre los temas del segundo corte que hoy no podría responder con seguridad en el examen. Para cada una indique:
+
+\begin{enumerate}
+	\item la pregunta, formulada de forma precisa;
+	\item qué parte sí entiende y en qué punto exacto se pierde;
+	\item qué intentó para resolverla (material consultado, ejercicio que hizo).
+\end{enumerate}
+
+\begin{xltabular}{\linewidth}{@{}YY@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Pregunta poco útil} & \hdr{Pregunta precisa} \\
+	\midrule
+	\endhead
+	«No entiendo el teorema CAP.» & «Si mi clúster de tres nodos pierde la conexión con un nodo, ¿por qué la base de datos rechaza escrituras en ese nodo en lugar de aceptarlas y sincronizarlas después?» \\
+	\addlinespace
+	«No sé calcular Amdahl.» & «Con 4 hilos obtuve un \emph{speedup} de 1,2. Al despejar la fracción no escalable me da 0,78. ¿Esa cifra significa que el 78\,\% de mi código es secuencial?» \\
+	\bottomrule
+\end{xltabular}
+
+Las preguntas del curso se reúnen para preparar la tutoría de la semana 16. No se penaliza preguntar: una pregunta precisa demuestra más dominio que una afirmación general.
+
+%============================================================
+\section{Entrega}
+%============================================================
+
+\begin{enumerate}
+	\item El documento se escribe en \LaTeX{} en la carpeta \texttt{docs/portafolio/<apellido>/} del repositorio del PFC, con su PDF compilado y sus propios \emph{commits}. El \texttt{README.md} del repositorio indica cómo compilarlo.
+	\item En la tarea del SGA se sube \textbf{solamente un documento PDF de UNA SOLA página} con los datos identificativos y la URL del repositorio escrita completa en una sola línea, hasta el sábado 6 de febrero de 2027 a las 23:59.
+	\item Al final del portafolio va la declaración de uso de inteligencia artificial. Un portafolio de autovaloración escrito por una herramienta de IA pierde su propósito.
+\end{enumerate}
+
+%============================================================
+\section{Condiciones para considerar entregada la formativa}
+%============================================================
+
+Esta actividad no tiene calificación. Sin embargo, es requisito para presentar el examen parcial II (EV-PRAC-04): el estudiante cuya formativa no se considere entregada no puede presentar ese examen y obtiene cero en él, salvo justificación aprobada (regla de las actividades formativas del encuadre).
+
+\begin{pisoBox}[title={Criterios de piso: si no se cumplen, la formativa se considera NO ENTREGADA}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+		\item \textbf{PDF de una sola página con carátula y URL.} El estudiante debe subir al SGA solamente un documento PDF de UNA SOLA página con los datos identificativos y, en una sola línea, la URL del repositorio donde está el portafolio. Si el PDF tiene más de una página, si se suben otros archivos en lugar de este PDF, si la URL no cabe en una sola línea o está rota, o si el repositorio no es accesible, la formativa se considera no entregada.
+		\item \textbf{PDF reproducible.} Si el PDF del portafolio no se genera correctamente al clonar el repositorio y compilar el archivo \texttt{.tex}, la formativa se considera no entregada. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el \texttt{README.md}.
+		\item \textbf{Contenido mínimo.} El portafolio contiene las cuatro secciones (a) a (d), con tres evidencias enlazadas, la tabla de \emph{commits}, la valoración de los dos resultados de aprendizaje y las tres preguntas, en tres páginas de contenido, hasta el plazo.
+		\item \textbf{Integridad.} Evidencias que no son de autoría del estudiante, \emph{commits} atribuidos que no le pertenecen, o contenido generado por IA generativa y presentado como propio \cite{acm2018ethics}.
+	\end{enumerate}
+\end{pisoBox}
+
+%============================================================
+\section{Retroalimentación formativa}
+%============================================================
+
+El docente devuelve una valoración cualitativa de cada sección y compara la autovaloración del estudiante con la evidencia presentada. No produce nota.
+
+\begin{xltabular}{\linewidth}{@{}L{3.4cm}YYY@{}}
+	\caption{Escala de la retroalimentación formativa}\label{tab:retro}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Sección} & \hdr{Logrado} & \hdr{En proceso} & \hdr{No logrado} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Sección} & \hdr{Logrado} & \hdr{En proceso} & \hdr{No logrado} \\
+	\midrule
+	\endhead
+	(a) Evidencias & Tres evidencias propias, enlazadas, de aprendizajes distintos y de ambas unidades, con lo que demuestran y lo que mejorarían. & Evidencias sin enlace, repetidas o sin explicación. & Afirmaciones sin evidencia. \\
+	\addlinespace
+	(b) Contribución & Tabla completa extraída del repositorio, con los cinco \emph{commits} principales explicados. & Tabla incompleta o sin explicación. & Sin datos del repositorio. \\
+	\addlinespace
+	(c) Autovaloración & Nivel coherente con la evidencia y justificado con ella y con la retroalimentación recibida. & Justificación general o nivel poco coherente con la evidencia. & Nivel sin justificación. \\
+	\addlinespace
+	(d) Preguntas & Tres preguntas precisas, con el punto exacto de la duda y lo que se intentó. & Preguntas generales. & Sin preguntas. \\
+	\bottomrule
+\end{xltabular}
+
+\begin{okBox}[title={Lista de verificación antes de entregar}]
+	\begin{itemize}
+		\item[$\square$] La portada tiene el código GA-IC-04 y la URL del repositorio en una sola línea.
+		\item[$\square$] Hay tres evidencias propias, enlazadas, y al menos una de cada unidad.
+		\item[$\square$] La tabla de \emph{commits} se obtuvo del repositorio e incluye todas sus identidades de Git.
+		\item[$\square$] Cada resultado de aprendizaje tiene su nivel y una justificación que remite a la evidencia.
+		\item[$\square$] Las tres preguntas son precisas y dicen en qué punto se pierde.
+		\item[$\square$] El contenido ocupa tres páginas, sin contar portada ni referencias.
+		\item[$\square$] El PDF se compila desde un clon limpio y termina con la declaración de uso de IA.
+		\item[$\square$] Subió al SGA el PDF de una sola página con la URL en una sola línea.
+	\end{itemize}
+\end{okBox}
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

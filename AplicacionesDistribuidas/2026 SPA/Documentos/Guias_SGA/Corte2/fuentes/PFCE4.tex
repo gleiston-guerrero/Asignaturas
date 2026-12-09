@@ -1,0 +1,472 @@
+%============================================================
+% TA-PFC-E4 -- Proyecto Fin de Curso, entrega final con defensa
+% Guia y rubrica para el estudiante
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_TA-PFC-E4.bib}
+
+\newcommand{\doccode}{TA-PFC-E4 $\cdot$ Guía y rúbrica}
+\newcommand{\cierre}{sábado 6 de febrero de 2027, 23:59}
+\newcommand{\defensas}{lunes 8 al viernes 12 de febrero de 2027 (semana 16)}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\modulo}[1]{\Needspace{6\baselineskip}\subsection*{\color{uteqMid}#1}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Proyecto Fin de Curso, entrega final:}\\[0.1cm]
+	{\LARGE\bfseries\color{uteqBlue} sistema distribuido en capas, calidad y defensa}\\[0.15cm]
+	{\large\bfseries TA-PFC-E4 $\cdot$ Guía para el estudiante y rúbrica de calificación}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Código & TA-PFC-E4 \\
+	Componente & Trabajo Autónomo (TA) \\
+	Modalidad & Grupal, equipos del PFC de 3 o 4 integrantes, con defensa oral \\
+	Carácter & Sumativa \\
+	Semana & 15 (1 al 7 de febrero de 2027) \\
+	Cierre del repositorio & \cierre{} (etiqueta de Git \texttt{e4}) \\
+	Ampliación del plazo & Si el equipo o el estudiante necesita más tiempo, puede solicitar al docente la ampliación del plazo de los \emph{commits} en el repositorio; la entrega en el SGA mantiene la fecha configurada en la tarea. \\
+	Defensas & Del \defensas{}, según el turno publicado en el SGA \\
+	Peso en la nota & 1,00 de los 10 puntos del segundo corte \\
+	Formativa vinculada & GA-TL-06 Revisión técnica del código del PFC (semana 15) \\
+	Actividades que integra & TA-PFC-E1 a E3 y GA-PE-U4; lo que se pide de CI/CD, pruebas y observabilidad se profundiza después en GA-PE-U5 (semana 17) \\
+	Docente & Gleiston C. Guerrero-Ulloa, PhD (\texttt{gguerrero@uteq.edu.ec}) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Propósito de la entrega}
+%============================================================
+
+La entrega final cierra el PFC. El equipo presenta su sistema distribuido completo, organizado en capas, desplegable con un solo comando, probado en varios niveles, verificado automáticamente en cada cambio y observable mientras funciona; evalúa su calidad con el modelo ISO/IEC 25010:2023 \cite{iso25010_2023}; y lo defiende oralmente. La entrega aplica, sobre el propio proyecto, el resultado de aprendizaje de la Unidad 5: \emph{construye aplicaciones distribuidas en capas que cumplan estándares de calidad de software (ISO/IEC 25010), con seguridad y ética profesional, trabajando en equipo y en ciclos iterativos}, e integra lo construido en las entregas 1 a 3.
+
+\begin{infoBox}[title={La idea central en una frase}]
+	Cualquier persona debe poder clonar el repositorio en la etiqueta \texttt{e4}, levantar el sistema completo con \texttt{docker compose up}, ver el \emph{pipeline} en verde, abrir el panel de observabilidad y comprobar cada cifra del documento en un archivo de resultados. En la práctica, lo que no se puede reproducir desde el repositorio no se califica.
+\end{infoBox}
+
+%============================================================
+\section{Qué debe construir y entregar el equipo}\label{sec:modulos}
+%============================================================
+
+La entrega se organiza en ocho módulos. Cada uno indica entre corchetes el rol responsable sugerido; en equipos de tres integrantes, un estudiante asume dos roles. Todos los integrantes deben tener \emph{commits} propios y sustantivos en la entrega.
+
+\modulo{Módulo A --- Arquitectura en capas y patrones \emph{[Arquitecto]}}
+
+\begin{enumerate}
+	\item Cada microservicio está organizado en capas (servicios web, negocio, dominio y acceso a datos) y cada capa usa solo a la inferior \cite{richards2025fundamentals,bass2021software}.
+	\item Al menos \textbf{tres reglas de arquitectura automatizadas} (por ejemplo, con ArchUnit) que fallan si se viola la separación de capas, ejecutadas en el \emph{pipeline}.
+	\item Al menos \textbf{tres patrones de diseño} aplicados y justificados (por ejemplo, Repository, Factory, Strategy, Observer o Proxy) \cite{gamma1994design,fowler2002patterns}, con la clase donde se aplican y el problema que resuelven.
+	\item Principios SOLID verificados con evidencia \cite{martin2017clean} y diagramas C4 actualizados en los niveles 1, 2 y 3.
+	\item Las decisiones de arquitectura (ADR) de las entregas anteriores, actualizadas, más al menos una nueva sobre la arquitectura en capas.
+	\item \textbf{Todos los \emph{issues} de GA-TL-06} y de la revisión docente cerrados por \emph{pull requests} revisados, o justificados en el documento si se decidió no resolverlos.
+\end{enumerate}
+
+\modulo{Módulo B --- Sistema integrado y desplegable \emph{[Arquitecto]}}
+
+\begin{enumerate}
+	\item Un único \texttt{docker compose up} levanta, desde un clon limpio, todos los componentes: API Gateway, microservicios, base de datos distribuida de la entrega 3, \emph{broker}, componente de procesamiento, cliente web o móvil y herramientas de observabilidad.
+	\item Verificaciones de salud en todos los servicios, arranque condicionado a la salud de sus dependencias, volúmenes persistentes y configuración por variables de entorno con \texttt{.env.example}. Ningún secreto real en el repositorio.
+	\item Imágenes con construcción en varias etapas y ejecución con un usuario sin privilegios.
+\end{enumerate}
+
+\modulo{Módulo C --- Pruebas en varios niveles \emph{[Responsable de calidad]}}
+
+Ninguna técnica de prueba cubre por sí sola un sistema de servicios distribuidos; se necesitan varios niveles complementarios \cite{ponce2025microservices,golmohammadi2023testing}.
+
+\begin{enumerate}
+	\item \textbf{Unitarias} de la capa de negocio y del dominio, con cobertura de líneas de al menos el 70\,\% en esas capas, medida con una herramienta (por ejemplo, JaCoCo o coverage.py) y con el informe versionado.
+	\item \textbf{De integración} de la capa de acceso a datos contra la base de datos real en un contenedor (por ejemplo, Testcontainers).
+	\item \textbf{De la API}: cada operación del contrato OpenAPI responde con los códigos y los esquemas documentados, incluidos los errores.
+	\item \textbf{De extremo a extremo}: al menos un flujo completo del negocio a través del API Gateway.
+	\item \textbf{De concurrencia}: la prueba de la entrega 3 sobre el recurso compartido, ahora automatizada.
+	\item \textbf{De carga}: dos escenarios (50 usuarios simultáneos durante 5 minutos, y una rampa de 0 a 200 usuarios en 10 minutos) con una herramienta de carga, repetidos al menos tres veces, reportando rendimiento (solicitudes por segundo), latencia en los percentiles 50, 95 y 99 y tasa de errores, con su dispersión \cite{hoefler2015scientific}.
+\end{enumerate}
+
+\modulo{Módulo D --- Integración y entrega continuas \emph{[Responsable de calidad]}}
+
+\begin{enumerate}
+	\item Un flujo de GitHub Actions que, en cada \emph{push} y \emph{pull request}, ejecuta análisis estático, pruebas unitarias, reglas de arquitectura, pruebas de integración y construcción de imágenes, en trabajos separados.
+	\item La publicación de imágenes en GitHub Container Registry, etiquetadas con el identificador del \emph{commit}, depende de que todos los trabajos anteriores terminen en verde.
+	\item El \emph{pipeline} está en verde en el \emph{commit} de la etiqueta \texttt{e4}, y la rama principal está protegida para no aceptar cambios con el \emph{pipeline} en rojo. La automatización de la construcción, las pruebas y el despliegue es central para cambiar con frecuencia un sistema distribuido \cite{waseem2020systematic}.
+\end{enumerate}
+
+\modulo{Módulo E --- Observabilidad \emph{[Arquitecto]}}
+
+\begin{enumerate}
+	\item Registros estructurados en formato JSON en todos los servicios, con un identificador de traza que se propaga entre servicios, siguiendo el estándar W3C Trace Context \cite{w3c2021tracecontext}.
+	\item Métricas expuestas por cada servicio y recolectadas con Prometheus, con al menos dos métricas de negocio propias del dominio del PFC.
+	\item Un panel de Grafana con al menos seis vistas: tasa de solicitudes, latencia en los percentiles 50, 95 y 99, tasa de errores de servidor, estado de los nodos de la base de datos distribuida, uso de recursos por contenedor y una métrica de negocio. El panel se versiona como JSON.
+	\item Errores de la API en formato Problem Details (RFC 9457) \cite{nottingham2023problem}. Sin observabilidad, un sistema distribuido en producción no se puede diagnosticar \cite{niedermaier2019observability}.
+\end{enumerate}
+
+\modulo{Módulo F --- Evaluación de calidad con ISO/IEC 25010:2023 \emph{[Responsable de calidad]}}
+
+Construya una matriz con al menos \textbf{cuatro características} del modelo de calidad del producto priorizadas para el dominio del PFC. Para cada una: por qué se prioriza, la métrica con la que se mide, la meta, el valor medido y la evidencia en el repositorio (prueba, medición, configuración o captura). Una característica sin valor medido no se cuenta.
+
+\modulo{Módulo G --- Documento \LaTeX{} final \emph{[todo el equipo]}}
+
+El documento es acumulativo: integra y actualiza las entregas 1 a 3 y añade los capítulos de esta entrega. Contiene, como mínimo:
+
+\begin{enumerate}[label=\alph*)]
+	\item resumen del sistema y de su evolución desde la entrega 1;
+	\item arquitectura final: diagramas C4, capas, patrones, SOLID, ADR y reglas automatizadas (módulo A);
+	\item despliegue (módulo B) y \emph{pipeline} (módulo D), con capturas del \emph{pipeline} en verde;
+	\item pruebas: estrategia, cobertura medida y resultados de carga con tablas y gráficos (módulo C);
+	\item observabilidad: instrumentación y capturas del panel durante la prueba de carga (módulo E);
+	\item matriz de calidad ISO/IEC 25010:2023 (módulo F);
+	\item resolución de los \emph{issues} de GA-TL-06;
+	\item limitaciones, riesgos abiertos y trabajo futuro;
+	\item tabla de aportes de cada integrante en las cuatro entregas, con sus \emph{commits} principales;
+	\item declaración de uso de inteligencia artificial y referencias en formato IEEE (al menos diez, seis de ellas indexadas).
+\end{enumerate}
+
+\modulo{Módulo H --- Defensa oral \emph{[todo el equipo]}}
+
+La defensa dura 20 minutos por equipo: 15 de exposición con demostración en vivo y 5 de preguntas. Cada integrante expone al menos tres minutos y todos responden preguntas. Sigue las cinco fases de las exposiciones de la asignatura:
+
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}C{1.5cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Fase} & \hdr{Tiempo} & \hdr{Contenido} \\
+	\midrule
+	\endhead
+	F1 & 1--2 min & El problema del dominio, el dato más contundente del sistema y los roles del equipo. \\
+	F2 & 3 min & Arquitectura final en capas, con un diagrama propio y las decisiones principales. \\
+	F3 & 5 min & Demostración en vivo desde el clon de la etiqueta \texttt{e4}: el sistema levantado, un flujo completo del negocio con su traza en el panel, y la caída de un servicio o de un nodo de la base de datos con su efecto observado. \\
+	F4 & 3 min & Resultados de las pruebas de carga y matriz de calidad. \\
+	F5 & 2--3 min + 5 de preguntas & Tres conclusiones propias, limitaciones y defensa técnica. \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Estructura mínima del repositorio y forma de entrega}
+%============================================================
+
+\begin{lstlisting}
+/                     README.md, compose.yaml, .env.example, .gitignore
+/.github/workflows/   flujo de integracion y entrega continuas
+/services/<servicio>/ codigo, pruebas y Dockerfile de cada servicio
+/gateway/             configuracion del API Gateway
+/processing/          componente de procesamiento (entrega 3 y PE-U4)
+/client/              cliente web o movil
+/ops/                 prometheus/, grafana/pfc-dashboard.json, registros/
+/tests/load/          scripts de carga y resultados crudos (CSV)
+/docs/                .tex, .bib, figuras, PDF, adr/ y defensa/
+\end{lstlisting}
+
+\begin{enumerate}
+	\item El \texttt{README.md} explica cómo levantar el sistema, ejecutar cada tipo de prueba, reproducir las pruebas de carga, abrir el panel y compilar el documento (compilador, archivo principal, orden de comandos y dependencias).
+	\item Las diapositivas de la defensa se elaboran en \LaTeX{} con \texttt{beamer} en \texttt{docs/defensa/}.
+	\item La entrega se marca con la etiqueta \texttt{e4}, creada y enviada hasta el \cierre{}:
+\end{enumerate}
+
+\begin{lstlisting}
+git tag -a e4 -m "PFC entrega final"
+git push origin e4
+\end{lstlisting}
+
+\begin{enumerate}[resume]
+	\item En la tarea del SGA, cada integrante sube \textbf{solamente un documento PDF de UNA SOLA página} con los datos identificativos (universidad, facultad, carrera, asignatura, código y nombre de la actividad, integrantes, paralelo y fecha) y la URL del repositorio escrita completa en una sola línea.
+\end{enumerate}
+
+%============================================================
+\section{Evidencias de autoría}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Historial continuo} a lo largo de las semanas 13 a 15, con \emph{commits} propios de cada integrante y mensajes descriptivos. Una carga masiva al final es un indicio de autoría no propia.
+	\item \textbf{Resultados que se regeneran}: cada cifra del documento está en un archivo de resultados y se regenera con su \emph{script}. Las cifras escritas a mano o producidas por un programa que las inventa se consideran fabricadas.
+	\item \textbf{\emph{Pipeline} verificable}: las ejecuciones de GitHub Actions del \emph{commit} etiquetado están disponibles para el docente.
+	\item \textbf{Defensa}: cualquier integrante debe poder explicar y modificar en el momento cualquier parte del sistema.
+\end{enumerate}
+
+%============================================================
+\section{Criterios de piso}
+%============================================================
+
+\begin{pisoBox}[title={Su incumplimiento implica calificación CERO en la entrega}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+		\item \textbf{PDF de una sola página con carátula y URL.} Cada estudiante sube al SGA solamente un documento PDF de UNA SOLA página con los datos identificativos y, en una sola línea, la URL del repositorio donde está todo el trabajo. Si el PDF tiene más de una página, si se suben otros archivos en lugar de este PDF, si la URL no cabe en una sola línea o está rota, o si el repositorio no es accesible (privado o inexistente), la calificación es CERO.
+		\item \textbf{PDF reproducible.} Si el PDF del documento no se genera correctamente al clonar el repositorio en la etiqueta \texttt{e4} y compilar el archivo \texttt{.tex}, la calificación es CERO. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el \texttt{README.md}.
+		\item \textbf{Plazo.} La etiqueta \texttt{e4} no existe o apunta a contenido subido después del \cierre{}.
+		\item \textbf{Integridad.} Plagio, contenido generado por IA generativa presentado como propio, resultados, capturas o demostraciones fabricados, o \textbf{una sola} referencia inexistente o cuyo DOI lleve a una obra con datos diferentes a los citados \cite{acm2018ethics}.
+		\item \textbf{Formativa vinculada.} El estudiante que no entregó la formativa GA-TL-06 no puede presentar esta entrega y obtiene CERO en ella, salvo justificación aprobada.
+		\item \textbf{Defensa.} La inasistencia no justificada a la defensa implica CERO para el estudiante que falta; el resto del equipo defiende y se califica con normalidad.
+	\end{enumerate}
+\end{pisoBox}
+
+\clearpage
+%============================================================
+\section{Rúbrica del equipo}\label{sec:rubrica}
+%============================================================
+
+Los pesos de las dimensiones son los del encuadre para las entregas del PFC (D1 15, D2 15, D3 30, D4 20, D5 10, D6 10).
+
+{\renewcommand{\arraystretch}{1.08}
+\begin{xltabular}{\linewidth}{@{}L{1.0cm}L{5.2cm}YC{1.0cm}@{}}
+	\caption{Indicadores de la nota del equipo}\label{tab:indicadores}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Ind.} & \hdr{Indicador} & \hdr{Módulo y evidencia} & \hdr{Peso} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Ind.} & \hdr{Indicador} & \hdr{Módulo y evidencia} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D1 Cumplimiento y completitud (15)}} \\
+	1.1 & Entregables y reproducibilidad & Repositorio, README, etiqueta \texttt{e4}, sistema completo desde un clon limpio & 10 \\
+	1.2 & Cierre de los \emph{issues} de GA-TL-06 & \emph{Issues} cerrados por \emph{pull requests} revisados & 5 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D2 Fundamentación conceptual (15)}} \\
+	2.1 & Arquitectura en capas, patrones, SOLID y ADR & Módulo A y capítulo b) del documento & 15 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D3 Desarrollo técnico y evidencia (30)}} \\
+	3.1 & Sistema integrado y desplegable & Módulo B & 6 \\
+	3.2 & Pruebas en varios niveles & Módulo C: unitarias con cobertura, integración, API, extremo a extremo, concurrencia & 8 \\
+	3.3 & Integración y entrega continuas & Módulo D & 6 \\
+	3.4 & Observabilidad & Módulo E & 6 \\
+	3.5 & Reglas de arquitectura automatizadas & Módulo A, en el \emph{pipeline} & 4 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D4 Análisis crítico y resultados (20)}} \\
+	4.1 & Pruebas de carga y su análisis & Módulo C: dos escenarios, repeticiones, percentiles, panel durante la carga & 8 \\
+	4.2 & Evaluación ISO/IEC 25010:2023 & Módulo F & 7 \\
+	4.3 & Limitaciones y trabajo futuro & Capítulo h) del documento & 5 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D5 Comunicación (10)}} \\
+	5.1 & Documento \LaTeX{} & Módulo G & 4 \\
+	5.2 & Defensa oral del equipo & Módulo H: fases, demostración en vivo, tiempo & 6 \\
+	\multicolumn{4}{@{}l}{\cellcolor{uteqSoft}\textbf{D6 Referencias, ética e integridad (10)}} \\
+	6.1 & Referencias, aportes y declaración de IA & Al menos diez fuentes IEEE, seis indexadas; tabla de aportes; declaración de IA & 10 \\
+	\midrule
+	& \textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+}
+
+\begin{landscape}
+{\footnotesize\renewcommand{\arraystretch}{1.03}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{3.0cm}YYYYL{2.2cm}@{}}
+	\caption{Rúbrica del equipo: descriptores de nivel por indicador}\label{tab:rubrica}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endhead
+	\textbf{1.1 Entregables (10)} & Desde un clon limpio en \texttt{e4}, siguiendo el README, se levanta el sistema completo, se ejecutan todas las pruebas y se compila el documento. & Un paso requiere un ajuste menor. & Un componente no se levanta o una prueba no se reproduce. & El sistema se levanta solo en parte. & No hay entrega. \\
+	\addlinespace
+	\textbf{1.2 Issues de GA-TL-06 (5)} & Todos cerrados por \emph{pull requests} revisados por otro integrante, o justificados. & Uno o dos abiertos sin justificar. & La mitad abiertos. & Casi todos abiertos. & Sin \emph{issues}. \\
+	\addlinespace
+	\textbf{2.1 Arquitectura (15)} & Capas respetadas en todos los servicios; tres patrones o más con el problema que resuelven; SOLID con evidencia; C4 en tres niveles; ADR actualizados. & Correcto con una violación menor de capas o un patrón mal justificado. & Capas mezcladas en algún servicio o patrones solo declarados. & Arquitectura que no corresponde al código. & Sin arquitectura documentada. \\
+	\addlinespace
+	\textbf{3.1 Integración (6)} & Un \texttt{docker compose up} levanta todo con salud, dependencias, volúmenes, \texttt{.env.example}, imágenes en varias etapas sin privilegios y sin secretos. & Falta un elemento menor. & Un componente fuera del \emph{compose} o sin verificación de salud. & Requiere pasos manuales. & No se levanta. \\
+	\addlinespace
+	\textbf{3.2 Pruebas (8)} & Cinco niveles presentes y en verde; cobertura medida de al menos 70\,\% en negocio y dominio con informe versionado. & Un nivel débil o cobertura entre 60 y 69\,\%. & Faltan dos niveles o cobertura sin medir. & Solo pruebas unitarias. & Sin pruebas. \\
+	\addlinespace
+	\textbf{3.3 CI/CD (6)} & Trabajos separados, publicación en GHCR condicionada a que todo esté en verde, rama protegida, \emph{pipeline} en verde en \texttt{e4}. & Falta una condición. & Publica sin depender de las pruebas o \emph{pipeline} en rojo en \texttt{e4}. & \emph{Pipeline} que no ejecuta pruebas. & Sin \emph{pipeline}. \\
+	\addlinespace
+	\textbf{3.4 Observabilidad (6)} & Registros JSON con identificador de traza propagado entre servicios, métricas con dos de negocio, panel de seis vistas versionado, errores RFC 9457. & Falta un elemento. & Sin propagación de la traza o panel incompleto. & Solo registros de texto. & Sin observabilidad. \\
+	\addlinespace
+	\textbf{3.5 Reglas automatizadas (4)} & Tres reglas o más de capas que se ejecutan en el \emph{pipeline} y fallan ante una violación. & Dos reglas. & Una regla, o reglas fuera del \emph{pipeline}. & Reglas que no se ejecutan. & Sin reglas. \\
+	\addlinespace
+	\textbf{4.1 Carga (8)} & Dos escenarios con tres repeticiones o más, rendimiento, percentiles 50, 95 y 99, errores con dispersión, capturas del panel durante la carga e interpretación de los cuellos de botella. & Completo con interpretación superficial. & Un escenario o una sola corrida. & Cifras sin datos crudos. & Sin pruebas de carga. \\
+	\addlinespace
+	\textbf{4.2 ISO/IEC 25010 (7)} & Cuatro características o más priorizadas para el dominio, con métrica, meta, valor medido y evidencia en el repositorio. & Una característica sin evidencia sólida. & Características sin valor medido. & Matriz genérica. & Sin evaluación. \\
+	\addlinespace
+	\textbf{4.3 Limitaciones (5)} & Limitaciones y riesgos concretos derivados de los resultados, con trabajo futuro priorizado. & Correcto pero poco priorizado. & Limitaciones genéricas. & Una mención superficial. & Ausente. \\
+	\addlinespace
+	\textbf{5.1 Documento (4)} & Acumulativo y actualizado, en el orden del módulo G, sin desbordes ni referencias sin resolver. & Defectos menores. & Capítulos de entregas anteriores sin actualizar. & Documento desordenado. & Sin documento legible. \\
+	\addlinespace
+	\textbf{5.2 Defensa del equipo (6)} & Cinco fases en tiempo, demostración en vivo desde la etiqueta con los tres elementos exigidos, todos exponen al menos tres minutos. & Un elemento de la demostración falla o se excede el tiempo. & Demostración parcial o algún integrante expone poco. & Demostración no funciona. & No defiende. \\
+	\addlinespace
+	\textbf{6.1 Referencias e integridad (10)} & Diez referencias IEEE o más, seis indexadas, verificables y citadas donde se usan; tabla de aportes de las cuatro entregas; declaración de IA. & Algún campo omitido. & Menos de diez o menos de seis indexadas. & Mal citadas o sin declaración de IA. & Sin referencias o en formato distinto de IEEE. \\
+	\bottomrule
+\end{xltabular}
+\textbf{Nota sobre 6.1:} una referencia inexistente, o cuyo DOI lleve a una obra con datos diferentes a los citados, no se califica aquí: implica calificación CERO en la entrega (criterio de piso P4).
+}
+\end{landscape}
+
+%============================================================
+\section{Rúbrica del aporte individual}
+%============================================================
+
+El aporte individual se califica con el historial del repositorio de todo el PFC hasta la etiqueta \texttt{e4} (unificando las identidades de Git de cada estudiante), la tabla de aportes y la defensa.
+
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}YC{1.1cm}@{}}
+	\caption{Criterios del aporte individual}\label{tab:individual}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Nivel 4 (Excelente)} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	A1 Amplitud e importancia & Sus \emph{commits} cubren al menos un módulo completo de esta entrega y son necesarios para que el sistema funcione o los resultados existan. & 25 \\
+	\addlinespace
+	A2 Complejidad técnica & Su aporte incluye trabajo técnico no trivial (servicios, pruebas, \emph{pipeline}, observabilidad, medición), no solo formato. & 20 \\
+	\addlinespace
+	A3 Autoría en el documento & Redactó capítulos que corresponden a lo que construyó, verificables en el historial del \texttt{.tex}. & 15 \\
+	\addlinespace
+	A4 Continuidad & \emph{Commits} distribuidos en las semanas 13 a 15 y en las entregas anteriores, sin cargas masivas al final. & 15 \\
+	\addlinespace
+	A5 Defensa individual & Expone al menos tres minutos sin leer y responde con acierto las preguntas que se le dirigen, incluidas las de partes que no construyó. & 25 \\
+	\midrule
+	\textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+Los niveles 3, 2, 1 y 0 siguen la escala general del encuadre. Un estudiante sin \emph{commits} propios obtiene 0 en A1 a A4.
+
+%============================================================
+\section{Cómo se calcula la nota}
+%============================================================
+
+\[ \text{Nota individual} = 0.60 \times \text{Nota del equipo} + 0.40 \times \text{Nota del aporte individual} \]
+
+Cada indicador se califica con un nivel de 0 a 4 según su calidad, no por su sola presencia; un indicador ausente, no verificable o falso vale 0 \cite{panadero2020critical}.
+
+\[ \text{Nota previa} = \sum_{i} \frac{w_i \times n_i}{4} \times \frac{10}{100}, \qquad \text{Nota final} = \max\bigl(0,\ \text{Nota previa} - \text{Penalizaciones}\bigr) \]
+
+En la retroalimentación se informan siempre la nota previa y la nota final. La nota aporta al segundo corte con su peso: $\text{Nota}/10 \times 1.00$.
+
+\Needspace{9\baselineskip}
+%============================================================
+\section{Penalizaciones que no anulan la nota}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}YC{2.6cm}@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Situación detectada} & \hdr{Efecto (sobre 10)} \\
+	\midrule
+	\endhead
+	Falta la declaración de uso de inteligencia artificial & $-0.3$ \\
+	Referencias en formato APA u otro distinto de IEEE & 6.1 $=0$ \\
+	Dos indicios de uso de IA generativa o de autoría no propia, I1 e I3 a I8 del encuadre (nivel B) & $-1.5$ \\
+	Tres o más indicios, o resultados no verificados presentados como verificados (nivel C) & $-3.0$ \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Lista de verificación antes de crear la etiqueta}
+%============================================================
+
+\begin{okBox}[title={Revise la entrega con esta lista}]
+	\begin{itemize}
+		\item[$\square$] Desde un clon limpio, \texttt{docker compose up} levanta todos los componentes y todos responden a su verificación de salud.
+		\item[$\square$] El \emph{pipeline} está en verde en el \emph{commit} que se va a etiquetar.
+		\item[$\square$] Las reglas de arquitectura fallan si se viola una capa (pruébelo una vez a propósito).
+		\item[$\square$] La cobertura de negocio y dominio es de al menos 70\,\% y su informe está versionado.
+		\item[$\square$] Las pruebas de carga tienen tres repeticiones por escenario y datos crudos en CSV.
+		\item[$\square$] Una solicitud deja el mismo identificador de traza en los registros de todos los servicios que atraviesa.
+		\item[$\square$] El panel de Grafana tiene seis vistas y está versionado.
+		\item[$\square$] La matriz ISO/IEC 25010 tiene valor medido y evidencia en cada característica.
+		\item[$\square$] Todos los \emph{issues} de GA-TL-06 están cerrados o justificados.
+		\item[$\square$] El documento se compila desde un clon limpio, tiene la tabla de aportes y la declaración de IA, y al menos diez referencias verificadas.
+		\item[$\square$] Las diapositivas de la defensa están en \texttt{docs/defensa/} y el equipo ensayó la demostración desde un clon limpio.
+	\end{itemize}
+\end{okBox}
+
+%============================================================
+\section{Retroalimentación y revisión}
+%============================================================
+
+El docente publica en el SGA la calificación con la retroalimentación individual de cada integrante, que incluye la nota del equipo, la nota del aporte individual, la nota previa y la nota final. Ante un desacuerdo, el estudiante lo plantea primero al docente, que responde en tres días; si persiste, acude a la Coordinación de Carrera.
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

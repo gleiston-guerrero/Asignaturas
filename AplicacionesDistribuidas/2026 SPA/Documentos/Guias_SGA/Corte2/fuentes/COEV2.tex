@@ -1,0 +1,445 @@
+%============================================================
+% Guia para elaborar el informe individual de observacion
+% de las exposiciones (EXP-2, criterio A5 del aporte individual)
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_informe_observacion.bib}
+
+\newcommand{\doccode}{EXP-2 $\cdot$ Guía del informe de observación}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{malBox}[1][]{enhanced,breakable,colback=uteqRed!4,colframe=uteqRed!70,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Cómo elaborar el informe de observación}\\[0.1cm]
+	{\LARGE\bfseries\color{uteqBlue} de las exposiciones de sus compañeros}\\[0.15cm]
+	{\large\bfseries Guía para el estudiante $\cdot$ Exposición del 2.\textsuperscript{o} corte (EXP-2)}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Actividad & Informe individual de observación de las exposiciones, parte de la exposición del 2.\textsuperscript{o} corte (EXP-2) \\
+	Valor & Criterio A5 del aporte individual de la EXP-2 (20 de los 100 puntos del aporte individual) \\
+	Modalidad & Individual \\
+	Qué se observa & A cada integrante de los \textbf{otros} equipos del paralelo mientras expone \\
+	Entrega & Sábado 23 de enero de 2027, 23:59, en \nolinkurl{docs/exp2/observacion/<apellido>/} del repositorio de su PFC \\
+	Plantilla & \nolinkurl{Plantilla_Informe_Observacion_EXP2.tex} (publicada en el SGA) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Para qué sirve este informe}
+%============================================================
+
+Mientras los otros equipos exponen, usted actúa como evaluador: observa con criterios explícitos y deja constancia de lo que vio. Evaluar el trabajo de los compañeros con criterios conocidos de antemano no es un trámite: mejora el aprendizaje de quien evalúa, porque obliga a contrastar lo que otro hizo con lo que se pedía y, de paso, con lo que uno mismo hizo \cite{double2020impact,panadero2020critical}. Además, su informe es una fuente de evidencia sobre lo ocurrido en la sesión, por lo que su exactitud importa tanto como su contenido.
+
+\begin{infoBox}[title={La regla más importante: la unidad de observación es el expositor}]
+	El informe no resume la exposición de un equipo: documenta a \textbf{cada persona} que expuso. Si un equipo tiene cuatro integrantes, su informe tiene cuatro fichas para ese equipo, cada una con los seis aspectos de la sección \ref{sec:aspectos}. Un nombre acompañado solo de un porcentaje de tiempo no cuenta como documentado.
+\end{infoBox}
+
+%============================================================
+\section{Qué contiene el informe}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Carátula} con sus datos, su equipo, la fecha de la sesión y la URL del repositorio.
+	\item \textbf{Una sección por cada equipo observado}, con:
+	\begin{enumerate}[label=\alph*)]
+		\item la ficha del equipo: nombre del equipo y del proyecto, duración total de la exposición y orden en que expusieron sus integrantes;
+		\item el cumplimiento de las diapositivas con la lista L1 a L8, con el número de diapositiva que respalda cada lineamiento no cumplido, y el porcentaje de cumplimiento (sección \ref{sec:diapositivas});
+		\item una valoración global del equipo: qué pedía la exposición, qué mostró el equipo y qué faltó (sección \ref{sec:global});
+		\item una ficha por cada expositor con los seis aspectos (sección \ref{sec:aspectos}).
+	\end{enumerate}
+	\item \textbf{Apuntes de la sesión} como anexo: su hoja de marcas de tiempo y sus notas, escaneadas o transcritas tal como las tomó.
+	\item \textbf{Declaración de uso de inteligencia artificial}.
+\end{enumerate}
+
+%============================================================
+\section{Antes de la sesión: preparar la observación}
+%============================================================
+
+La calidad del informe se decide antes de que empiece la primera exposición. Prepare estas tres cosas:
+
+\begin{enumerate}
+	\item \textbf{La lista de expositores.} Cada equipo publica en su repositorio el archivo \nolinkurl{docs/exp2/reparto.md}, con la fase que expone cada integrante. Copie a su hoja de marcas los \textbf{nombres completos} y el orden previsto de cada equipo. Así no confundirá nombres compuestos ni atribuirá a una persona lo que dijo otra.
+	\item \textbf{Una revisión previa de las diapositivas.} Las diapositivas de cada equipo (\nolinkurl{docs/exp2/exp2.pdf}) están en su repositorio desde el día anterior a la sesión. Revíselas y marque de antemano los lineamientos que se comprueban mirando el PDF (L2 a L7). Durante la sesión solo tendrá que confirmar L1 (las cinco fases) y L8 (el respaldo de las cifras).
+	\item \textbf{La hoja de marcas y un cronómetro.} Lleve impresa o en su computador la hoja de la tabla \ref{tab:marcas}, una por equipo, y tenga a mano el cronómetro del teléfono.
+\end{enumerate}
+
+%============================================================
+\section{Durante la sesión: registrar}
+%============================================================
+
+\subsection{Las marcas de tiempo}
+
+Inicie el cronómetro cuando el primer expositor dice su primera palabra y no lo detenga hasta que el último termina, antes de las preguntas. Cada vez que cambia el orador, anote el minuto y el segundo. Si una misma persona habla dos veces, anote las dos intervenciones; si alguien opera la demostración mientras otro explica, el tiempo es de quien habla.
+
+\begin{xltabular}{\linewidth}{@{}L{3.8cm}C{1.6cm}C{1.6cm}C{1.9cm}Y@{}}
+	\caption{Hoja de marcas de un equipo (ejemplo con datos ficticios)}\label{tab:marcas}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Expositor} & \hdr{Inicio} & \hdr{Fin} & \hdr{Duración} & \hdr{Fase} \\
+	\midrule
+	\endhead
+	Estudiante A & 00:00 & 03:40 & 220 s & F1 y F2 \\
+	Estudiante B & 03:40 & 08:05 & 265 s & F2 y F3 \\
+	Estudiante C & 08:05 & 11:30 & 205 s & F4 \\
+	Estudiante D & 11:30 & 15:20 & 230 s & F5 \\
+	\midrule
+	\textbf{Total del equipo} & & & \textbf{920 s} & \\
+	\bottomrule
+\end{xltabular}
+
+\subsection{Las notas en tres columnas}
+
+Para cada expositor, tome notas breves en tres columnas. Separar lo que oyó de lo que vio y de lo que usted opina evita que su valoración se mezcle con los hechos:
+
+\begin{xltabular}{\linewidth}{@{}L{4.4cm}L{4.4cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Dijo} & \hdr{Mostró} & \hdr{Observo} \\
+	\midrule
+	\endhead
+	Conceptos, decisiones y cifras que mencionó, con sus palabras clave & Código, configuración, ejecución en vivo, tablas o gráficos de resultados & Si leyó, si se contradijo, si amplió la diapositiva, dudas que le surgieron \\
+	\bottomrule
+\end{xltabular}
+
+\begin{avisoBox}[title={Escriba en el momento}]
+	Lo que no se anota durante la exposición se reconstruye después de memoria, y la memoria mezcla expositores y redondea cifras. Si se distrajo y no pudo observar a alguien (por ejemplo, porque estaba preparando su propia exposición), escríbalo así en la ficha. Completar ese hueco con lo que le contó otro compañero convierte su informe en información de segunda mano.
+\end{avisoBox}
+
+%============================================================
+\section{Después de la sesión: completar cada aspecto}\label{sec:aspectos}
+%============================================================
+
+\subsection{Porcentaje del tiempo que expuso}
+
+Con la hoja de marcas, sume la duración de las intervenciones de cada expositor ($t_i$) y divídala entre la duración total del equipo ($T$):
+
+\[ \text{Porcentaje}_i = \frac{t_i}{T} \times 100 \]
+
+Redondee a un decimal. Con los datos de la tabla \ref{tab:marcas}: el Estudiante A expuso $220/920 \times 100 = 23{,}9$\,\%, el B $28{,}8$\,\%, el C $22{,}3$\,\% y el D $25{,}0$\,\%. Los porcentajes de un mismo equipo deben sumar 100 (con una diferencia máxima de 0,1 por el redondeo). Si no suman 100, falta una intervención en su hoja de marcas.
+
+\subsection{Claridad de lo expuesto}
+
+La claridad mide si un oyente del curso entiende lo que el expositor explica la primera vez que lo oye. Asigne un nivel con la tabla \ref{tab:claridad} y justifíquelo con algo concreto que el expositor hizo.
+
+\begin{xltabular}{\linewidth}{@{}C{1.1cm}Y@{}}
+	\caption{Escala de claridad}\label{tab:claridad}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Nivel} & \hdr{Qué se observa} \\
+	\midrule
+	\endhead
+	4 & Explica sin leer, en un orden lógico, define cada término técnico antes de usarlo y lo ilustra con un ejemplo de su propio proyecto. \\
+	3 & Se entiende bien, con algún tramo confuso o un término técnico que usa sin explicar. \\
+	2 & Se entiende la idea general, pero salta pasos, lee una parte de la diapositiva o habla tan rápido que cuesta seguirlo. \\
+	1 & Lee la diapositiva casi completa o el oyente no logra seguir la idea principal. \\
+	0 & No expone o no se le entiende. \\
+	\bottomrule
+\end{xltabular}
+
+\subsection{Coherencia del contenido}
+
+La coherencia mide si lo que dice el expositor concuerda con tres referencias: su propia diapositiva, lo que dijeron sus compañeros de equipo y lo que se vio en la demostración. Toda contradicción que observe se describe en la ficha, con las dos versiones.
+
+\begin{xltabular}{\linewidth}{@{}C{1.1cm}Y@{}}
+	\caption{Escala de coherencia}\label{tab:coherencia}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Nivel} & \hdr{Qué se observa} \\
+	\midrule
+	\endhead
+	4 & Lo dicho concuerda con su diapositiva, con lo que dijeron sus compañeros y con lo que se mostró; las cifras que menciona coinciden con las de la diapositiva. \\
+	3 & Hay una discrepancia menor (por ejemplo, una cifra redondeada distinta) que no cambia la conclusión. \\
+	2 & Hay una contradicción que el expositor no aclara (por ejemplo, dice que la replicación es síncrona y la diapositiva dice asíncrona). \\
+	1 & Hay varias contradicciones, o la demostración desmiente lo que afirma. \\
+	0 & Lo que dice no corresponde al tema de su fase ni al proyecto de su equipo. \\
+	\bottomrule
+\end{xltabular}
+
+\subsection{¿Amplió el contenido de la diapositiva?}
+
+Una diapositiva bien hecha tiene pocas palabras; el expositor es quien la completa. Registre una de tres respuestas y anote el ejemplo que la respalda:
+
+\begin{itemize}
+	\item \textbf{Sí:} explicó algo que no estaba escrito: el porqué de una decisión, un ejemplo de su proyecto, una alternativa descartada o la interpretación de una cifra. Anote qué explicó.
+	\item \textbf{En parte:} amplió algunos puntos y en otros se limitó a repetir lo escrito.
+	\item \textbf{No:} leyó la diapositiva o la repitió con otras palabras, sin añadir información.
+\end{itemize}
+
+\subsection{¿Expuso sobre la implementación de la aplicación?}
+
+Se responde «Sí» solo si el expositor mostró o explicó algo concreto de la aplicación de su equipo, y en la ficha se indica qué fue, con una de estas categorías:
+
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Categoría} & \hdr{Ejemplos} \\
+	\midrule
+	\endhead
+	Código & Una clase, una consulta o un fragmento de su repositorio, explicado \\
+	Configuración & El archivo de Docker Compose del clúster, una migración, los parámetros de replicación \\
+	Ejecución en vivo & La caída de un nodo, las solicitudes simultáneas, una consulta en la terminal \\
+	Resultados medidos & Una tabla o un gráfico con datos que el equipo midió, como el \emph{speedup} \\
+	\bottomrule
+\end{xltabular}
+
+Si el expositor habló solo de conceptos generales (qué es el teorema CAP, qué es la replicación) sin relacionarlos con la aplicación de su equipo, la respuesta es «No», aunque la explicación teórica haya sido buena.
+
+\subsection{Resumen de lo expuesto}
+
+El resumen tiene entre tres y cinco líneas y responde, en este orden, a tres preguntas:
+
+\begin{enumerate}
+	\item ¿Qué explicó? (el tema y la decisión principal de su fase)
+	\item ¿Cómo lo resolvió su equipo? (con al menos un concepto técnico concreto: el criterio de fragmentación, el nivel de aislamiento, el número de réplicas, el \emph{speedup} medido)
+	\item ¿Con qué evidencia? (qué mostró para respaldarlo)
+\end{enumerate}
+
+Puede añadir, al final, una debilidad o una duda que le quedó. Evite las frases que sirven para cualquier expositor, como «explicó muy bien su parte», «se notó que dominaba el tema» o «fue una buena exposición»: no dicen nada de lo que esa persona expuso.
+
+\subsection{Cumplimiento de las diapositivas}\label{sec:diapositivas}
+
+Por cada equipo, complete la lista L1 a L8 de la guía de la EXP-2. Para cada lineamiento no cumplido, indique el número de la diapositiva que lo incumple; así su valoración se puede comprobar en el PDF del equipo.
+
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}YC{1.5cm}L{4.4cm}@{}}
+	\caption{Lista de verificación de las diapositivas (ejemplo)}\label{tab:lineamientos}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{L} & \hdr{Lineamiento} & \hdr{Cumple} & \hdr{Evidencia si no cumple} \\
+	\midrule
+	\endhead
+	L1 & Cinco fases F1 a F5 identificables y en orden & Sí & \\
+	L2 & Una idea, un diagrama y una fuente por diapositiva & No & Diapositivas 6 y 9: dos diagramas cada una \\
+	L3 & Máximo seis palabras por línea & No & Diapositiva 4: párrafo de cinco líneas \\
+	L4 & Cuerpo de 24 puntos o más y títulos de 32 & Sí & \\
+	L5 & Máximo tres colores con significado & Sí & \\
+	L6 & Diagramas propios; imágenes ajenas con fuente & Sí & \\
+	L7 & Entre 12 y 18 diapositivas & Sí & \\
+	L8 & Toda cifra respaldada por medición propia o fuente IEEE & Sí & \\
+	\bottomrule
+\end{xltabular}
+
+\[ \text{Cumplimiento} = \frac{\text{lineamientos cumplidos}}{8} \times 100 \]
+
+En el ejemplo de la tabla \ref{tab:lineamientos} se cumplen 6 de 8 lineamientos, es decir, el 75\,\%.
+
+\subsection{Valoración global del equipo}\label{sec:global}
+
+Cierre la sección de cada equipo con tres a cinco líneas que contrasten lo que la exposición pedía con lo que el equipo mostró: ¿estuvieron las cinco fases? ¿la demostración en vivo incluyó los dos escenarios exigidos (caída de un nodo y operaciones concurrentes)? ¿se presentó el \emph{speedup} medido y su análisis con la ley de Amdahl? ¿qué faltó? Esta comparación es lo que distingue una observación crítica de una descripción.
+
+%============================================================
+\section{Una misma ficha, dos versiones}
+%============================================================
+
+El siguiente ejemplo, con datos ficticios, muestra la diferencia entre una ficha que no documenta al expositor y una que sí lo hace.
+
+\begin{malBox}[title={Ficha débil (no acredita la observación)}]
+	\textbf{Estudiante B} --- Tiempo: 25\,\%. Claridad: buena. Coherencia: buena. Amplió: sí. Implementación: sí. Resumen: explicó la parte de la base de datos y lo hizo muy bien, se notó que dominaba el tema.
+\end{malBox}
+
+\begin{okBox}[title={Ficha sólida}]
+	\textbf{Estudiante B} (responsable de datos, fases F2 y F3)\\
+	\textbf{Intervenciones:} 03:40--08:05 (265 s de 920 s) $\rightarrow$ 28,8\,\%.\\
+	\textbf{Claridad: 3.} Explicó en orden la fragmentación y la replicación con el ejemplo de la tabla de turnos de su proyecto; usó el término «quórum» sin explicarlo.\\
+	\textbf{Coherencia: 3.} Dijo que la tabla tiene «unos 100 mil registros»; la diapositiva 7 indica 120\,000. No cambia la conclusión.\\
+	\textbf{Amplió: Sí.} Explicó por qué descartaron fragmentar por fecha (las consultas frecuentes filtran por sede), lo que no estaba escrito en la diapositiva.\\
+	\textbf{Implementación: Sí, ejecución en vivo.} Detuvo uno de los tres nodos del clúster mientras el cliente enviaba solicitudes y mostró que no hubo errores.\\
+	\textbf{Resumen:} Explicó la fragmentación horizontal de la tabla de turnos por sede en tres fragmentos, uno por nodo, elegida porque la mayoría de las consultas filtran por sede. Indicó que cada fragmento tiene tres réplicas con replicación síncrona. Lo respaldó deteniendo un nodo en vivo sin que el cliente registrara errores. Quedó sin explicar cuánto sube la latencia de escritura por la replicación síncrona.
+\end{okBox}
+
+%============================================================
+\section{Errores frecuentes y cómo evitarlos}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}L{4.2cm}YL{4.6cm}@{}}
+	\caption{Errores frecuentes en los informes de observación}\label{tab:errores}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Error} & \hdr{Cómo se ve en el informe} & \hdr{Cómo evitarlo} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Error} & \hdr{Cómo se ve en el informe} & \hdr{Cómo evitarlo} \\
+	\midrule
+	\endhead
+	Documentar al equipo y no al expositor & Un párrafo por equipo y una tabla de porcentajes & Una ficha por expositor con los seis aspectos \\
+	\addlinespace
+	Porcentajes sin marcas de tiempo & 25\,\% para todos, o cifras que no suman 100 & Hoja de marcas durante la sesión; verificar que sumen 100 \\
+	\addlinespace
+	Falsa precisión & Cifras más precisas de lo que se pudo observar (puntajes con decimales, segundos exactos sin hoja de marcas) & Escribir solo lo que se registró y como se registró \\
+	\addlinespace
+	Nombres o atribuciones equivocadas & Se asigna a una persona lo que dijo otra, o se desdobla un nombre compuesto en dos personas & Copiar los nombres de \texttt{reparto.md} antes de la sesión \\
+	\addlinespace
+	Valoraciones sin justificación & «Claridad: buena» & Nivel de la escala más una frase con algo concreto que hizo el expositor \\
+	\addlinespace
+	Resúmenes genéricos & «Explicó muy bien su parte» & Responder qué explicó, cómo lo resolvió el equipo y con qué evidencia \\
+	\addlinespace
+	Solo describir & El informe repite lo expuesto sin compararlo con lo que se pedía & Valoración global del equipo frente a las fases y a los escenarios exigidos \\
+	\addlinespace
+	Información de segunda mano & Fichas completadas con lo que contó otro compañero & Declarar «no observado» cuando no se pudo observar \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Formato y entrega}
+%============================================================
+
+\begin{enumerate}
+	\item Use la plantilla \nolinkurl{Plantilla_Informe_Observacion_EXP2.tex}. Guarde el informe en \nolinkurl{docs/exp2/observacion/<apellido>/informe.tex}, con su PDF compilado y sus apuntes de la sesión en la misma carpeta.
+	\item Suba los archivos con sus propios \emph{commits} hasta el sábado 23 de enero de 2027 a las 23:59. El \texttt{README.md} del repositorio indica cómo compilar el informe.
+	\item No hace falta otra subida al SGA: el PDF de una página de la EXP-2 ya contiene la URL del repositorio de su PFC.
+\end{enumerate}
+
+%============================================================
+\section{Rúbrica del informe}
+%============================================================
+
+La rúbrica es la misma de la guía de la EXP-2. El universo de cobertura son los integrantes de los otros equipos del paralelo; nadie documenta a su propio equipo. Conocer de antemano qué se valora en cada criterio permite revisar el propio informe antes de entregarlo \cite{brookhart2018appropriate,panadero2020critical}.
+
+\begin{landscape}
+{\footnotesize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{3.2cm}YYYYL{2.4cm}@{}}
+	\caption{Rúbrica del informe de observación: descriptores de nivel}\label{tab:rubrica}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endhead
+	\textbf{R1 Cobertura (25)} & Documenta con los seis aspectos al 100\,\% de los expositores de los otros equipos. & Al menos el 75\,\%. & Al menos el 50\,\%. & Menos del 50\,\%, o solo nombres con porcentaje. & Sin fichas por expositor. \\
+	\addlinespace
+	\textbf{R2 Medición del tiempo (15)} & Porcentajes calculados con marcas de inicio y fin de los apuntes de la sesión; suman 100 por equipo. & Marcas completas con un error de cálculo menor. & Marcas incompletas o porcentajes que no suman 100. & Porcentajes estimados sin marcas. & Sin porcentajes. \\
+	\addlinespace
+	\textbf{R3 Valoración por expositor (25)} & Claridad y coherencia con nivel de la escala y justificación concreta; ampliación e implementación con su ejemplo; resumen que responde las tres preguntas con un concepto técnico. & Completa con algunas justificaciones o resúmenes poco específicos. & Valoraciones sin justificación o resúmenes genéricos en varias fichas. & Valoraciones casi vacías («buena», «sí»). & Sin valoraciones. \\
+	\addlinespace
+	\textbf{R4 Exactitud (20)} & Nombres, atribuciones y datos técnicos coinciden con lo ocurrido en la sesión y con el material de cada equipo; sin falsa precisión. & Una imprecisión menor. & Una atribución equivocada o un dato técnico erróneo. & Varias atribuciones o datos equivocados. & Contenido que no corresponde a lo ocurrido. \\
+	\addlinespace
+	\textbf{R5 Diapositivas y valoración global (15)} & Lista L1 a L8 completa por equipo, con el número de diapositiva de cada incumplimiento y el porcentaje; valoración global que contrasta lo pedido con lo mostrado. & Completa con alguna evidencia faltante o una valoración global poco precisa. & Lista sin evidencias, o sin valoración global. & Lista incompleta y sin contraste. & Sin lista ni valoración. \\
+	\bottomrule
+\end{xltabular}
+}
+\end{landscape}
+
+La nota del informe se calcula con la escala de 0 a 4 del encuadre y entra en el aporte individual de la EXP-2 como criterio A5:
+
+\[ \text{Nota del informe} = \sum_{i=1}^{5} \frac{w_i \times n_i}{4} \times \frac{10}{100} \]
+
+\begin{pisoBox}[title={Integridad}]
+	Un informe que copia contenidos de otro compañero, que presenta como propias observaciones que el estudiante no hizo, o que inventa datos de la sesión, se trata con el criterio de piso P4 de la EXP-2 (calificación CERO), conforme al Código de Ética de la ACM \cite{acm2018ethics}. Declarar «no observado» nunca se penaliza como falta de integridad; solo reduce la cobertura.
+\end{pisoBox}
+
+%============================================================
+\section{Lista de verificación antes de entregar}
+%============================================================
+
+\begin{okBox}[title={Revise su informe con esta lista}]
+	\begin{itemize}
+		\item[$\square$] Hay una ficha por cada integrante de los otros equipos, con los seis aspectos.
+		\item[$\square$] Los porcentajes de cada equipo salen de la hoja de marcas y suman 100.
+		\item[$\square$] Cada nivel de claridad y de coherencia tiene una frase que lo justifica.
+		\item[$\square$] Cada «Sí» de implementación dice qué se mostró y de qué categoría es.
+		\item[$\square$] Cada resumen responde qué explicó, cómo lo resolvió el equipo y con qué evidencia.
+		\item[$\square$] Cada lineamiento no cumplido tiene su número de diapositiva.
+		\item[$\square$] Cada equipo tiene su valoración global.
+		\item[$\square$] Los nombres coinciden con los de \texttt{reparto.md}.
+		\item[$\square$] Los apuntes de la sesión están en la carpeta del informe.
+		\item[$\square$] El PDF se compila desde el repositorio y termina con la declaración de uso de IA.
+	\end{itemize}
+\end{okBox}
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

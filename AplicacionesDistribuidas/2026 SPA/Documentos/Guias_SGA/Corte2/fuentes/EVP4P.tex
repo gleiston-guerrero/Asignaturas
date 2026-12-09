@@ -1,0 +1,169 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{EV-PRAC-04 $\cdot$ Planteamiento}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Examen parcial II, unidades 3 y 4: planteamiento del componente práctico}\\[0.15cm]
+	{\large\bfseries EV-PRAC-04}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} EV-PRAC-04 --- SUM --- Examen parcial II, unidades 3 y 4: componente práctico (70 \%) \textbar{} \textbf{Duración:} 3 horas 30 minutos de desarrollo y 30 minutos de defensa \textbar{} \textbf{Modalidad:} Individual, en el laboratorio
+
+\hypertarget{contexto}{%
+\section*{Contexto}\label{contexto}}
+
+La red de farmacias «SaludCerca» tiene locales en tres zonas: Costa, Sierra y Oriente. Cada zona registra sus ventas en su propio nodo de una base de datos distribuida. La gerencia necesita un reporte diario de consumo por medicamento y zona para reponer inventario, pero el reporte tarda demasiado en un solo hilo. Usted debe distribuir los datos y paralelizar el reporte, y demostrar con mediciones cuánto se gana y por qué no se gana más.
+
+\hypertarget{esquema-luxf3gico}{%
+\section*{Esquema lógico}\label{esquema-luxf3gico}}
+
+\begin{itemize}
+\tightlist
+\item
+  local(id, nombre, zona)
+\item
+  medicamento(id, nombre, categoria, precio)
+\item
+  venta(id, local\_id, medicamento\_id, cantidad, fecha\_hora)
+\end{itemize}
+
+\hypertarget{requerimientos}{%
+\section*{Requerimientos}\label{requerimientos}}
+
+\textbf{Parte A. Base de datos distribuida (criterio C4).} Con docker-compose.yml, levante un clúster de tres nodos de CockroachDB (o YugabyteDB) con factor de replicación 3. Fragmente venta por zona (a través del local) y replique medicamento en los tres nodos. Cargue con un script reproducible 30 locales, 200 medicamentos y al menos 1 000 000 de ventas. Detenga un nodo, ejecute una consulta de ventas de esa zona, registre qué ocurre y vuelva a iniciarlo.
+
+\textbf{Parte B. Procesamiento paralelo (criterio C5).} Exporte las ventas a un archivo (CSV o Parquet) y escriba el reporte «unidades e ingresos por medicamento, zona y día» de dos formas: con Python multiprocessing (p trabajadores) y con PySpark en modo local (local{[}p{]}). El parámetro p se pasa por línea de comandos. Verifique que el resultado es idéntico para cualquier p y entre ambas versiones.
+
+\textbf{Parte C. Medición (criterio C6).} Para cada versión, mida con p = 1, 2, 4 y el número de núcleos lógicos de la máquina: una ejecución de calentamiento que no se registra y al menos 5 repeticiones. Guarde todas las repeticiones en resultados/tiempos\_crudos.csv. Declare si el tiempo incluye la lectura del archivo.
+
+\textbf{Parte D. Análisis (criterio C7).} Con las medianas, calcule S(p), E(p) y la fracción no escalable e (métrica de Karp y Flatt) para cada p, estime la fracción paralelizable f y prediga con Amdahl el tiempo con 8 y 16 núcleos. Construya dos figuras generadas por script: speedup medido frente a las curvas de Amdahl, y eficiencia frente a p.
+
+\hypertarget{preguntas-de-anuxe1lisis-criterio-c2}{%
+\section*{Preguntas de análisis (criterio C2)}\label{preguntas-de-anuxe1lisis-criterio-c2}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  ¿Por qué la aceleración medida es menor que la ideal? Señale al menos dos causas con evidencia de su medición.
+\item
+  Según la ley de Gustafson, ¿qué pasaría con la aceleración si las ventas se duplican cada año y se duplican también los núcleos?
+\item
+  En la Parte A, cuando cayó un nodo, ¿eligió el sistema consistencia o disponibilidad según CAP? ¿Qué evidencia lo muestra?
+\item
+  ¿Conviene Spark para este volumen o basta multiprocessing? Justifique con sus tiempos.
+\end{enumerate}
+
+\hypertarget{capturas-obligatorias}{%
+\section*{Capturas obligatorias}\label{capturas-obligatorias}}
+
+Clúster saludable con las réplicas; carga de datos; caída del nodo y su efecto; una ejecución de cada versión con p = 4. En cada captura deben verse su usuario del sistema y la fecha y hora de la máquina.
+
+\hypertarget{recordatorio-de-entrega}{%
+\section*{Recordatorio de entrega}\label{recordatorio-de-entrega}}
+
+Commits del código hasta el fin de la sesión. El documento de presentación en LaTeX (diseño, evidencias, resultados, figuras y respuestas) y su PDF hasta las 23:59 del mismo día. En el SGA, solamente el PDF de una página con la URL del repositorio en una sola línea.
+
+\end{document}
