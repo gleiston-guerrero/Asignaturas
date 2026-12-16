@@ -1,0 +1,245 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{GA-PE-U5 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Práctica experimental de la Unidad 5: CI/CD, pruebas y observabilidad}\\[0.15cm]
+	{\large\bfseries GA-PE-U5}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} GA-PE-U5 --- SUM --- Práctica experimental de la Unidad 5: CI/CD, pruebas y observabilidad \textbar{} \textbf{Componente:} Gestión de Aula (GA), práctica experimental \textbar{} \textbf{Modalidad:} Grupal, equipos del PFC de 3 o 4 integrantes \textbar{} \textbf{Carácter:} Sumativa. Es la única actividad sumativa de la semana \textbar{} \textbf{Semana:} 17 (15 al 21 de febrero de 2027) \textbar{} \textbf{Cierre:} sábado 20 de febrero de 2027, 23:59 (etiqueta de Git pe-u5) \textbar{} \textbf{Peso:} 0,90 de los 10 puntos del segundo corte
+
+\textbf{Formativa vinculada:} GA-TL-06 (revisión de arquitectura y de código del PFC).
+
+\hypertarget{propuxf3sito}{%
+\section*{Propósito}\label{propuxf3sito}}
+
+El equipo automatiza la verificación y la entrega del PFC y lo hace observable. La integración continua (CI) ejecuta automáticamente el análisis y las pruebas en cada cambio; la entrega continua (CD) publica una versión lista para desplegar solo si todo pasó. La observabilidad permite saber qué ocurre dentro del sistema en ejecución a partir de sus registros, métricas y trazas.
+
+\textbf{Entorno:} GitHub Actions, Docker Compose v2, el lenguaje del PFC con su herramienta de pruebas y de cobertura, Prometheus, Grafana y OpenTelemetry (o equivalentes justificados), y una herramienta de carga (k6, Locust o JMeter).
+
+\hypertarget{parte-a.-pipeline-de-cicd}{%
+\section*{Parte A. Pipeline de CI/CD}\label{parte-a.-pipeline-de-cicd}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Un flujo de GitHub Actions que, en cada push y pull request, ejecuta: análisis estático; pruebas unitarias con informe de cobertura; pruebas de integración contra la base de datos en un contenedor; construcción de las imágenes.
+\item
+  La publicación de las imágenes en GitHub Container Registry, etiquetadas con el identificador del commit, depende de que todos los trabajos anteriores terminen bien.
+\item
+  La rama principal está protegida: no acepta cambios si el pipeline falla.
+\end{enumerate}
+
+\hypertarget{parte-b.-pruebas}{%
+\section*{Parte B. Pruebas}\label{parte-b.-pruebas}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Pruebas unitarias de la capa de negocio con cobertura de líneas de al menos el 70 \% en esa capa.
+\item
+  Pruebas de contrato o de API: cada operación del openapi.yaml responde con los códigos y esquemas documentados, incluidos los errores.
+\item
+  Una prueba de carga con dos escenarios (50 usuarios simultáneos durante 5 minutos, y una rampa de 0 a 200 usuarios en 10 minutos), repetida al menos 3 veces, con datos crudos en CSV.
+\end{enumerate}
+
+\hypertarget{parte-c.-observabilidad}{%
+\section*{Parte C. Observabilidad}\label{parte-c.-observabilidad}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Registros estructurados en JSON con un identificador de traza que se propaga entre servicios.
+\item
+  Métricas de cada servicio recolectadas con Prometheus, con al menos dos métricas propias del negocio del PFC.
+\item
+  Un panel de Grafana con al menos cuatro vistas (tasa de solicitudes, latencia en percentiles 50, 95 y 99, tasa de errores y una métrica de negocio) y capturas tomadas durante la prueba de carga.
+\item
+  Una traza distribuida de una solicitud que atraviese al menos dos servicios.
+\end{enumerate}
+
+\hypertarget{documento-latex}{%
+\section*{Documento LaTeX}\label{documento-latex}}
+
+Carátula con integrantes, roles, código y URL en una sola línea; diseño del pipeline con su diagrama; estrategia de pruebas y cobertura medida; resultados de carga con tablas y gráficos generados por script; observabilidad con capturas del panel y de la traza; discusión con las características de calidad ISO/IEC 25010 (eficiencia de desempeño y fiabilidad); conclusiones cuantificadas; tabla de aportes con enlaces a commits; declaración de uso de IA; al menos 6 referencias IEEE, 3 de ellas artículos indexados con DOI verificable.
+
+\hypertarget{evidencias-de-autoruxeda-y-entrega}{%
+\section*{Evidencias de autoría y entrega}\label{evidencias-de-autoruxeda-y-entrega}}
+
+\begin{itemize}
+\tightlist
+\item
+  Ejecuciones reales del pipeline visibles en la pestaña Actions del repositorio, incluida al menos una fallida y su corrección.
+\item
+  Al menos 6 capturas con datos propios (usuario, máquina, fecha y hora). Cada integrante aparece en al menos una.
+\item
+  Historial de commits en al menos 3 días distintos y al menos 3 commits significativos por integrante.
+\item
+  Demostración en vivo en la sesión de la semana 17: un cambio que rompe una prueba y es rechazado por el pipeline, y el panel durante una carga breve.
+\item
+  Repositorio del PFC con .github/workflows/, /tests/, /observabilidad/ (configuración de Prometheus y del panel de Grafana exportado), /carga/ (scripts y CSV) y /docs/pe-u5/ (.tex, .bib, figuras y PDF). README.md con las instrucciones para ejecutar todo y compilar el documento.
+\item
+  SGA: solamente un PDF de UNA SOLA página con los datos del equipo y la URL del repositorio en una sola línea.
+\end{itemize}
+
+\hypertarget{criterios-de-piso-calificaciuxf3n-cero}{%
+\section*{Criterios de piso (calificación CERO)}\label{criterios-de-piso-calificaciuxf3n-cero}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{P1.} El PDF del SGA no es de una sola página, no está, la URL está rota o no cabe en una línea, o el repositorio es privado o no existe.
+\item
+  \textbf{P2.} El PDF no se regenera al clonar el repositorio y compilar el .tex con las instrucciones del README.md.
+\item
+  \textbf{P3.} El contenido evaluable se subió al repositorio después de la fecha y hora de cierre.
+\item
+  \textbf{P4.} Hay plagio, contenido generado por IA presentado como propio, datos, mediciones o capturas fabricadas, una referencia inexistente o una referencia cuyo DOI lleve a una obra con datos diferentes.
+\item
+  \textbf{P5.} No se entregaron las formativas vinculadas.
+\end{itemize}
+
+\hypertarget{calificaciuxf3n}{%
+\section*{Calificación}\label{calificaciuxf3n}}
+
+Sobre 10 puntos, con la rúbrica general del encuadre para prácticas experimentales:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimensión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Peso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué se valora en esta práctica
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 Cumplimiento y completitud & 15 \% & Partes A, B y C completas y entregables del repositorio \\
+D2 Fundamentación conceptual & 15 \% & CI/CD, tipos de prueba, observabilidad e ISO/IEC 25010 explicados con precisión \\
+D3 Desarrollo técnico y evidencia & 30 \% & Pipeline en verde con publicación condicionada, pruebas con cobertura, métricas, registros y trazas \\
+D4 Análisis crítico y resultados & 20 \% & Resultados de carga con repeticiones, interpretados con el panel y con los umbrales de calidad \\
+D5 Comunicación & 10 \% & Documento claro, compilable, sin desbordes ni referencias sin resolver \\
+D6 Referencias, ética e integridad & 10 \% & Referencias IEEE verificables, declaración de IA y evidencias propias \\
+\end{longtable}
+
+\textbf{Niveles:} 4 Excelente, 3 Bueno, 2 Aceptable, 1 Insuficiente, 0 Ausente, según los descriptores por dimensión del encuadre. Si el pipeline no se ejecuta en el commit de la etiqueta pe-u5, D3 vale como máximo nivel 1.
+
+\textbf{Nota individual:} 0,60 × nota del equipo + 0,40 × nota del aporte individual. El aporte individual se califica con los commits propios (cantidad, amplitud, complejidad e importancia), la tabla de aportes y el desempeño en la demostración o defensa. Un estudiante sin aportes verificables obtiene cero en el componente individual.
+
+\textbf{Penalizaciones} (descuentos sobre la nota de 10): falta la declaración de uso de IA: −0,3; referencias en formato distinto de IEEE: D6 = 0; dos indicios de uso de IA generativa o de autoría no propia: −1,5; tres o más indicios, o resultados no verificados presentados como verificados: −3,0.
+
+\textbf{Cálculo:} Nota previa = Σ (peso de la dimensión × nivel de 0 a 4) / 4 × 10 / 100; Nota final = máx(0, Nota previa − Penalizaciones). Cada indicador se valora por su calidad (veracidad, precisión, profundidad, pertinencia, suficiencia de la evidencia, coherencia, originalidad, reproducibilidad y actualidad de las fuentes), no por su sola presencia.
+
+\end{document}

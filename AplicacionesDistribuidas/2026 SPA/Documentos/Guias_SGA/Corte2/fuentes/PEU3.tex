@@ -1,0 +1,232 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{GA-PE-U3 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Práctica experimental de la Unidad 3: implementación de una BDD distribuida}\\[0.15cm]
+	{\large\bfseries GA-PE-U3}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} GA-PE-U3 --- SUM --- Práctica experimental de la Unidad 3: implementación de una BDD distribuida \textbar{} \textbf{Componente:} Gestión de Aula (GA), práctica experimental \textbar{} \textbf{Modalidad:} Grupal, equipos del PFC de 3 o 4 integrantes \textbar{} \textbf{Carácter:} Sumativa \textbar{} \textbf{Semana:} 11 (4 al 10 de enero de 2027) \textbar{} \textbf{Cierre:} sábado 9 de enero de 2027, 23:59 (etiqueta de Git pe-u3) \textbar{} \textbf{Peso:} 0,90 de los 10 puntos del segundo corte
+
+\textbf{Formativas vinculadas:} GA-TL-04 (esquema de fragmentación y replicación) y TA-IC-02 (NewSQL frente a NoSQL).
+
+\hypertarget{propuxf3sito}{%
+\section*{Propósito}\label{propuxf3sito}}
+
+El equipo implementa en un clúster real el esquema de distribución que diseñó en GA-TL-04 y comprueba con mediciones propias cómo se comporta ante la concurrencia y ante la caída de un nodo. Así verifica en la práctica lo que el teorema CAP y el modelo PACELC predicen.
+
+\textbf{Entorno:} Docker Desktop con Docker Compose v2; una base de datos distribuida con al menos tres nodos (recomendado CockroachDB o YugabyteDB; se acepta PostgreSQL con Citus si se justifica); el lenguaje del PFC; Python 3.11 o superior para el análisis.
+
+\hypertarget{parte-a.-implementaciuxf3n}{%
+\section*{Parte A. Implementación}\label{parte-a.-implementaciuxf3n}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Clúster.} Un docker-compose.yml levanta al menos 3 nodos con verificaciones de salud, volúmenes persistentes y configuración por variables de entorno (.env fuera del repositorio y .env.example dentro).
+\item
+  \textbf{Esquema.} Las dos tablas principales del PFC se crean con migraciones versionadas (por ejemplo, Flyway, Liquibase o Alembic) que aplican la fragmentación de GA-TL-04 (particiones por rango, lista o hash, o la distribución equivalente del motor elegido).
+\item
+  \textbf{Replicación.} El factor de replicación es de al menos 3 y se demuestra con la consulta del motor que muestra dónde está cada réplica.
+\item
+  \textbf{Conexión.} Al menos un microservicio del PFC se conecta al clúster con una cadena de varios nodos o a través de un balanceador, de modo que no dependa de un único nodo.
+\item
+  \textbf{Datos.} La tabla principal tiene al menos 100 000 registros generados con un script reproducible que está en el repositorio.
+\end{enumerate}
+
+\hypertarget{parte-b.-experimentaciuxf3n}{%
+\section*{Parte B. Experimentación}\label{parte-b.-experimentaciuxf3n}}
+
+Cada experimento se repite al menos 5 veces; los datos crudos se guardan en CSV con un archivo SHA256SUMS, y las tablas y gráficos se generan con un script.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{B1. Localidad de las consultas.} Compare la latencia (mediana y percentil 95) de una consulta que se resuelve en un solo fragmento con otra que necesita varios fragmentos.
+\item
+  \textbf{B2. Concurrencia.} Sobre un recurso compartido del PFC (por ejemplo, el último cupo o el último ejemplar), lance al menos 20 transacciones simultáneas. Registre cuántas confirman, cuántas abortan o se reintentan, y verifique que no se viola la regla del negocio (por ejemplo, que no haya sobreventa).
+\item
+  \textbf{B3. Fallo de un nodo.} Con carga continua, detenga un nodo y vuelva a iniciarlo. Mida el tiempo sin servicio, los errores observados por el cliente y el tiempo hasta que el nodo vuelve a estar sincronizado.
+\end{itemize}
+
+\hypertarget{documento-latex}{%
+\section*{Documento LaTeX}\label{documento-latex}}
+
+Carátula con integrantes, roles, código de la actividad y URL del repositorio en una sola línea; diseño de la distribución (resumen de GA-TL-04 con los cambios hechos); implementación con fragmentos breves explicados; protocolo experimental (máquina, versiones, repeticiones); resultados de B1 a B3 con tablas y gráficos; discusión con CAP y PACELC (qué eligió el motor ante la caída del nodo y por qué); conclusiones cuantificadas; tabla de aportes con enlaces a commits; declaración de uso de IA; al menos 6 referencias IEEE, 3 de ellas artículos indexados con DOI verificable.
+
+\hypertarget{evidencias-de-autoruxeda-y-entrega}{%
+\section*{Evidencias de autoría y entrega}\label{evidencias-de-autoruxeda-y-entrega}}
+
+\begin{itemize}
+\tightlist
+\item
+  Al menos 6 capturas con datos propios (usuario, máquina, fecha y hora): clúster saludable, réplicas, carga de datos, B2 y B3. Cada integrante aparece en al menos una captura tomada en su equipo.
+\item
+  Historial de commits en al menos 3 días distintos y al menos 3 commits significativos por integrante. BITACORA.md actualizado.
+\item
+  Demostración en vivo en la sesión de la semana 11: clonar, levantar el clúster y provocar la caída de un nodo a pedido del docente.
+\item
+  Repositorio del PFC con /db/ (migraciones), /experimentos/, /data/ (CSV y SHA256SUMS), /analysis/ y /docs/pe-u3/ (.tex, .bib, figuras y PDF). El README.md indica cómo levantar el clúster, repetir los experimentos y compilar el documento.
+\item
+  SGA: solamente un PDF de UNA SOLA página con los datos del equipo y la URL del repositorio en una sola línea.
+\end{itemize}
+
+\hypertarget{criterios-de-piso-calificaciuxf3n-cero}{%
+\section*{Criterios de piso (calificación CERO)}\label{criterios-de-piso-calificaciuxf3n-cero}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{P1.} El PDF del SGA no es de una sola página, no está, la URL está rota o no cabe en una línea, o el repositorio es privado o no existe.
+\item
+  \textbf{P2.} El PDF no se regenera al clonar el repositorio y compilar el .tex con las instrucciones del README.md.
+\item
+  \textbf{P3.} El contenido evaluable se subió al repositorio después de la fecha y hora de cierre.
+\item
+  \textbf{P4.} Hay plagio, contenido generado por IA presentado como propio, datos, mediciones o capturas fabricadas, una referencia inexistente o una referencia cuyo DOI lleve a una obra con datos diferentes.
+\item
+  \textbf{P5.} No se entregaron las formativas vinculadas.
+\end{itemize}
+
+\hypertarget{calificaciuxf3n}{%
+\section*{Calificación}\label{calificaciuxf3n}}
+
+Sobre 10 puntos, con la rúbrica general del encuadre para prácticas experimentales:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimensión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Peso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué se valora en esta práctica
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 Cumplimiento y completitud & 15 \% & Partes A y B completas, entregables y estructura del repositorio \\
+D2 Fundamentación conceptual & 15 \% & Fragmentación, replicación, CAP y PACELC explicados con precisión \\
+D3 Desarrollo técnico y evidencia & 30 \% & Clúster de 3 nodos, migraciones con fragmentación, réplicas, conexión y datos reproducibles \\
+D4 Análisis crítico y resultados & 20 \% & B1 a B3 con repeticiones, tablas del script e interpretación \\
+D5 Comunicación & 10 \% & Documento claro, compilable, sin desbordes ni referencias sin resolver \\
+D6 Referencias, ética e integridad & 10 \% & Referencias IEEE verificables, declaración de IA y evidencias propias \\
+\end{longtable}
+
+\textbf{Niveles:} 4 Excelente, 3 Bueno, 2 Aceptable, 1 Insuficiente, 0 Ausente, según los descriptores por dimensión del encuadre. Si el clúster no se levanta desde un clon limpio en la demostración, D3 vale 0. Si falta un experimento o no tiene sus repeticiones, D4 vale como máximo nivel 2.
+
+\textbf{Nota individual:} 0,60 × nota del equipo + 0,40 × nota del aporte individual. El aporte individual se califica con los commits propios (cantidad, amplitud, complejidad e importancia), la tabla de aportes y el desempeño en la demostración o defensa. Un estudiante sin aportes verificables obtiene cero en el componente individual.
+
+\textbf{Penalizaciones} (descuentos sobre la nota de 10): falta la declaración de uso de IA: −0,3; referencias en formato distinto de IEEE: D6 = 0; dos indicios de uso de IA generativa o de autoría no propia: −1,5; tres o más indicios, o resultados no verificados presentados como verificados: −3,0.
+
+\textbf{Cálculo:} Nota previa = Σ (peso de la dimensión × nivel de 0 a 4) / 4 × 10 / 100; Nota final = máx(0, Nota previa − Penalizaciones). Cada indicador se valora por su calidad (veracidad, precisión, profundidad, pertinencia, suficiencia de la evidencia, coherencia, originalidad, reproducibilidad y actualidad de las fuentes), no por su sola presencia.
+
+\end{document}

@@ -1,0 +1,165 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{TA-IC-03 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Investigación individual: calidad y pruebas en sistemas distribuidos}\\[0.15cm]
+	{\large\bfseries TA-IC-03}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} TA-IC-03 --- FORM --- Investigación individual: calidad y pruebas en sistemas distribuidos \textbar{} \textbf{Componente:} Trabajo Autónomo (TA) \textbar{} \textbf{Modalidad:} Individual \textbar{} \textbf{Carácter:} Formativa \textbar{} \textbf{Semana:} 14 (25 al 31 de enero de 2027) \textbar{} \textbf{Cierre:} sábado 30 de enero de 2027, 23:59
+
+\textbf{Prepara:} TA-IND-04 (informe individual de speedup y ley de Amdahl, semana 15) y el trabajo de calidad y pruebas de TA-PFC-E4.
+
+\hypertarget{propuxf3sito}{%
+\section*{Propósito}\label{propuxf3sito}}
+
+Cada estudiante investiga cómo se evalúa la calidad de un sistema distribuido y qué pruebas lo hacen confiable: pruebas unitarias, de integración, de contrato, de carga y de caos, y las características de calidad de la norma ISO/IEC 25010. Lo que aprenda lo usará para medir y justificar el rendimiento en TA-IND-04 y para planificar las pruebas del PFC.
+
+\hypertarget{instrucciones}{%
+\section*{Instrucciones}\label{instrucciones}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tipos de prueba.} En una tabla, describa para cada tipo de prueba (unitaria, de integración, de contrato, de extremo a extremo, de carga y de caos): qué verifica, en qué capa del sistema se aplica, una herramienta concreta y un ejemplo aplicado al PFC de su equipo.
+\item
+  \textbf{Calidad ISO/IEC 25010.} Elija cuatro características de calidad pertinentes para un sistema distribuido (por ejemplo, eficiencia de desempeño, fiabilidad, seguridad y mantenibilidad) y proponga para cada una una métrica medible y su umbral para el PFC (por ejemplo, percentil 95 de latencia menor que 300 ms con 50 usuarios).
+\item
+  \textbf{Medición del rendimiento.} Explique cómo se mide correctamente el rendimiento: calentamiento, repeticiones, mediana y rango intercuartílico, percentiles, y por qué el promedio de pocas mediciones engaña.
+\item
+  \textbf{Fuentes.} Al menos 4 referencias en formato IEEE con biblatex, 2 de ellas artículos indexados con DOI verificable.
+\item
+  \textbf{Documento en LaTeX (2 a 3 páginas)} en un repositorio GitHub público individual, con PDF compilado, README.md con las instrucciones de compilación y declaración de uso de IA.
+\item
+  \textbf{SGA.} Solamente un PDF de UNA SOLA página con sus datos y la URL del repositorio en una sola línea.
+\end{enumerate}
+
+\hypertarget{lista-de-verificaciuxf3n-sin-calificaciuxf3n}{%
+\section*{Lista de verificación (sin calificación)}\label{lista-de-verificaciuxf3n-sin-calificaciuxf3n}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Aspecto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Se cumple si
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pruebas & Los seis tipos están descritos con herramienta y ejemplo del PFC \\
+Calidad & Cuatro características con métrica y umbral medibles \\
+Medición & Explica calentamiento, repeticiones, mediana, percentiles y dispersión \\
+Fuentes & Verificables, en formato IEEE, 2 con DOI \\
+\end{longtable}
+
+Esta formativa no tiene calificación, pero su entrega es requisito para presentar TA-IND-04 (criterio de piso P5 del encuadre).
+
+\end{document}

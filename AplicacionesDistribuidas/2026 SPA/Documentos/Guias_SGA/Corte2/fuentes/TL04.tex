@@ -1,0 +1,170 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{GA-TL-04 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Taller: esquema de fragmentación y replicación de BDD}\\[0.15cm]
+	{\large\bfseries GA-TL-04}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} GA-TL-04 --- FORM --- Taller: esquema de fragmentación y replicación de BDD \textbar{} \textbf{Componente:} Gestión de Aula (GA) \textbar{} \textbf{Modalidad:} Grupal, equipos del Proyecto Fin de Curso (PFC) de 3 o 4 integrantes \textbar{} \textbf{Carácter:} Formativa \textbar{} \textbf{Semana:} 10 (28 de diciembre de 2026 al 3 de enero de 2027; el viernes 1 de enero es feriado) \textbar{} \textbf{Cierre:} sábado 2 de enero de 2027, 23:59
+
+\textbf{Prepara:} GA-PE-U3 (práctica experimental de la Unidad 3) y TA-IND-03 (informe individual de consistencia y replicación), ambas de la semana 11.
+
+\hypertarget{propuxf3sito}{%
+\section*{Propósito}\label{propuxf3sito}}
+
+En este taller el equipo diseña cómo se distribuirán los datos de su PFC antes de implementarlos en la práctica GA-PE-U3. Fragmentar es dividir una tabla en partes que se guardan en nodos distintos; replicar es guardar copias de esas partes en más de un nodo para que el sistema siga funcionando si uno falla. Un buen diseño de distribución reduce el tráfico entre nodos y mantiene la disponibilidad.
+
+\hypertarget{instrucciones}{%
+\section*{Instrucciones}\label{instrucciones}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Consultas y escrituras frecuentes.} Identifiquen las dos tablas principales del PFC y, para cada una, las tres consultas y las dos escrituras más frecuentes, con su frecuencia estimada (por ejemplo, operaciones por minuto en hora pico) y el nodo o región desde donde se originan.
+\item
+  \textbf{Fragmentación.} Para cada tabla, elijan el tipo de fragmentación (horizontal, vertical o mixta) y escriban los predicados o las columnas que definen cada fragmento. Demuestren que el esquema cumple las tres reglas de corrección: completitud (todo registro está en algún fragmento), reconstrucción (la tabla original se recupera con unión o con reunión) y disyunción (ningún registro está en dos fragmentos horizontales).
+\item
+  \textbf{Asignación y replicación.} Indiquen en qué nodo se guarda cada fragmento, cuántas réplicas tiene, si la replicación es síncrona o asíncrona y qué pasa si cae el nodo líder.
+\item
+  \textbf{Teorema CAP y PACELC.} En una tabla, declaren para cada tabla qué priorizan ante una partición de red (consistencia o disponibilidad) y, sin partición, qué priorizan (latencia o consistencia), con una justificación basada en el negocio del PFC.
+\item
+  \textbf{Diagrama.} Dibujen la distribución de fragmentos y réplicas en los nodos.
+\item
+  \textbf{Documento breve en LaTeX (2 a 3 páginas)} en /docs/tl04/ del repositorio del PFC, con los puntos 1 a 5, la tabla de aportes de los integrantes y la declaración de uso de inteligencia artificial. Las afirmaciones conceptuales se respaldan con al menos 3 referencias en formato IEEE con biblatex.
+\item
+  \textbf{Autoría.} Cada integrante hace sus propios commits; el historial es la evidencia de su aporte.
+\item
+  \textbf{SGA.} En la tarea del SGA se sube solamente un documento PDF de UNA SOLA página con los datos identificativos del equipo y la URL del repositorio, escrita completa en una sola línea.
+\end{enumerate}
+
+\hypertarget{lista-de-verificaciuxf3n-sin-calificaciuxf3n}{%
+\section*{Lista de verificación (sin calificación)}\label{lista-de-verificaciuxf3n-sin-calificaciuxf3n}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Aspecto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Se cumple si
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Consultas & Cada tabla tiene sus consultas y escrituras frecuentes con frecuencia y origen \\
+Fragmentación & Los predicados están escritos y se demuestran completitud, reconstrucción y disyunción \\
+Replicación & Se indican réplicas, modo y comportamiento ante la caída del líder \\
+CAP y PACELC & La decisión de cada tabla se justifica con el negocio del PFC \\
+Documento & Compila desde el repositorio, con aportes, declaración de IA y referencias IEEE \\
+\end{longtable}
+
+Esta formativa no tiene calificación, pero su entrega es requisito para presentar GA-PE-U3 y TA-IND-03 (criterio de piso P5 del encuadre). El equipo puede pedir la retroalimentación en cuanto entregue, para aplicarla en la práctica de la semana 11.
+
+\end{document}

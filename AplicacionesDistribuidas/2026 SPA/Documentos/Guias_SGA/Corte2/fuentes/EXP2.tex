@@ -1,0 +1,503 @@
+%============================================================
+% GA-EXP-02 -- EXP-2: Exposicion del 2.o corte (defensa del avance del PFC, entrega 3)
+% Guia y rubrica para el estudiante
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_EXP2.bib}
+
+%------------------------------------------------------------
+% Codigo de la actividad (cambiar aqui si se renumera)
+%------------------------------------------------------------
+\newcommand{\codact}{GA-EXP-02}
+\newcommand{\doccode}{\codact{} $\cdot$ EXP-2 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Ingeniería de Software $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Exposición del 2.\textsuperscript{o} corte:}\\[0.1cm]
+	{\Large\bfseries\color{uteqBlue} defensa del avance del PFC (entrega 3)}\\[0.15cm]
+	{\large\bfseries \codact{} $\cdot$ EXP-2 $\cdot$ Guía para el estudiante y rúbrica de calificación}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Código & \codact{} $\cdot$ EXP-2 \\
+	Componente & Gestión de Aula (GA) \\
+	Modalidad & Grupal, equipos del Proyecto Fin de Curso (PFC) de 3 o 4 integrantes; presencial \\
+	Carácter & Sumativa \\
+	Semana & 13 (18 al 24 de enero de 2027); el día y el turno de cada equipo se publican en el SGA \\
+	Peso en la nota & 0,80 de los 10 puntos del segundo corte \\
+	Duración por equipo & 20 minutos: 15 de exposición con demostración en vivo y 5 de preguntas \\
+	Actividad relacionada & TA-PFC-E3, Proyecto Fin de Curso, entrega 3 (misma semana) \\
+	Unidades que se defienden & Unidad 3: Bases de datos distribuidas; Unidad 4: Computación paralela y distribuida (temas de las semanas 12 y 13) \\
+	Docente & Gleiston C. Guerrero-Ulloa, PhD (\texttt{gguerrero@uteq.edu.ec}) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Propósito de la exposición}
+%============================================================
+
+En esta exposición cada equipo defiende, ante el docente y el curso, el avance real de su PFC correspondiente a la entrega 3. No se expone un tema teórico: se muestra lo que el sistema del equipo ya hace con sus datos distribuidos y con su componente de procesamiento, se demuestra en vivo y se justifican las decisiones tomadas. La exposición evalúa los resultados de aprendizaje de las unidades 3 y 4 del sílabo: \emph{implementa soluciones de datos distribuidos (fragmentación, replicación, control de concurrencia y recuperación) evaluando su rendimiento e impacto}, e \emph{implementa soluciones de computación paralela y distribuida con procesamiento concurrente y plataformas en la nube, evaluando su rendimiento}.
+
+\begin{infoBox}[title={Qué significa «defender» un avance}]
+	Defender es explicar \emph{por qué} el sistema está hecho así y no de otra manera, con evidencia propia. Por ejemplo, no basta con decir «replicamos la base de datos»: hay que decir cuántas réplicas hay, si la replicación es síncrona o asíncrona, qué se gana y qué se pierde con esa elección y mostrar, en vivo, qué pasa cuando se cae un nodo. En la práctica, cada afirmación de la exposición debe poder señalarse en el repositorio: un archivo de configuración, una tabla de resultados, un registro o un \emph{commit}.
+\end{infoBox}
+
+%============================================================
+\section{Contenido obligatorio: las cinco fases}\label{sec:fases}
+%============================================================
+
+La exposición sigue las cinco fases habituales de la asignatura. Las cinco deben ser identificables y respetar su tiempo aproximado; el docente detiene la exposición a los 17 minutos (15 más 2 de tolerancia) y lo que no se haya expuesto no se califica.
+
+{\small
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}C{1.4cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Fase} & \hdr{Tiempo} & \hdr{Contenido exigido} \\
+	\midrule
+	\endhead
+	F1 & 1--2 min & \textbf{Apertura y estado del proyecto.} Empieza con el dato más contundente del avance (nunca con el índice). Presenta al equipo y sus roles, el problema que resuelve el PFC y qué cambió desde la entrega 2, con un diagrama de contenedores actualizado (modelo C4, nivel 2). \\
+	\addlinespace
+	F2 & 4 min & \textbf{Datos distribuidos (unidad 3).} Esquema de fragmentación aplicado (horizontal, vertical o mixta) y el criterio con que se eligió; estrategia de replicación (número de réplicas, síncrona o asíncrona); nivel de consistencia elegido y posición en el teorema CAP y en PACELC, argumentada por agregado del dominio y no para todo el sistema; control de concurrencia y mecanismo de recuperación ante fallos \cite{vansteen2023distributed,kleppmann2026designing}. \\
+	\addlinespace
+	F3 & 3 min & \textbf{Demostración en vivo,} desde un clon limpio del repositorio y sin modificar código durante la demostración: (a) caída de un nodo de la base de datos distribuida mientras el sistema atiende solicitudes, mostrando que no se pierden transacciones confirmadas y cómo se recupera el nodo; y (b) dos operaciones concurrentes sobre el mismo dato y cómo las resuelve el sistema. \\
+	\addlinespace
+	F4 & 3 min & \textbf{Procesamiento y nube (unidad 4).} Componente de procesamiento paralelo o concurrente del PFC, con su \emph{speedup} medido en al menos tres configuraciones de trabajadores y cinco repeticiones por configuración; fracción paralelizable estimada con la ley de Amdahl \cite{amdahl1967validity} y su comparación con lo medido; proveedor y modelo de servicio de nube elegidos para el PFC (IaaS, PaaS o FaaS), con la justificación y el costo mensual estimado. \\
+	\addlinespace
+	F5 & 2--3 min + 5 de preguntas & \textbf{Cierre y defensa técnica.} Tres conclusiones propias (no un resumen), los riesgos técnicos abiertos y el plan concreto hacia la entrega final (TA-PFC-E4). Después, cinco minutos de preguntas del docente y de los otros equipos. \\
+	\bottomrule
+\end{xltabular}
+}
+
+\begin{avisoBox}[title={Reparto del tiempo entre integrantes}]
+	Cada integrante expone \textbf{al menos tres minutos} y todos responden preguntas. El docente puede dirigir cualquier pregunta a cualquier integrante sobre cualquier parte del sistema, no solo sobre la que expuso. Repartan las fases F1 a F5 antes del primer ensayo y regístrenlo en el archivo de reparto (sección \ref{sec:entregables}).
+\end{avisoBox}
+
+\subsection{Reglas de las diapositivas}
+
+Estos lineamientos se numeran de L1 a L8 porque son la lista con la que se mide el cumplimiento de las diapositivas, tanto en la rúbrica del equipo como en el informe de observación (sección \ref{sec:informe}).
+
+\begin{enumerate}[label=\textbf{L\arabic*.},leftmargin=2.2em]
+	\item Las cinco fases F1 a F5 son identificables en las diapositivas y están en orden.
+	\item Una idea, un diagrama y una fuente por diapositiva.
+	\item Máximo seis palabras por línea; nada de párrafos para leer.
+	\item Cuerpo de 24 puntos o más y títulos de 32.
+	\item Máximo tres colores, cada uno con significado.
+	\item Diagramas propios del PFC; toda imagen ajena lleva su fuente.
+	\item Número de diapositivas aproximadamente igual a los minutos de exposición (entre 12 y 18).
+	\item Toda cifra (latencia, \emph{speedup}, tasa de errores, costo) viene de una medición propia que está en el repositorio, o de una fuente citada en formato IEEE.
+\end{enumerate}
+
+Además, las diapositivas se elaboran en \LaTeX{} con la clase \texttt{beamer} y se compilan a PDF; esto no se cuenta en L1 a L8 porque es requisito de entrega (criterio de piso P2).
+
+%============================================================
+\section{Entregables}\label{sec:entregables}
+%============================================================
+
+Todo se entrega en el repositorio del PFC, que es el único canal de entrega. La versión que se evalúa es la que tiene la etiqueta (\emph{tag}) de Git \texttt{exp2}.
+
+\begin{enumerate}
+	\item \textbf{Carpeta \texttt{docs/exp2/}} en el repositorio del PFC, con:
+	\begin{itemize}
+		\item \texttt{exp2.tex}, sus figuras y su \texttt{.bib} (diapositivas \texttt{beamer}), y el PDF compilado \texttt{exp2.pdf};
+		\item \texttt{reparto.md}: qué fase expone cada integrante y de qué parte del avance es responsable, con los identificadores de los \emph{commits} que respaldan ese aporte;
+		\item \texttt{demo.md}: los comandos exactos de la demostración en vivo (levantar el sistema, provocar la caída del nodo, lanzar las operaciones concurrentes) y el resultado esperado de cada paso;
+		\item \texttt{resultados/}: los datos crudos de las mediciones de \emph{speedup} (un archivo CSV con una fila por repetición) y el \emph{script} que los produce.
+	\end{itemize}
+	\item \textbf{\texttt{README.md}} del repositorio con una sección «Exposición EXP-2» que indique cómo compilar las diapositivas (compilador, archivo principal, orden de comandos y dependencias) y cómo levantar el sistema para la demostración.
+	\item \textbf{Etiqueta \texttt{exp2}} creada y enviada al repositorio remoto hasta las 23:59 del día anterior a la sesión del equipo:
+\end{enumerate}
+
+\begin{lstlisting}
+git tag -a exp2 -m "Exposicion EXP-2: avance del PFC, entrega 3"
+git push origin exp2
+\end{lstlisting}
+
+\begin{enumerate}[resume]
+	\item \textbf{Documento en el SGA:} cada integrante sube \textbf{solamente un documento PDF de UNA SOLA página} con los datos identificativos (universidad, facultad, carrera, asignatura, código y nombre de la actividad, integrantes del equipo, paralelo y fecha) y la URL del repositorio escrita completa en una sola línea, en el mismo plazo de la etiqueta.
+	\item \textbf{Informe individual de observación de las exposiciones} (sección \ref{sec:informe}): cada estudiante lo escribe en \LaTeX{} en la carpeta \texttt{docs/exp2/observacion/<apellido>/} del repositorio de su PFC, con sus propios \emph{commits}, hasta el sábado 23 de enero de 2027 a las 23:59. No necesita otra subida al SGA: el PDF de una página del punto anterior ya lleva la URL del repositorio.
+\end{enumerate}
+
+\begin{avisoBox}[title={La demostración se hace con lo que está en la etiqueta}]
+	El día de la exposición el equipo clona el repositorio en la etiqueta \texttt{exp2} y levanta el sistema siguiendo \texttt{demo.md}. Una demostración grabada de antemano, o hecha sobre código distinto del etiquetado, no cuenta como demostración en vivo. Si el sistema no se levanta, el equipo dispone de dos minutos para intentarlo de nuevo; pasado ese tiempo, la fase F3 se califica con lo que se haya podido mostrar.
+\end{avisoBox}
+
+%============================================================
+\section{Criterios de piso}
+%============================================================
+
+\begin{pisoBox}[title={Su incumplimiento implica calificación CERO en la actividad}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+		\item \textbf{PDF de una sola página con carátula y URL.} Cada estudiante sube al SGA solamente un documento PDF de UNA SOLA página con los datos identificativos y, en una sola línea, la URL del repositorio donde está todo el trabajo. Si el PDF tiene más de una página, si se suben otros archivos en lugar de este PDF, si la URL no cabe en una sola línea o está rota, o si el repositorio no es accesible (privado o inexistente), la calificación es CERO.
+		\item \textbf{PDF reproducible.} Si el PDF de las diapositivas no se genera correctamente al clonar el repositorio en la etiqueta \texttt{exp2} y compilar el archivo \texttt{.tex}, la calificación es CERO. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el \texttt{README.md}.
+		\item \textbf{Plazo.} La etiqueta \texttt{exp2} no existe o se creó después de las 23:59 del día anterior a la sesión del equipo.
+		\item \textbf{Integridad.} Plagio, contenido generado por IA generativa presentado como propio, mediciones, capturas o demostraciones fabricadas (por ejemplo, un vídeo presentado como demostración en vivo), o \textbf{una sola} referencia inexistente o cuyo DOI lleve a una obra con datos diferentes a los citados \cite{acm2018ethics}.
+		\item \textbf{Asistencia.} La inasistencia no justificada a la sesión implica CERO para el estudiante que falta; el resto del equipo expone y se califica con normalidad.
+	\end{enumerate}
+	Esta actividad no tiene una formativa vinculada, por lo que el criterio de piso de la formativa no se aplica.
+\end{pisoBox}
+
+%============================================================
+\section{Cómo se calcula la nota}
+%============================================================
+
+Como en toda actividad grupal de la asignatura, la nota es individual:
+
+\[ \text{Nota individual} = 0.60 \times \text{Nota del equipo} + 0.40 \times \text{Nota del aporte individual} \]
+
+Las dos notas se calculan sobre 10 con la escala de 0 a 4 del encuadre, en la que cada indicador se valora por su calidad y no por su sola presencia \cite{brookhart2018appropriate,panadero2020critical}:
+
+\[ \text{Nota} = \sum_{i} \frac{w_i \times n_i}{4} \times \frac{10}{100}, \qquad \text{Nota final} = \max\bigl(0,\ \text{Nota previa} - \text{Penalizaciones}\bigr) \]
+
+donde $w_i$ es el peso del criterio en porcentaje y $n_i$ el nivel obtenido (0 a 4). En la retroalimentación se informan siempre la nota previa y la nota final.
+
+Ejemplo: un equipo obtiene en D1 a D6 los niveles $(4,3,3,2,3,4)$. Su nota es $(10\cdot4 + 20\cdot3 + 15\cdot3 + 20\cdot2 + 25\cdot3 + 10\cdot4)/4 \times 0.1 = 300/4 \times 0.1 = 7.5$. Si un integrante obtiene 9.0 en su aporte individual, su nota es $0.60 \times 7.5 + 0.40 \times 9.0 = 8.1$, que aporta al segundo corte $8.1/10 \times 0.80 = 0.65$ puntos.
+
+%============================================================
+\section{Rúbrica del equipo}\label{sec:rubrica}
+%============================================================
+
+Los pesos son los del encuadre para las exposiciones (EXP). La tabla \ref{tab:criterios} indica los indicadores concretos de esta actividad y la tabla \ref{tab:rubrica} sus descriptores de nivel.
+
+\begin{xltabular}{\linewidth}{@{}L{4.3cm}YC{1.1cm}@{}}
+	\caption{Dimensiones e indicadores de la nota del equipo}\label{tab:criterios}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Dimensión} & \hdr{Indicadores de esta actividad} & \hdr{Peso} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Dimensión} & \hdr{Indicadores de esta actividad} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	D1 Cumplimiento y completitud & Las cinco fases presentes y en orden; entregables de la sección \ref{sec:entregables} completos en la etiqueta \texttt{exp2}. & 10 \\
+	\addlinespace
+	D2 Fundamentación conceptual & Uso correcto de fragmentación, replicación, consistencia, CAP y PACELC, control de concurrencia, recuperación, \emph{speedup}, ley de Amdahl y modelos de servicio de nube, aplicados al PFC y sustentados en la bibliografía. & 20 \\
+	\addlinespace
+	D3 Desarrollo técnico y evidencia & Demostración en vivo de los dos escenarios de F3 desde un clon limpio; mediciones de F4 con datos crudos y \emph{script} reproducibles; configuración de la base de datos distribuida verificable en el repositorio. & 15 \\
+	\addlinespace
+	D4 Análisis crítico y resultados & Interpretación de lo medido y de lo observado en la demostración; comparación entre el \emph{speedup} medido y el predicho por Amdahl; compromisos de cada decisión; riesgos abiertos y plan hacia la E4. & 20 \\
+	\addlinespace
+	D5 Comunicación & Claridad, dominio sin leer, cambios de orador fluidos, diapositivas que cumplen las reglas, tiempo respetado y respuestas precisas a las preguntas. & 25 \\
+	\addlinespace
+	D6 Referencias, ética e integridad & Fuentes IEEE verificables citadas en las diapositivas donde se usan; declaración de uso de IA en la última diapositiva; autoría propia evidente. & 10 \\
+	\midrule
+	\textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+\begin{landscape}
+{\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}L{3.2cm}YYYYL{2.6cm}@{}}
+	\caption{Rúbrica del equipo: descriptores de nivel}\label{tab:rubrica}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Dimensión (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Dimensión (peso)} & \hdr{4 Excelente} & \hdr{3 Bueno} & \hdr{2 Aceptable} & \hdr{1 Insuficiente} & \hdr{0 Ausente} \\
+	\midrule
+	\endhead
+	\textbf{D1 Cumplimiento (10)} & Las cinco fases completas y en orden; \texttt{exp2.tex}, \texttt{exp2.pdf}, \texttt{reparto.md}, \texttt{demo.md}, \texttt{resultados/} y la sección del README presentes y completos en la etiqueta. & Falta un elemento menor o una fase queda corta sin afectar el conjunto. & Falta una fase o varios entregables están incompletos. & Solo se cubre una parte mínima de lo pedido. & No expone o lo expuesto no corresponde al avance del PFC. \\
+	\addlinespace
+	\textbf{D2 Fundamentación (20)} & Explica con precisión cada decisión de datos y de procesamiento del PFC con los conceptos de las unidades 3 y 4; la posición CAP/PACELC se argumenta por agregado del dominio; cita la bibliografía donde la usa. & Conceptos correctos con alguna imprecisión menor o una decisión sin justificar. & Repite definiciones sin aplicarlas al PFC, o la posición CAP se afirma para todo el sistema sin argumento. & Confunde conceptos clave (por ejemplo, fragmentación con replicación, o \emph{speedup} con rendimiento absoluto). & Sin fundamentación o ajena al tema. \\
+	\addlinespace
+	\textbf{D3 Desarrollo y evidencia (15)} & Los dos escenarios de F3 se ejecutan en vivo desde el clon de la etiqueta, siguiendo \texttt{demo.md}, y muestran el comportamiento anunciado; las mediciones de F4 se regeneran con el \emph{script} y coinciden con las diapositivas. & Demostración completa con un tropiezo menor, o una medición con datos crudos incompletos. & Solo uno de los dos escenarios funciona, o las cifras no tienen datos crudos. & La demostración falla y la evidencia no permite verificar lo afirmado. & Sin demostración ni evidencia verificable. \\
+	\addlinespace
+	\textbf{D4 Análisis y resultados (20)} & Interpreta lo observado y lo medido; compara el \emph{speedup} medido con el predicho por Amdahl y explica la diferencia; reconoce limitaciones y riesgos; el plan hacia la E4 es concreto y se deriva de los resultados. & Análisis correcto con alguna conclusión sin sustento suficiente. & Describe resultados sin interpretarlos, o el plan hacia la E4 es genérico. & Conclusiones genéricas que no se derivan de lo realizado. & Sin análisis ni conclusiones. \\
+	\addlinespace
+	\textbf{D5 Comunicación (25)} & Todos exponen al menos tres minutos, sin leer, con cambios fluidos; diapositivas que cumplen todas las reglas; termina en 15 $\pm$ 1 minutos; responde con evidencia técnica y reconoce con honestidad lo que no sabe. & Defectos menores de fluidez, de diseño o de tiempo (hasta 2 minutos de exceso). & Algún integrante lee o expone menos de tres minutos, o diapositivas recargadas, o respuestas imprecisas. & Exposición leída, sin dominio, o un integrante no participa; no responde preguntas. & No expone. \\
+	\addlinespace
+	\textbf{D6 Referencias e integridad (10)} & Referencias IEEE recientes y verificables, citadas en la diapositiva donde se usan; declaración de uso de IA completa; aporte propio evidente en el historial. & Reales y correctas con algún campo omitido o una cita sin respaldo. & Reales pero escasas, antiguas o de baja calidad. & Reales pero mal citadas, o sin declaración de IA. & Sin referencias o en formato distinto de IEEE. \\
+	\bottomrule
+\end{xltabular}
+\textbf{Nota sobre D6:} una referencia inexistente, o cuyo DOI lleve a una obra con datos diferentes a los citados, no se califica en D6: implica calificación CERO en la actividad (criterio de piso P4).
+}
+\end{landscape}
+
+%============================================================
+\section{Rúbrica del aporte individual}
+%============================================================
+
+El aporte individual se califica con evidencia verificable: lo que el estudiante expone, cómo responde, lo que aportó al avance según el historial del repositorio y el archivo \texttt{reparto.md}, y su informe de observación de las exposiciones de los otros equipos.
+
+\begin{xltabular}{\linewidth}{@{}L{3.4cm}YC{1.1cm}@{}}
+	\caption{Criterios del aporte individual}\label{tab:individual}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Nivel 4 (Excelente)} & \hdr{Peso} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Nivel 4 (Excelente)} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	A1 Exposición propia & Expone al menos tres minutos su fase, sin leer, con dominio y dentro del tiempo acordado en \texttt{reparto.md}. & 25 \\
+	\addlinespace
+	A2 Respuesta a preguntas dirigidas & Responde con acierto y con evidencia del PFC las preguntas que el docente le dirige, incluidas las de partes que no expuso. & 25 \\
+	\addlinespace
+	A3 Aporte verificable al avance & Sus \emph{commits} hasta la etiqueta \texttt{exp2} muestran un aporte sustantivo y propio (amplitud, complejidad e importancia) a los datos distribuidos, al componente de procesamiento, a la demostración o a las diapositivas. & 20 \\
+	\addlinespace
+	A4 Coherencia entre lo expuesto y lo aportado & Lo que expone corresponde a lo que construyó y puede modificarlo o explicarlo en el momento si se le pide. & 10 \\
+	\addlinespace
+	A5 Informe de observación de las exposiciones & Nota del informe calificado con la rúbrica de la sección \ref{sec:informe}, convertida a nivel 0 a 4 ($n_{A5} = \text{nota del informe} \times 4/10$). & 20 \\
+	\midrule
+	\textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+Los niveles 3, 2, 1 y 0 de cada criterio siguen la escala general del encuadre: 3 cubre al menos el 75\,\% con deficiencias menores; 2 entre el 50 y el 74\,\% o sin dominio; 1 menos del 50\,\% o con errores graves; 0 ausente o no verificable. Un estudiante sin \emph{commits} propios en el avance obtiene 0 en A3 y A4.
+
+%============================================================
+\section{Informe individual de observación de las exposiciones}\label{sec:informe}
+%============================================================
+
+Mientras los otros equipos exponen, cada estudiante observa y registra lo que hace cada expositor. El propósito es doble: aprender a evaluar una exposición técnica con criterios explícitos y dejar evidencia de lo que ocurrió en la sesión. La \textbf{unidad de observación es el expositor}, no el equipo: cada integrante de los otros equipos se documenta por separado.
+
+\subsection{Qué se observa}
+
+\textbf{Por cada equipo observado}, el informe incluye:
+
+\begin{enumerate}
+	\item \textbf{Cumplimiento de las diapositivas.} Una lista de verificación con los lineamientos L1 a L8 (sección \ref{sec:fases}), marcando cada uno como cumplido o no cumplido, con una frase que lo justifique cuando no se cumple. El porcentaje de cumplimiento es
+	\[ \text{Cumplimiento} = \frac{\text{lineamientos cumplidos}}{8} \times 100. \]
+	\item La duración total de la exposición del equipo, medida desde que habla el primer expositor hasta que termina el último, sin contar las preguntas.
+\end{enumerate}
+
+\textbf{Por cada integrante de los otros equipos}, el informe registra:
+
+\begin{xltabular}{\linewidth}{@{}L{4.0cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Aspecto} & \hdr{Qué se registra y cómo} \\
+	\midrule
+	\endhead
+	Porcentaje del tiempo que expuso & Se anotan las marcas de inicio y fin de cada intervención (minuto y segundo, con el cronómetro del teléfono o del equipo) y se calcula el porcentaje sobre la duración total del equipo. Los porcentajes de un mismo equipo suman 100. Un porcentaje sin marcas de tiempo no cuenta. \\
+	\addlinespace
+	Claridad de lo expuesto & Nivel de 0 a 4 y una frase que lo justifique con algo observado (por ejemplo, «explicó la clave de fragmentación con un ejemplo de su tabla de reservas»). \\
+	\addlinespace
+	Coherencia del contenido & Nivel de 0 a 4 y una frase sobre si lo dicho concuerda con la diapositiva, con lo que dijeron sus compañeros y con lo que se vio en la demostración. Toda contradicción observada se describe. \\
+	\addlinespace
+	Amplió el contenido de la diapositiva & Sí, en parte o no, con un ejemplo: qué explicó que no estaba escrito en la diapositiva, o si se limitó a leerla. \\
+	\addlinespace
+	Expuso sobre la implementación & Sí o no, y qué mostró concretamente de la aplicación: código, configuración, demostración, mediciones o resultados. Hablar solo de teoría se registra como «no». \\
+	\addlinespace
+	Resumen de lo expuesto & Entre tres y cinco líneas con lo que explicó, que incluyan al menos un concepto técnico concreto (por ejemplo, el nivel de aislamiento usado o el \emph{speedup} medido con ocho trabajadores). \\
+	\bottomrule
+\end{xltabular}
+
+\begin{avisoBox}[title={Lo que no cuenta como observación}]
+	Un nombre con su porcentaje de tiempo, sin el resto de los aspectos, no documenta al expositor. Tampoco cuentan los porcentajes redondos sin marcas de tiempo, las cifras con una precisión que no se pudo observar en el aula, ni los contenidos copiados de otro compañero. Si un estudiante no pudo observar a alguien (por ejemplo, porque estaba preparando su propia exposición), lo declara así en lugar de completarlo con información de terceros.
+\end{avisoBox}
+
+\begin{infoBox}[title={Guía detallada}]
+	La guía \emph{Cómo elaborar el informe de observación de las exposiciones de sus compañeros}, publicada en el SGA, explica paso a paso cómo preparar la observación, registrar los tiempos, aplicar las escalas de claridad y coherencia, redactar los resúmenes y evitar los errores frecuentes.
+\end{infoBox}
+
+\subsection{Formato y entrega del informe}
+
+El informe se escribe en \LaTeX{} en \texttt{docs/exp2/observacion/<apellido>/informe.tex}, con una carátula con sus datos, una sección por equipo observado y, dentro de ella, una ficha por expositor con los seis aspectos anteriores. Termina con la declaración de uso de IA. El PDF compilado se versiona junto al \texttt{.tex}, y el \texttt{README.md} del repositorio indica cómo compilarlo. Los apuntes tomados durante la sesión (fotografía de las notas a mano o archivo de texto con las marcas de tiempo) se guardan en la misma carpeta como evidencia de que la observación es propia.
+
+\subsection{Rúbrica del informe}
+
+El universo de expositores que cada estudiante debe documentar es el de los integrantes de los \textbf{otros equipos} del paralelo: nadie documenta a su propio equipo, por lo que ese universo es el 100\,\% de la cobertura.
+
+\begin{xltabular}{\linewidth}{@{}L{3.2cm}YC{1.1cm}@{}}
+	\caption{Rúbrica del informe de observación}\label{tab:informe}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Nivel 4 (Excelente)} & \hdr{Peso} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Criterio} & \hdr{Nivel 4 (Excelente)} & \hdr{Peso} \\
+	\midrule
+	\endhead
+	R1 Cobertura & Documenta con los seis aspectos al 100\,\% de los expositores de los otros equipos. Nivel 3: al menos el 75\,\%; nivel 2: al menos el 50\,\%; nivel 1: menos del 50\,\%. & 25 \\
+	\addlinespace
+	R2 Medición del tiempo & Porcentajes calculados a partir de marcas de inicio y fin registradas en los apuntes de la sesión, que suman 100 por equipo. & 15 \\
+	\addlinespace
+	R3 Valoración por expositor & Claridad, coherencia, ampliación e implementación valoradas con una justificación basada en algo concreto que el expositor dijo o mostró; resumen con un concepto técnico verificable. & 25 \\
+	\addlinespace
+	R4 Exactitud & Las atribuciones (quién dijo qué) y los datos técnicos coinciden con lo ocurrido en la sesión y con el registro del docente; sin cifras de falsa precisión ni nombres equivocados. & 20 \\
+	\addlinespace
+	R5 Diapositivas y valoración global & Lista L1 a L8 completa por equipo, con el número de diapositiva de cada incumplimiento y el porcentaje calculado; valoración global de cada equipo que contrasta lo que pedía la exposición con lo que mostró. & 15 \\
+	\midrule
+	\textbf{Total} & & \textbf{100} \\
+	\bottomrule
+\end{xltabular}
+
+La nota del informe se calcula con la misma fórmula de la escala de 0 a 4 y entra en el aporte individual como criterio A5. Un informe que copia contenidos de otro compañero, o que presenta observaciones que el estudiante no hizo, se trata con el criterio de piso P4 (integridad).
+
+%============================================================
+\section{Penalizaciones que no anulan la nota}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}YC{2.6cm}@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Situación detectada} & \hdr{Efecto (sobre 10)} \\
+	\midrule
+	\endhead
+	Falta la declaración de uso de inteligencia artificial & $-0.3$ \\
+	Referencias en formato APA u otro distinto de IEEE & D6 $=0$ \\
+	Dos indicios de uso de IA generativa o de autoría no propia, I1 e I3 a I8 del encuadre (nivel B) & $-1.5$ \\
+	Tres o más indicios, o resultados no verificados presentados como verificados (nivel C) & $-3.0$ \\
+	\bottomrule
+\end{xltabular}
+
+El indicio I8 del encuadre (incapacidad de explicar lo entregado) se observa directamente en la sesión de preguntas.
+
+%============================================================
+\section{Preguntas que cualquier integrante debe poder responder}
+%============================================================
+
+\begin{enumerate}
+	\item ¿Con qué criterio fragmentaron los datos y qué consulta frecuente del PFC se vuelve más rápida o más lenta por esa decisión?
+	\item ¿Cuántas réplicas tiene su base de datos, la replicación es síncrona o asíncrona y qué ocurre con una escritura confirmada si cae el nodo líder justo después?
+	\item ¿Qué agregado de su dominio prioriza la consistencia y cuál la disponibilidad? ¿Qué evidencia de la demostración lo respalda?
+	\item En la demostración de concurrencia, ¿qué mecanismo resolvió el conflicto (bloqueo, versión optimista, aislamiento serializable u otro) y qué precio en latencia o en reintentos tiene?
+	\item ¿Qué \emph{speedup} midieron con el máximo de trabajadores, qué fracción paralelizable implica según Amdahl y por qué difiere de la ideal?
+	\item ¿Por qué eligieron ese proveedor y ese modelo de servicio de nube, y qué cambiaría en la arquitectura si la carga se multiplicara por diez?
+\end{enumerate}
+
+%============================================================
+\section{Preparación recomendada}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}L{2.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Momento} & \hdr{Qué hace el equipo} \\
+	\midrule
+	\endhead
+	7 días antes & Reparte fases y responsabilidades y crea \texttt{reparto.md}. Verifica que la demostración funciona desde un clon limpio. \\
+	\addlinespace
+	5 días antes & Termina las mediciones de \emph{speedup} (tres configuraciones, cinco repeticiones cada una) y versiona los datos crudos. \\
+	\addlinespace
+	3 días antes & Diapositivas terminadas en \texttt{beamer}; revisión de las reglas de la sección \ref{sec:fases}. \\
+	\addlinespace
+	2 días antes & Ensayo cronometrado completo, grabado en vídeo, con la demostración en vivo incluida. \\
+	\addlinespace
+	1 día antes & Ensayo con preguntas difíciles (un estudiante de otro equipo hace de docente). Creación y envío de la etiqueta \texttt{exp2} y subida del PDF de una página al SGA antes de las 23:59. \\
+	\addlinespace
+	Día de la sesión & Llegar 15 minutos antes, clonar el repositorio en la etiqueta \texttt{exp2} en el equipo con el que se expondrá y comprobar que el sistema se levanta. Cada estudiante trae su plantilla de observación y un cronómetro para registrar las marcas de tiempo de los otros equipos. \\
+	\addlinespace
+	Hasta el sábado 23 de enero, 23:59 & Cada estudiante sube a \texttt{docs/exp2/observacion/<apellido>/} su informe de observación, sus apuntes de la sesión y el PDF compilado. \\
+	\bottomrule
+\end{xltabular}
+
+\begin{okBox}[title={Lista de verificación antes de crear la etiqueta}]
+	\begin{itemize}
+		\item[$\square$] \texttt{exp2.pdf} se genera desde un clon limpio con las instrucciones del \texttt{README.md}.
+		\item[$\square$] \texttt{demo.md} se ejecuta de principio a fin en un equipo distinto al habitual.
+		\item[$\square$] Cada cifra de las diapositivas está en \texttt{resultados/} y se regenera con el \emph{script}.
+		\item[$\square$] Cada referencia tiene su DOI o ISBN comprobado contra la obra real.
+		\item[$\square$] \texttt{reparto.md} indica la fase y los \emph{commits} de cada integrante.
+		\item[$\square$] La última diapositiva contiene la declaración de uso de IA.
+	\end{itemize}
+\end{okBox}
+
+%============================================================
+\section{Retroalimentación y revisión}
+%============================================================
+
+El docente publica en el SGA la calificación con la retroalimentación individual de cada integrante, que incluye la nota del equipo, la nota del aporte individual, la nota previa y la nota final. Ante un desacuerdo, el estudiante lo plantea primero al docente, que responde en tres días; si persiste, acude a la Coordinación de Carrera.
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

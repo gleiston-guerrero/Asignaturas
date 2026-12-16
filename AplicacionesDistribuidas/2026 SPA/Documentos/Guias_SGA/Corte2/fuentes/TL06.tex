@@ -1,0 +1,383 @@
+%============================================================
+% GA-TL-06 -- Taller formativo: revision tecnica del codigo del PFC (SOLID y patrones)
+% Guia y rubrica para el estudiante
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_GA-TL-06.bib}
+
+\newcommand{\doccode}{GA-TL-06 $\cdot$ Guía del taller}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\modulo}[1]{\Needspace{6\baselineskip}\subsection*{\color{uteqMid}#1}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Taller de revisión técnica del código del PFC:}\\[0.1cm]
+	{\LARGE\bfseries\color{uteqBlue} principios SOLID y patrones de diseño}\\[0.15cm]
+	{\large\bfseries GA-TL-06 $\cdot$ Guía para el estudiante y lista de verificación}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Código & GA-TL-06 \\
+	Modalidad & Grupal, equipos del PFC de 3 o 4 integrantes \\
+	Carácter & Formativa: no tiene calificación, pero es requisito para presentar las sumativas que prepara \\
+	Prepara & GA-PE-U5 CI/CD, pruebas y observabilidad, y TA-PFC-E4 entrega final del PFC (semana 17) \\
+	Semana & 15 (1 al 7 de febrero de 2027; el lunes 1 es feriado) \\
+	Fechas clave & Revisión del equipo e \emph{issues}: sábado 6 de febrero de 2027, 23:59. Revisión del docente: semana 16. Resolución de los \emph{issues}: domingo 14 de febrero de 2027, 23:59 \\
+	Ampliación del plazo & Si el equipo o el estudiante necesita más tiempo, puede solicitar al docente la ampliación del plazo de los \emph{commits} en el repositorio; la entrega en el SGA mantiene la fecha configurada en la tarea. \\
+	Material de apoyo & Guía \emph{Desarrollo de Aplicaciones Distribuidas por Capas}, capítulos 2 y 11 \\
+	Docente & Gleiston C. Guerrero-Ulloa, PhD (\texttt{gguerrero@uteq.edu.ec}) \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Propósito del taller}
+%============================================================
+
+Antes de la entrega final, el equipo revisa su propio código con una lista de verificación de calidad, convierte cada problema encontrado en una tarea concreta con responsable y fecha, y recibe la revisión del docente sobre el mismo código. La revisión de código entre pares no solo detecta defectos: también difunde el conocimiento del sistema en el equipo y mejora la comprensión del código de los demás \cite{bacchelli2013expectations}, y los componentes que reciben una revisión con poca participación tienden a acumular más defectos después de publicados \cite{mcintosh2016empirical}.
+
+\begin{infoBox}[title={Qué se espera al final de la semana 16}]
+	Una lista de verificación completa con evidencia en cada ítem, un \emph{issue} de GitHub por cada mejora identificada, asignado a un integrante y con fecha de resolución, y las mejoras resueltas mediante \emph{pull requests} antes de la semana 17. En la práctica, el docente debe poder abrir cualquier ítem de la lista y llegar, con un clic, a las líneas de código que lo respaldan.
+\end{infoBox}
+
+%============================================================
+\section{Cómo se desarrolla el taller}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}L{3.0cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Momento} & \hdr{Qué hace el equipo} \\
+	\midrule
+	\endhead
+	Antes de la sesión & Etiqueta el estado actual del código con \texttt{tl06-base}, crea las etiquetas de \emph{issue}, el hito con fecha y la plantilla de \emph{issue} (sección \ref{sec:github}). Cada integrante lee la lista de verificación (sección \ref{sec:lista}). \\
+	\addlinespace
+	Sesión de laboratorio & Revisión en parejas: cada integrante revisa código que \textbf{no escribió}. Cada pareja recorre las cinco categorías sobre los servicios que le corresponden y anota cada ítem con su estado y su evidencia. \\
+	\addlinespace
+	Hasta el sábado 6 de febrero & El equipo consolida la lista, redacta el documento de revisión (sección \ref{sec:entregables}) y crea un \emph{issue} por cada mejora, asignado y en el hito. \\
+	\addlinespace
+	Semana 16 & El docente revisa el repositorio en la etiqueta \texttt{tl06-base} con la misma lista y comenta en GitHub. Cada comentario del docente que pida un cambio se convierte en un \emph{issue} nuevo. \\
+	\addlinespace
+	Hasta el domingo 14 de febrero & Cada responsable resuelve sus \emph{issues} con un \emph{pull request} que los cierra, revisado por otro integrante. \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Lista de verificación}\label{sec:lista}
+%============================================================
+
+Cada ítem se marca como \textbf{Cumple}, \textbf{Mejora} (no cumple y se abre un \emph{issue}) o \textbf{No aplica} (con justificación). Todo ítem marcado como Cumple o Mejora lleva como evidencia un enlace permanente (\emph{permalink}) a las líneas de código en la etiqueta \texttt{tl06-base}; en GitHub se obtiene seleccionando las líneas y eligiendo \emph{Copy permalink}.
+
+\subsection*{A. Principios SOLID (al menos tres principios verificados con evidencia)}
+
+Los principios SOLID buscan que los módulos toleren el cambio, sean fáciles de entender y puedan reutilizarse \cite{martin2017clean}.
+
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}L{5.3cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{ID} & \hdr{Ítem verificable} & \hdr{Cómo se verifica} \\
+	\midrule
+	\endhead
+	A1 & Responsabilidad única: cada controlador solo traduce HTTP y cada servicio atiende un solo grupo de casos de uso. & Buscar en los controladores llamadas a repositorios, cálculos de negocio o SQL. Clases de más de 300 líneas o con más de cinco dependencias son candidatas a dividirse. \\
+	\addlinespace
+	A2 & Abierto/cerrado: un comportamiento nuevo se agrega sin modificar el código que ya funciona. & Buscar cadenas largas de \texttt{if} o \texttt{switch} sobre un tipo (por ejemplo, método de pago o tipo de usuario) que habría que editar para cada caso nuevo. \\
+	\addlinespace
+	A3 & Sustitución de Liskov: las subclases e implementaciones respetan el contrato de su tipo base. & Buscar implementaciones que lancen \texttt{UnsupportedOperationException} o que ignoren parámetros del contrato. \\
+	\addlinespace
+	A4 & Segregación de interfaces: ninguna clase depende de métodos que no usa. & Interfaces con muchos métodos de los que cada cliente usa solo algunos. \\
+	\addlinespace
+	A5 & Inversión de dependencias: las clases reciben sus dependencias por el constructor y dependen de abstracciones. & Buscar \texttt{new} de servicios, repositorios o clientes HTTP dentro de otras clases, e inyección por campo (\texttt{@Autowired} sobre atributos). Revisar los antipatrones de inyección catalogados en \cite{laigner2022cataloging}. \\
+	\bottomrule
+\end{xltabular}
+
+\subsection*{B. Patrones de diseño aplicados correctamente}
+
+Un patrón es una solución probada a un problema que se repite \cite{gamma1994design}. El equipo identifica \textbf{al menos tres} patrones presentes en el PFC y verifica que estén bien aplicados.
+
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}L{5.3cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{ID} & \hdr{Ítem verificable} & \hdr{Cómo se verifica} \\
+	\midrule
+	\endhead
+	B1 & Cada patrón declarado existe en el código y resuelve un problema real del PFC. & Para cada patrón: clase donde se aplica, problema que resuelve y qué pasaría sin él. \\
+	\addlinespace
+	B2 & El repositorio (\emph{Repository}) no filtra detalles de la base de datos a la capa de negocio \cite{fowler2002patterns}. & Buscar en los servicios SQL escrito a mano, \texttt{EntityManager} o tipos propios del controlador de la base de datos. \\
+	\addlinespace
+	B3 & Las fábricas, estrategias u observadores tienen una sola forma de uso y no se saltan. & Buscar objetos creados con \texttt{new} que deberían crearse con la fábrica, o eventos que se notifican llamando directamente al receptor. \\
+	\addlinespace
+	B4 & No hay «patrones de nombre»: clases llamadas \texttt{Factory}, \texttt{Strategy} o \texttt{Manager} que no implementan el patrón. & Comparar el nombre de la clase con su estructura. \\
+	\bottomrule
+\end{xltabular}
+
+\subsection*{C. Separación de capas clara}
+
+Las capas solo deben usar a la capa inmediatamente inferior; los atajos erosionan la arquitectura con el tiempo \cite{richards2025fundamentals,li2022understanding}.
+
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}L{5.3cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{ID} & \hdr{Ítem verificable} & \hdr{Cómo se verifica} \\
+	\midrule
+	\endhead
+	C1 & Ninguna clase de negocio o de dominio importa clases de la capa web. & Buscar en los paquetes de negocio importaciones de paquetes web, de anotaciones HTTP o de \texttt{ResponseEntity}. \\
+	\addlinespace
+	C2 & Los controladores no usan repositorios directamente. & Buscar repositorios inyectados en controladores. \\
+	\addlinespace
+	C3 & El API recibe y devuelve DTO, no entidades de la base de datos. & Revisar las firmas públicas de los controladores. \\
+	\addlinespace
+	C4 & Las transacciones se delimitan en la capa de negocio. & Buscar \texttt{@Transactional} en controladores o su ausencia en operaciones que modifican varias tablas. \\
+	\addlinespace
+	C5 & Las reglas de capas están automatizadas. & Existe al menos una prueba (por ejemplo, con ArchUnit) que falla si se viola C1 o C2. \\
+	\bottomrule
+\end{xltabular}
+
+\subsection*{D. Manejo de excepciones distribuidas}
+
+En un sistema distribuido una llamada remota puede fallar, tardar o devolver un error de otro servicio; el código debe tratar esos casos de forma explícita.
+
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}L{5.3cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{ID} & \hdr{Ítem verificable} & \hdr{Cómo se verifica} \\
+	\midrule
+	\endhead
+	D1 & Cada servicio tiene un manejador global de errores que responde con un formato común, como Problem Details (RFC 9457) \cite{nottingham2023problem}. & Provocar un error de validación y uno de negocio y revisar la respuesta. \\
+	\addlinespace
+	D2 & Los códigos HTTP corresponden a la causa (400, 404, 409, 422, 503) y nunca se devuelve 200 con un error en el cuerpo. & Revisar la tabla de correspondencias del manejador. \\
+	\addlinespace
+	D3 & El cliente nunca recibe trazas internas, mensajes de la base de datos ni datos sensibles. & Provocar un error inesperado y revisar la respuesta. \\
+	\addlinespace
+	D4 & Toda llamada a otro servicio o al \emph{broker} tiene tiempo de espera, y los reintentos solo se aplican a operaciones idempotentes. & Revisar la configuración de cada cliente HTTP, gRPC o de mensajería. \\
+	\addlinespace
+	D5 & La caída de un servicio dependiente produce una respuesta controlada, no la caída en cascada del que llama. & Detener el servicio dependiente con Docker Compose y observar al que llama. \\
+	\addlinespace
+	D6 & No hay bloques \texttt{catch} vacíos ni excepciones capturadas y descartadas sin registro. & Buscar \texttt{catch} con cuerpo vacío o con solo un comentario. \\
+	\bottomrule
+\end{xltabular}
+
+\subsection*{E. Logging y trazabilidad}
+
+Cuando un sistema distribuido falla, solo se puede entender lo ocurrido a partir de lo que registra sobre sí mismo \cite{niedermaier2019observability}.
+
+\begin{xltabular}{\linewidth}{@{}C{0.9cm}L{5.3cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{ID} & \hdr{Ítem verificable} & \hdr{Cómo se verifica} \\
+	\midrule
+	\endhead
+	E1 & Se usa un \emph{framework} de registro con niveles (no \texttt{System.out} ni \texttt{print}). & Buscar \texttt{System.out}, \texttt{printStackTrace} o \texttt{print(} en el código de producción. \\
+	\addlinespace
+	E2 & Los registros tienen formato estructurado (por ejemplo, JSON) con fecha, nivel, servicio y mensaje. & Revisar la configuración de registro y una línea real del registro. \\
+	\addlinespace
+	E3 & Un identificador de traza o de correlación viaja entre servicios y aparece en los registros de todos ellos. Puede seguir el estándar W3C Trace Context (cabecera \texttt{traceparent}) \cite{w3c2021tracecontext}. & Hacer una solicitud que atraviese al menos dos servicios y buscar el mismo identificador en los registros de ambos. \\
+	\addlinespace
+	E4 & Los eventos de negocio relevantes (creación, cambio de estado, rechazo) quedan registrados con su identificador. & Ejecutar un caso de uso y revisar el registro. \\
+	\addlinespace
+	E5 & Los registros no contienen contraseñas, tokens ni datos personales sensibles. & Buscar en los registros y en el código que los escribe. \\
+	\addlinespace
+	E6 & Cada servicio expone su estado de salud. & Consultar el punto de salud de cada servicio. \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Issues en GitHub}\label{sec:github}
+%============================================================
+
+\subsection{Preparación del repositorio}
+
+El equipo crea las etiquetas por categoría y un hito (\emph{milestone}) cuya fecha límite es el domingo 14 de febrero de 2027. GitHub no tiene un campo de fecha por \emph{issue}: la fecha de resolución la da el hito al que se asigna. Con la herramienta de línea de comandos de GitHub, desde la carpeta del repositorio:
+
+\begin{lstlisting}
+gh label create form-tl-06 --color 1E5AA8 --description "Taller de revision GA-TL-06"
+gh label create solid --color 0E3F7E
+gh label create patrones --color 2E86A1
+gh label create capas --color 4FAE60
+gh label create excepciones --color B02418
+gh label create logging --color F2A413
+gh api repos/{owner}/{repo}/milestones -f title="GA-TL-06 mejoras" -f due_on="2027-02-14T23:59:59Z"
+git tag -a tl06-base -m "Codigo revisado en GA-TL-06"
+git push origin tl06-base
+\end{lstlisting}
+
+\subsection{Plantilla de issue}
+
+Para que todos los \emph{issues} tengan la misma información, el equipo agrega una plantilla de formulario en \texttt{.github/ISSUE\_TEMPLATE/mejora.yml} \cite{github2026issueforms}:
+
+\lstinputlisting{mejora.yml}
+
+\subsection{Reglas de los issues}
+
+\begin{enumerate}
+	\item Un \emph{issue} por cada ítem marcado como Mejora; si un ítem falla en varios servicios, un \emph{issue} por servicio.
+	\item Título con el formato \texttt{[TL06][ID] descripción breve}, por ejemplo: \emph{[TL06][C2] El controlador de reservas usa el repositorio directamente}.
+	\item Etiqueta \texttt{form-tl-06} y la de su categoría, un único responsable asignado y el hito \texttt{GA-TL-06 mejoras}.
+	\item Cada integrante es responsable de al menos dos \emph{issues}.
+	\item Se resuelve con un \emph{pull request} cuya descripción incluye \texttt{Closes \#n} y que revisa y aprueba otro integrante. El criterio de aceptación del \emph{issue} se comprueba antes de aprobar.
+\end{enumerate}
+
+\subsection{Revisión del docente}
+
+En la semana 16 el docente revisa el código de la etiqueta \texttt{tl06-base} con la misma lista de verificación. Comenta en las líneas de código de los \emph{commits} y de los \emph{pull requests} abiertos, y deja un resumen en un \emph{issue} titulado \texttt{[TL06] Revisión docente}. El equipo responde cada comentario y abre un \emph{issue} por cada cambio solicitado, con las mismas reglas.
+
+%============================================================
+\section{Entregables}\label{sec:entregables}
+%============================================================
+
+\begin{enumerate}
+	\item \textbf{Documento de revisión} en \LaTeX{}, en \texttt{docs/revision-tl06/} del repositorio del PFC, con su PDF compilado. Contiene: la lista de verificación completa con estado, evidencia (\emph{permalink}) y número de \emph{issue} por ítem; los tres principios SOLID y los tres patrones verificados con su explicación; la tabla de \emph{issues} con su responsable; quién revisó qué código en las parejas; y la declaración de uso de inteligencia artificial.
+	\item \textbf{Etiqueta} \texttt{tl06-base}, \textbf{hito} y \textbf{\emph{issues}} creados en GitHub hasta el sábado 6 de febrero de 2027 a las 23:59.
+	\item \textbf{Documento en el SGA}: cada integrante sube \textbf{solamente un documento PDF de UNA SOLA página} con los datos identificativos y la URL del repositorio escrita completa en una sola línea.
+	\item \textbf{\emph{Pull requests}} que cierran los \emph{issues}, integrados hasta el domingo 14 de febrero de 2027 a las 23:59.
+\end{enumerate}
+
+%============================================================
+\section{Condiciones para considerar entregada la formativa}
+%============================================================
+
+Esta actividad no tiene calificación. Sin embargo, es requisito para presentar GA-PE-U5 y TA-PFC-E4: el estudiante cuya formativa no se considere entregada no puede presentar esas sumativas y obtiene cero en ellas, salvo justificación aprobada (regla de las actividades formativas del encuadre).
+
+\begin{pisoBox}[title={Criterios de piso: si no se cumplen, la formativa se considera NO ENTREGADA}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+		\item \textbf{PDF de una sola página con carátula y URL.} El estudiante debe subir al SGA solamente un documento PDF de UNA SOLA página con los datos identificativos y, en una sola línea, la URL del repositorio donde está el trabajo. Si el PDF tiene más de una página, si se suben otros archivos en lugar de este PDF, si la URL no cabe en una sola línea o está rota, o si el repositorio no es accesible, la formativa se considera no entregada.
+		\item \textbf{PDF reproducible.} Si el PDF del documento de revisión no se genera correctamente al clonar el repositorio y compilar el archivo \texttt{.tex}, la formativa se considera no entregada. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el \texttt{README.md}.
+		\item \textbf{Contenido mínimo.} La lista de verificación cubre las cinco categorías con evidencia, hay al menos tres principios SOLID verificados y existe al menos un \emph{issue} asignado a cada integrante, todo hasta el sábado 6 de febrero de 2027 a las 23:59.
+		\item \textbf{Integridad.} La lista de verificación o los \emph{issues} copiados de otro equipo o generados por IA generativa y presentados como propios, o evidencias que no corresponden al código, hacen que la formativa se considere no entregada.
+	\end{enumerate}
+\end{pisoBox}
+
+%============================================================
+\section{Retroalimentación formativa}
+%============================================================
+
+El docente devuelve, en el \emph{issue} \texttt{[TL06] Revisión docente}, una valoración cualitativa de cada aspecto. No produce nota, pero anticipa cómo se evaluarán esos mismos aspectos en GA-PE-U5 y TA-PFC-E4.
+
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}YYY@{}}
+	\caption{Escala de la retroalimentación formativa}\label{tab:retro}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Aspecto} & \hdr{Logrado} & \hdr{En proceso} & \hdr{No logrado} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Aspecto} & \hdr{Logrado} & \hdr{En proceso} & \hdr{No logrado} \\
+	\midrule
+	\endhead
+	Profundidad de la revisión & Cada ítem tiene estado, evidencia en líneas concretas y, si aplica, su \emph{issue}. & Faltan evidencias en algunos ítems. & Ítems marcados sin evidencia. \\
+	\addlinespace
+	Coincidencia con la revisión docente & El docente no encuentra problemas importantes que el equipo haya marcado como Cumple. & El docente encuentra uno o dos. & El docente encuentra varios. \\
+	\addlinespace
+	Calidad de los \emph{issues} & Hallazgo, evidencia, propuesta y criterio de aceptación verificable. & Propuestas vagas o sin criterio de aceptación. & \emph{Issues} genéricos o sin evidencia. \\
+	\addlinespace
+	Reparto y cierre & Todos los integrantes resuelven sus \emph{issues} con \emph{pull requests} revisados antes de la semana 17. & Parte de los \emph{issues} quedan abiertos. & Los \emph{issues} no se resuelven o los resuelve una sola persona. \\
+	\bottomrule
+\end{xltabular}
+
+\begin{okBox}[title={Lista de verificación antes del sábado 6 de febrero}]
+	\begin{itemize}
+		\item[$\square$] La etiqueta \texttt{tl06-base} está en GitHub.
+		\item[$\square$] Las cinco categorías tienen todos sus ítems con estado y evidencia.
+		\item[$\square$] Hay al menos tres principios SOLID y tres patrones verificados.
+		\item[$\square$] Cada ítem marcado como Mejora tiene su \emph{issue}, con etiqueta, responsable y hito.
+		\item[$\square$] Cada integrante es responsable de al menos dos \emph{issues}.
+		\item[$\square$] El documento de revisión compila desde un clon limpio y está en \texttt{docs/revision-tl06/}.
+		\item[$\square$] Cada integrante subió al SGA el PDF de una página con la URL en una sola línea.
+	\end{itemize}
+\end{okBox}
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

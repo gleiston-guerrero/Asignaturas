@@ -1,0 +1,220 @@
+%============================================================
+% FORM-FB-01 -- Formativa individual: fichas bibliograficas sobre
+% fundamentos de sistemas distribuidos y arquitecturas distribuidas
+% Guia y rubrica para el estudiante y hoja de valoracion del docente
+% Aplicaciones Distribuidas (ISR-701) -- UTEQ -- SPA 2026-2027
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+
+\newcommand{\doccode}{EV-PRAC-04 $\cdot$ Guía y rúbrica}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+\definecolor{uteqGray}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{\doccode}}
+\fancyfoot[L]{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{avisoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{pisoBox}[1][]{enhanced,breakable,colback=uteqRed!6,colframe=uteqRed,fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{okBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{uteqMid},backgroundcolor=\color{uteqGray},breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{longtable}
+\begin{document}
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\Large\bfseries\color{uteqBlue} Examen parcial II, unidades 3 y 4: guía y rúbrica}\\[0.15cm]
+	{\large\bfseries EV-PRAC-04}\\[0.1cm]
+	{\normalsize Aplicaciones Distribuidas (ISR-701) $\cdot$ SPA 2026--2027}
+\end{center}
+\vspace{0.2cm}
+
+\textbf{Código:} EV-PRAC-04 --- SUM --- Examen parcial II, unidades 3 y 4: componente práctico (70 \%), con EV-CUES-04 --- FORM --- cuestionario (30 \%) \textbar{} \textbf{Componente:} Evaluaciones (EV) \textbar{} \textbf{Modalidad:} Individual, presencial, en el laboratorio \textbar{} \textbf{Semana:} 16 (8 al 14 de febrero de 2027); el día y la hora exactos se publican en el SGA \textbar{} \textbf{Duración de la sesión:} 4 horas: 3 horas 30 minutos de desarrollo y 30 minutos de defensa oral por turnos \textbar{} \textbf{Peso:} 2,00 de los 10 puntos del segundo corte \textbar{} \textbf{Unidades evaluadas:} Unidad 3, Bases de datos distribuidas; Unidad 4, Computación paralela y distribuida
+
+\textbf{Formativas vinculadas:} GA-SIM-02 (simulacro de computación paralela) y GA-IC-04 (preparación para el examen parcial II).
+
+\hypertarget{quuxe9-se-evaluxfaa}{%
+\section*{Qué se evalúa}\label{quuxe9-se-evaluxfaa}}
+
+Que el estudiante sea capaz, por sí mismo y en tiempo limitado, de integrar una base de datos distribuida con un procesamiento paralelo de sus datos, medir correctamente el rendimiento y explicar los resultados con las leyes de Amdahl y de Gustafson y con el teorema CAP. El problema concreto se entrega al inicio de la sesión en el planteamiento.
+
+\hypertarget{componentes-y-cuxe1lculo-de-la-nota}{%
+\section*{Componentes y cálculo de la nota}\label{componentes-y-cuxe1lculo-de-la-nota}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Componente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Peso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cuestionario (Q), EV-CUES-04 & 30 \% & Cuestionario individual en el SGA sobre las unidades 3 y 4, de opción múltiple y de relacionar, que se resuelve antes de la sesión del componente práctico dentro de la ventana publicada \\
+Componente práctico (P), EV-PRAC-04 & 70 \% & Solución del planteamiento en el laboratorio, documento de presentación en LaTeX y defensa oral individual \\
+\end{longtable}
+
+Nota del examen = 0,30 × Q + 0,70 × P, sobre 10. Para Q se registra la nota del intento en el SGA; el estudiante guarda la captura del resumen de su intento en el repositorio como respaldo.
+
+\hypertarget{desarrollo-de-la-sesiuxf3n}{%
+\section*{Desarrollo de la sesión}\label{desarrollo-de-la-sesiuxf3n}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Momento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué hace el estudiante
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Antes de la sesión & Resuelve EV-CUES-04 en el SGA. Comprueba que su equipo tiene Docker Desktop, Python 3.11 o superior, Java 17 y PySpark funcionando \\
+Minuto 0 & Presenta su cédula, recibe el planteamiento, crea un repositorio GitHub público y vacío, EV-PRAC-04-Apellido-Nombre, y anota su URL en la hoja de asistencia \\
+Minutos 0 a 210 & Desarrolla la solución con commits frecuentes y toma las capturas exigidas \\
+Minutos 210 a 240 & Defensa oral individual por turnos, de unos 5 minutos: ejecuta su solución, provoca el fallo que el docente indique y responde preguntas sobre su código y la teoría \\
+Hasta las 23:59 del mismo día & Completa el documento de presentación en LaTeX con su PDF en el repositorio y sube al SGA el PDF de una página con la URL. Después de la sesión solo se aceptan commits del documento, no del código \\
+\end{longtable}
+
+\textbf{Reglas:} trabajo individual; se permite consultar documentación oficial y el material de la asignatura; no se permite comunicarse con otras personas ni usar herramientas de IA generativa; el docente puede pedir que se explique cualquier línea del código.
+
+\hypertarget{entregables}{%
+\section*{Entregables}\label{entregables}}
+
+Repositorio público EV-PRAC-04-Apellido-Nombre con docker-compose.yml, scripts SQL o migraciones, el programa de procesamiento, los scripts de medición, CSV con tiempos crudos, figuras, capturas, el documento .tex con su PDF y README.md con las instrucciones para levantar la solución, repetir las mediciones y compilar el documento. En el SGA, solamente el PDF de UNA SOLA página con sus datos y la URL del repositorio en una sola línea.
+
+\hypertarget{criterios-de-piso-calificaciuxf3n-cero}{%
+\section*{Criterios de piso (calificación CERO)}\label{criterios-de-piso-calificaciuxf3n-cero}}
+
+PDF del SGA ausente, de más de una página o con URL rota; repositorio privado o inexistente; PDF que no se regenera desde el .tex; commits de código posteriores al fin de la sesión; plagio, uso de IA generativa, mediciones o capturas fabricadas; no haber entregado las formativas vinculadas sin justificación aprobada; inasistencia no justificada a la sesión.
+
+\hypertarget{ruxfabrica-del-componente-pruxe1ctico}{%
+\section*{Rúbrica del componente práctico}\label{ruxfabrica-del-componente-pruxe1ctico}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Criterio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dimensión del encuadre
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Peso
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1 Entregables completos y ejecución desde un clon limpio & D1 Cumplimiento & 10 \\
+C2 Respuestas a las preguntas de análisis con cálculos & D2 Fundamentación & 15 \\
+C3 Dominio conceptual en la defensa oral & D2 Fundamentación & 15 \\
+C4 Base de datos distribuida: clúster, fragmentación y réplicas & D3 Desarrollo técnico & 10 \\
+C5 Procesamiento paralelo correcto, con p como parámetro y resultado idéntico para todo p & D3 Desarrollo técnico & 12 \\
+C6 Protocolo de medición: calentamiento, repeticiones, mediana, dispersión y datos crudos & D3 Desarrollo técnico & 8 \\
+C7 Speedup, eficiencia, fracción no escalable, Amdahl y Gustafson con evidencia e interpretación & D4 Análisis y resultados & 20 \\
+C8 Documento de presentación y claridad de la defensa & D5 Comunicación & 10 \\
+\textbf{Total} & & \textbf{100} \\
+\end{longtable}
+
+\textbf{Niveles por criterio:} 4 Excelente (completo, correcto y explicado con precisión), 3 Bueno (correcto con una imprecisión menor), 2 Aceptable (funciona parcialmente o con explicación incompleta), 1 Insuficiente (intento con errores graves), 0 Ausente (no se presenta o no es verificable). P = Σ (peso × nivel) / 4 / 10.
+
+\textbf{Penalizaciones sobre P:} falta la declaración de uso de IA: −0,3; dos indicios de autoría no propia (por ejemplo, commits masivos al final o código que no sabe explicar): −1,5; tres o más indicios: −3,0.
+
+\hypertarget{retroalimentaciuxf3n}{%
+\section*{Retroalimentación}\label{retroalimentaciuxf3n}}
+
+El docente publica la nota con la retroalimentación por criterio en el plazo reglamentario y analiza los resultados con el grupo en la sesión siguiente.
+
+\end{document}

@@ -1,0 +1,896 @@
+%============================================================
+% Informe al Decanato de la Facultad de Ciencias de la Computacion
+% Respuesta a los requerimientos del 4 y del 7 de diciembre de 2026
+% Docente: Gleiston C. Guerrero-Ulloa, PhD
+% Compilacion: pdflatex -> biber -> pdflatex -> pdflatex
+%============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.3cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{csquotes}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+
+\addbibresource{referencias_informe_decanato.bib}
+
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburlnumpenalty}{7000}
+
+%------------------------------------------------------------
+% Paleta institucional UTEQ
+%------------------------------------------------------------
+\definecolor{uteqBlue}{HTML}{0E3F7E}
+\definecolor{uteqMid}{HTML}{1E5AA8}
+\definecolor{uteqTeal}{HTML}{2E86A1}
+\definecolor{uteqGreen}{HTML}{4FAE60}
+\definecolor{uteqAmber}{HTML}{F2A413}
+\definecolor{uteqRed}{HTML}{B02418}
+\definecolor{uteqSoft}{HTML}{EAF1FA}
+
+%------------------------------------------------------------
+% Encabezado y pie
+%------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqBlue}UTEQ $\cdot$ Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}
+\fancyhead[R]{\footnotesize\color{uteqBlue}\textbf{Informe al Decanato}}
+\fancyfoot[L]{\footnotesize Gleiston C. Guerrero-Ulloa, PhD}
+\fancyfoot[R]{\footnotesize Página \thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[R]{\footnotesize Página \thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------
+% Titulos y espaciado
+%------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries\color{uteqBlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{uteqMid}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+%------------------------------------------------------------
+% Cajas semanticas
+%------------------------------------------------------------
+\newtcolorbox{infoBox}[1][]{enhanced,breakable,colback=uteqSoft,colframe=uteqMid,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{reconozcoBox}[1][]{enhanced,breakable,colback=uteqAmber!10,colframe=uteqAmber!85!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{medidaBox}[1][]{enhanced,breakable,colback=uteqGreen!8,colframe=uteqGreen!80!black,fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newtcolorbox{waBox}[1]{enhanced,breakable,colback=uteqGreen!6,colframe=uteqGreen!55!black,boxrule=0.4pt,arc=3pt,left=6pt,right=6pt,top=2pt,bottom=2pt,fonttitle=\footnotesize\bfseries,coltitle=black,colbacktitle=uteqGreen!18,title={#1}}
+\newcommand{\wamsg}[3]{\begin{waBox}{#1 \hfill #2}\small #3\end{waBox}}
+\newcommand{\IR}{Ingeniería de Requerimientos}
+\newcommand{\AD}{Aplicaciones Distribuidas}
+
+\begin{document}
+
+%============================================================
+% ENCABEZADO
+%============================================================
+\begin{center}
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.2cm]
+	{\large\bfseries\color{uteqBlue} UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[0.05cm]
+	{\normalsize Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[0.1cm]
+	{\color{uteqBlue}\rule{\linewidth}{1pt}}\\[0.35cm]
+	{\LARGE\bfseries\color{uteqBlue} Informe del docente sobre las situaciones académicas reportadas}\\[0.15cm]
+	{\large\bfseries Asignatura \AD{} (séptimo nivel, paralelos A y B)}\\[0.1cm]
+	{\normalsize Segundo Periodo Académico Ordinario 2026--2027}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{xltabular}{\linewidth}{@{}L{4.4cm}Y@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Campo} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Para & Ing. Washington Chiriboga Casanova, MSc., Decano de la Facultad de Ciencias de la Computación \\
+	De & Gleiston Cicerón Guerrero Ulloa, PhD, profesor de la Facultad de Ciencias de la Computación \\
+	Asunto & Informe requerido sobre la planificación, ejecución y evaluación de la asignatura \AD{} \\
+	Requerimientos atendidos & Comunicación del Decanato del viernes 4 de diciembre de 2026 (siete aspectos) y comunicación posterior con el Anexo 2 de \AD{} (doce numerales y situaciones específicas) \\
+	Plazo & Miércoles 9 de diciembre de 2026, hasta las 12h00 \\
+	Fecha del informe & 9 de diciembre de 2026 \\
+	\bottomrule
+\end{xltabular}
+
+\tableofcontents
+
+\newpage
+
+%============================================================
+\section{Presentación, alcance y forma de lectura}
+%============================================================
+
+En atención a los dos requerimientos del Decanato, presento mi informe sobre la asignatura \AD, con un pronunciamiento individualizado sobre cada uno de los doce numerales de la segunda comunicación, que comprenden los siete aspectos de la primera, y sobre cada una de las situaciones descritas en el Anexo 2. Lo relativo a \IR{} y a su Anexo 1 lo presento en un informe separado. Cada respuesta separa tres cosas: los hechos que puedo verificar con evidencia documental, la norma o el fundamento académico que los sustenta y, cuando corresponde, los aspectos que pueden mejorarse y la medida que propongo.
+
+Cada afirmación del informe se apoya en un documento verificable: el encuadre, el sílabo, la configuración del SGA, las guías, los informes de retroalimentación o los mensajes enviados a los estudiantes. Donde un procedimiento puede mejorarse, lo indico junto con la medida ya aplicada o propuesta; donde lo reportado no coincide con los registros, presento la evidencia correspondiente.
+
+\textbf{Sobre las fechas de los documentos.} Las fechas de elaboración de guías y rúbricas que cito en las secciones \ref{sec:n5} y \ref{sec:n7} provienen del registro de mi repositorio de trabajo (fecha y hora en que se guardó cada versión, en hora de Ecuador, UTC$-$05:00). Para la configuración de las tareas consulté el 8 de diciembre de 2026 la vista docente del SGA de ambos paralelos. Entre el 8 y el 9 de diciembre de 2026 corregí en el SGA los nombres de las actividades, incorporé en la descripción de cada tarea la guía-rúbrica completa y adjunté su archivo PDF, sin modificar las fechas de las actividades ya cerradas; en las que aún no han cerrado, el cierre quedó el sábado de su semana a las 23:59 (sección \ref{sec:sga}). Cada guía adjunta lleva antepuesta una nota fechada que indica que prevalece la configuración de la tarea en el SGA, de modo que la corrección queda identificada y no sustituye el registro original. Si el Decanato lo considera necesario, puede requerir a la dependencia de tecnologías de la información el registro de auditoría de las tareas.
+
+%============================================================
+\section{Marco normativo aplicado}\label{sec:normas}
+%============================================================
+
+El Reglamento de Régimen Académico Interno de la UTEQ prevalece sobre el Reglamento de Semestralización y Créditos: fue actualizado en segundo y definitivo debate el 22 de junio de 2021 y su disposición derogatoria única deroga los reglamentos anteriores sobre régimen académico y las normas de igual o inferior jerarquía que le sean contrarias \cite{uteq2021rrai}. Por eso cito el Reglamento de Semestralización y Créditos solo en lo que no se opone al Reglamento de Régimen Académico Interno.
+
+\begin{xltabular}{\linewidth}{@{}L{5.0cm}Y@{}}
+	\caption{Normas citadas en este informe}\label{tab:normas}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Norma} & \hdr{Disposiciones utilizadas} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Norma} & \hdr{Disposiciones utilizadas} \\
+	\midrule
+	\endhead
+	Reglamento de Régimen Académico Interno de la UTEQ (2021) \cite{uteq2021rrai} & Art. 61 (sistema interno de evaluación de carácter formativo y sumativo; formativas al menos dos veces y sumativas al menos una vez en el periodo), Art. 62 (componentes de la evaluación; la sumativa es individual y la formativa puede ser grupal), Art. 63 (literal a, criterios de evaluación; literal b, derecho a conocer oportunamente los resultados en el sistema informático; literal g, evaluación de recuperación; literal i, ningún componente de evaluación supera el 35\,\% del cómputo final), disposición derogatoria única. No fija un porcentaje de asistencia. \\
+	Reglamento de Régimen Académico del CES, RPC-SE-08-No.023-2022 \cite{ces2022rra} & Art. 23 a 25 (componentes de aprendizaje), Art. 66 (evaluación formativa y sumativa), Art. 67 (aspectos formales que define cada institución; literal e, recuperación). No fija un porcentaje de asistencia. \\
+	Reglamento de Semestralización y Créditos de la UTEQ, codificado en 2021 \cite{uteq2021semestralizacion} & En lo que no se opone al Reglamento de Régimen Académico Interno: Art. 12 (análisis del sílabo al inicio), Art. 31 (difusión del plan calendario), Art. 36 (devolución de trabajos evaluados en tres días), Art. 37 (reclamos), Art. 39 (asistencia mínima del 80\,\% en modalidad presencial), Art. 45 (justificación de inasistencias), Art. 46 (plan de evaluación al inicio). \\
+	Instructivo académico para el desarrollo de actividades, prácticas y evaluaciones formativas (Resolución octava del Consejo Universitario, 16/02/2024) \cite{uteq2024instructivo} & Art. 4 (planificación de las prácticas en el sílabo y en guías subidas al SGA; canales de comunicación: chat del SGA y correo institucional), Art. 5 (responsabilidades del docente), Art. 6 (contenidos ligados a los resultados de aprendizaje), Art. 7 (criterios de evaluación claros y coherentes), Art. 8 (oportunidades para desarrollar las competencias), Art. 9 (reprogramación acordada), Art. 10 (toda práctica puede programarse como evaluación sumativa). \\
+	Código de Ética de la ACM \cite{acm2018ethics} & Referente de integridad académica adoptado en el encuadre de \AD. \\
+	\bottomrule
+\end{xltabular}
+
+%============================================================
+\section{Pronunciamiento sobre los doce numerales}\label{sec:numerales}
+%============================================================
+
+La tabla \ref{tab:correspondencia} relaciona los siete aspectos de la primera comunicación con los numerales de la segunda, para evitar respuestas duplicadas.
+
+\begin{xltabular}{\linewidth}{@{}L{8.6cm}Y@{}}
+	\caption{Correspondencia entre los aspectos de la primera comunicación y los numerales de este informe}\label{tab:correspondencia}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Aspecto de la comunicación del 4 de diciembre} & \hdr{Se responde en} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Aspecto de la comunicación del 4 de diciembre} & \hdr{Se responde en} \\
+	\midrule
+	\endhead
+	1. Condicionamiento de las sumativas a las formativas y penalizaciones & Numeral 3 (sección \ref{sec:n3}) \\
+	2. Criterios de evaluación, ponderaciones e invalidación & Numerales 4 y 9 (secciones \ref{sec:n4} y \ref{sec:n9}) \\
+	3. Modificaciones de guías, rúbricas, instrucciones y plazos & Numerales 5 y 7 (secciones \ref{sec:n5} y \ref{sec:n7}) \\
+	4. Publicación oportuna y socialización del encuadre & Numerales 1 y 7 (secciones \ref{sec:n1} y \ref{sec:n7}) \\
+	5. Correspondencia entre contenidos, prácticas, resultados y evaluaciones & Numeral 10 (sección \ref{sec:n10}) \\
+	6. Porcentaje mínimo de asistencia & Numeral 2 (sección \ref{sec:n2}) \\
+	7. Acciones para atender las inquietudes estudiantiles & Numeral 11 (sección \ref{sec:n11}) \\
+	\bottomrule
+\end{xltabular}
+
+%------------------------------------------------------------
+\subsection{Numeral 1. Socialización del encuadre académico}\label{sec:n1}
+%------------------------------------------------------------
+
+\textbf{Hechos verificados en \AD.} El encuadre de la asignatura es un documento de 17 páginas que contiene los resultados de aprendizaje, el calendario institucional, el cronograma semana a semana de todas las actividades formativas y sumativas, los pesos de cada actividad en cada corte, la regla de vinculación entre formativas y sumativas (sección 4), la fórmula de la nota individual en trabajos grupales (sección 5.4), las normas de entrega y los criterios de integridad (sección 6), la rúbrica general con sus criterios de piso P1 a P5 (sección 7.1), la escala y la fórmula de cálculo de la nota (secciones 7.2 y 7.3) y las penalizaciones (sección 7.5). El propio documento fija su socialización en la semana 1 (26 de octubre de 2026), y el sílabo aprobado el 26 de octubre de 2026 incluye como Tema 1 de la semana 1 el «Encuadre académico».
+
+\textbf{Medios y fechas.} El encuadre quedó publicado en el SGA el 26 de octubre de 2026, día de aprobación del sílabo. El primer día de clase lo socialicé proyectándolo en la pantalla del aula y distribuí el archivo a los estudiantes por WhatsApp. Las firmas de los participantes se recogieron en la clase siguiente a la socialización. Las actas están completas: paralelo A con 20 estudiantes y paralelo B con 17 estudiantes, cada uno con su firma (Anexo A2). El 9 de noviembre de 2026 subí las actas firmadas al SGA, porque el sistema no tiene un apartado específico para ese documento; esa es la fecha que consta en el acta del paralelo A (firma electrónica del docente, 19:17) y en la fotografía del acta del paralelo B (12:43).
+
+\textbf{Espacios para observaciones y acuerdos.} En la sesión de socialización pedí a los estudiantes que hicieran las preguntas necesarias para que todo quedara claro. Insistí en lo que debían subir al SGA y en que respetaran las fechas máximas de los \emph{commits} de cada entrega, que en general serían los sábados a las 23:59. El encuadre establece además el procedimiento de reclamos (el estudiante plantea su desacuerdo al docente, que responde en tres días; luego a la Coordinación de Carrera y al Consejo Directivo) y el compromiso del docente de atender consultas en el horario de tutorías (sección 8).
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	No se ha estilado registrar en un acta las preguntas y aclaraciones de la sesión de socialización; las preguntas se respondieron en la misma sesión. Las firmas se subieron al SGA el 9 de noviembre, porque el sistema no tiene un apartado para ese documento.
+\end{reconozcoBox}
+
+\begin{medidaBox}[title={Medida}]
+	En la socialización del encuadre de los próximos periodos registraré en un acta las preguntas, las respuestas y los acuerdos, y la subiré al SGA el mismo día junto con las firmas.
+\end{medidaBox}
+
+%------------------------------------------------------------
+\subsection{Numeral 2. Porcentaje mínimo de asistencia para el examen final}\label{sec:n2}
+%------------------------------------------------------------
+
+\textbf{Fundamento del 80\,\%.} El encuadre de \AD{} (sección 6.2) transcribe el 80\,\% de asistencia del Art. 39 del Reglamento de Semestralización y Créditos de la UTEQ \cite{uteq2021semestralizacion}, que es el reglamento vigente sobre asistencia al que tuve acceso. Lo transcribí como información para el estudiante, no como una medida de habilitación: el docente no habilita ni inhabilita a los estudiantes para rendir el examen final.
+
+\textbf{Lo que muestra el SGA.} El libro de calificaciones de la asignatura, cuya estructura configura la institución, tiene como categoría raíz «CORTE 1 (35\%), CORTE 2 (35\%) Y EXAMEN (30\%) - ASIS (70\%)» (figura \ref{fig:libro}). El 70\,\% corresponde a una disposición institucional, que es la fuente con la que se configuró el SGA; el Reglamento de Régimen Académico Interno de 2021, que prevalece sobre el de Semestralización, no fija un porcentaje \cite{uteq2021rrai}.
+
+\textbf{Lo que se explicó en la socialización.} El día de la socialización expliqué a los estudiantes que, aunque el encuadre transcribe el 80\,\% del reglamento, el SGA aplica el 70\,\% que establece la disposición institucional con la que está configurado, y que es el sistema, no el docente, el que determina quién puede rendir el examen final.
+
+\textbf{Pronunciamiento.} El requisito que se aplica es el 70\,\% que calcula el SGA; el 80\,\% escrito en el encuadre no ha tenido ni tendrá efecto. Hasta la fecha ningún estudiante ha sido afectado: los exámenes de fin de semestre son en la semana 19 (1 al 7 de marzo de 2027) y el requisito de asistencia todavía no se ha aplicado a nadie.
+
+\begin{medidaBox}[title={Medida}]
+	En los encuadres de los próximos periodos el requisito se redactará así: «Para rendir el examen final se requiere el porcentaje mínimo de asistencia que establece la normativa institucional y que aplica el SGA».
+\end{medidaBox}
+
+%------------------------------------------------------------
+\subsection{Numeral 3. Vinculación entre actividades formativas y sumativas}\label{sec:n3}
+%------------------------------------------------------------
+
+\textbf{Qué dice el encuadre.} La regla de la sección 4 del encuadre de \AD{} dice: «Entregar la formativa es requisito para presentar la sumativa vinculada: quien no la entrega no puede presentar esa sumativa y su calificación en ella es cero, salvo justificación aprobada conforme al Art. 45 del reglamento [1]». La misma regla figura como criterio de piso P5 en la sección 7.1.
+
+\textbf{A qué reglamento corresponde el Art. 45.} La referencia [1] del encuadre es el Reglamento de Semestralización y Créditos de la UTEQ. Su Art. 45 regula la justificación de inasistencias por enfermedad o calamidad doméstica, mediante solicitud al Decano con certificado del Departamento de Bienestar Estudiantil en un plazo de 72 horas \cite{uteq2021semestralizacion}. En el encuadre ese artículo se cita solo para el procedimiento de la «justificación aprobada»; no es la fuente de la regla de vinculación.
+
+\textbf{Fundamento académico de la regla.} Diseñé la vinculación con un propósito pedagógico: que la retroalimentación de la formativa llegue al estudiante antes de la sumativa que se califica, lo que corresponde a la evaluación progresiva y permanente, de carácter formativo y sumativo, del Art. 66 del reglamento del CES \cite{ces2022rra} y a la exigencia del Art. 8 del Instructivo de 2024 de garantizar oportunidades para desarrollar las competencias \cite{uteq2024instructivo}. El Art. 67 del reglamento del CES deja a cada institución la definición de los elementos formales de su sistema de evaluación, y el Art. 46 del Reglamento de Semestralización y Créditos encarga al profesor dar a conocer al inicio su plan de evaluación.
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	No existe una disposición institucional expresa que autorice a condicionar la presentación de una sumativa a la entrega de una formativa ni a asignar cero por no entregarla. Además, su redacción no armoniza con la definición que el mismo encuadre da de las formativas («no tienen calificación: sirven para practicar y recibir retroalimentación»). Por esa razón la regla nunca se aplicó como sanción en ninguna actividad sumativa (sección \ref{sec:n3}, «Cómo se aplicó en \AD»).
+\end{reconozcoBox}
+
+\textbf{Propósito de la redacción.} Las actividades formativas eran el primer borrador de partes de las sumativas: el diagrama del taller de modelado es la base de la arquitectura de GA-PE-U1; el análisis de caso de TA-AC-01 alimenta los riesgos de TA-PFC-E1; las fichas bibliográficas preparan el informe TA-IND-01. La redacción de la regla, y el texto equivalente que figura en la descripción de algunas tareas del SGA (por ejemplo, GA-PE-U1), fue una forma de asegurar que los estudiantes hicieran ese primer borrador y recibieran retroalimentación antes de la entrega calificada, no una sanción que se pretendiera aplicar. Desarrollar una formativa es, en la práctica, avanzar en la sumativa a la que apunta.
+
+\textbf{Cómo se aplicó en \AD.} Aunque la regla aparece en el encuadre y en la descripción de algunas tareas del SGA, no la apliqué en ninguna sumativa; la prueba son las calificaciones registradas, en las que no hay ningún cero ni descuento por esa causa. En la práctica experimental GA-PE-U1 no se descontó a quien no entregó GA-MC-01 o TA-TL-01. En la exposición GA-EXP-01 se consideraron todos los commits y no se penalizaron las formativas previas no entregadas. En la primera entrega del Proyecto Fin de Curso (TA-PFC-E1), aunque la guía incluye el criterio P7, no revisé ese criterio al calificar. En el informe TA-IND-01, los criterios de piso se registraron en la retroalimentación sin descontarlos. En consecuencia, en \AD{} ningún estudiante ha recibido una calificación de cero por no haber entregado una formativa, y no se ha aplicado ninguna penalización acumulativa por esa causa.
+
+
+\begin{medidaBox}[title={Medida}]
+	La regla de vinculación no se ha aplicado ni se aplicará en lo que resta del periodo; si apareciera algún caso en que hubiera tenido efecto, rectificaré la calificación. En los encuadres siguientes, la relación entre cada formativa y su sumativa se redactará como recomendación pedagógica, sin efecto sobre la nota.
+\end{medidaBox}
+
+%------------------------------------------------------------
+\subsection{Numeral 4. Incorporación de calificaciones formativas a las sumativas}\label{sec:n4}
+%------------------------------------------------------------
+
+\textbf{Lo que muestra el libro de calificaciones del SGA.} El primer corte se compone de tres categorías (figura \ref{fig:libro}): Gestión de Aula (35\,\%), con exposiciones (29\,\%: GA-EXP-01) y práctica experimental (71\,\%: GA-PE-U1 y GA-PE-U2); Trabajo Autónomo (35\,\%), con tareas (43\,\%: TA-IND-01 y TA-IND-02) y proyectos (57\,\%: TA-PFC-E1 y TA-PFC-E2); y Evaluaciones (30\,\%), con la evaluación de progreso (EV-PRAC-01, 33\,\%) y el Examen parcial I (EV-PRAC-02, 67\,\%). \textbf{Ninguna actividad formativa forma parte del libro de calificaciones}: las formativas tienen su valoración registrada en la tarea, como retroalimentación, pero no ponderan en el corte. Los tres componentes respetan el límite del Art. 63, literal i, del Reglamento de Régimen Académico Interno, que impide que un componente supere el 35\,\% \cite{uteq2021rrai}.
+
+Hay dos situaciones que debo aclarar:
+
+\begin{enumerate}
+	\item \textbf{El cuestionario de la evaluación de progreso.} El encuadre (sección 5.2) establece que «las evaluaciones del primer corte combinan un cuestionario formativo en el SGA ($Q$) y un examen práctico en el laboratorio ($P$): la evaluación de progreso vale $0{,}40\,Q + 0{,}60\,P$». El cuestionario está configurado en el SGA como formativo y no figura como actividad en el libro de calificaciones, porque cada evaluación de corte se compone siempre de un cuestionario y de una parte práctica, y si ambas partes se registraran como sumativas independientes, las evaluaciones agotarían por sí solas el número máximo de actividades sumativas. La nota de la evaluación de progreso se registró en el SGA, en EV-PRAC-01, tal como establece el encuadre ($0{,}40\,Q + 0{,}60\,P$), y la retroalimentación de cada estudiante muestra el cálculo. Para evitar que el adjetivo «formativo» se interprete como «sin calificación», en el SGA el cuestionario se denomina ahora «EV-CUES-01 --- FORM --- Evaluación de progreso, Unidad 1: cuestionario (40\,\%)», que indica su peso dentro de la evaluación.
+	\item \textbf{La coevaluación de las exposiciones.} La coevaluación GA-COEV-01 (formativa) otorga una bonificación de $0{,}2 \times$ su nota, adicional a los 10 puntos de la rúbrica de la exposición GA-EXP-01, con un máximo de 10. Es un valor adicional: solo puede subir la nota de la exposición y no perjudica a ningún estudiante.
+\end{enumerate}
+
+\textbf{Pesos del encuadre aplicados en el SGA.} El encuadre (tabla 1) fija, en porcentajes: en Gestión de Aula, 28,57\,\% para exposiciones (GA-EXP-01, 1,00 de 3,50 puntos) y 71,43\,\% para la práctica experimental (GA-PE-U1 y GA-PE-U2, 2,50 de 3,50); en Trabajo Autónomo, 42,86\,\% para tareas (TA-IND-01 y TA-IND-02, 1,50 de 3,50) y 57,14\,\% para proyectos (TA-PFC-E1 y TA-PFC-E2, 2,00 de 3,50); y en Evaluaciones, 33,33\,\% para la evaluación de progreso (1,00 de 3,00) y 66,67\,\% para el Examen parcial I (2,00 de 3,00). Los totales por componente (35, 35 y 30\,\%) coinciden con el SGA. El 9 de diciembre de 2026 configuré el libro de calificaciones de ambos paralelos con esos pesos, en los enteros más próximos que admite el SGA: exposiciones 29\,\% y práctica experimental 71\,\%; tareas 43\,\% y proyectos 57\,\%; y, en Evaluaciones, EV-PRAC-01 en la subcategoría «Lecciones frecuentes» (33\,\%) y EV-PRAC-02 en «Lección parcial» (67\,\%) (figura \ref{fig:libro}). La diferencia con los valores exactos es menor que 0,5 puntos porcentuales. Así el cálculo del corte corresponde al que el encuadre dio a conocer desde el inicio.
+
+\textbf{Fundamento.} El Art. 61 del Reglamento de Régimen Académico Interno y el Art. 66 del reglamento del CES admiten evaluaciones de carácter formativo y sumativo, y el Art. 10 del Instructivo de 2024 permite programar una práctica como evaluación sumativa \cite{uteq2021rrai,ces2022rra,uteq2024instructivo}.
+
+%------------------------------------------------------------
+\subsection{Numeral 5. Diferencias entre instrucciones, rúbricas, clasificación y plazos}\label{sec:n5}
+%------------------------------------------------------------
+
+\textbf{Carácter de cada actividad.} La tabla \ref{tab:codigos} compara, para cada actividad del primer corte, el carácter que le asigna el encuadre con el que le asigna el sílabo registrado en el SGA. La columna «Actividad» usa el nombre que la actividad tiene hoy en el SGA.
+
+\begin{xltabular}{\linewidth}{@{}YC{2.6cm}C{2.6cm}@{}}
+	\caption{Carácter de las actividades del primer corte en el encuadre y en el sílabo del SGA}\label{tab:codigos}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Actividad} & \hdr{Encuadre} & \hdr{Sílabo SGA} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Actividad} & \hdr{Encuadre} & \hdr{Sílabo SGA} \\
+	\midrule
+	\endhead
+	GA-MC-01 --- FORM --- Mapa conceptual colaborativo & Formativa & Formativa \\
+	TA-FB-01 --- FORM --- Fichas bibliográficas & Formativa & Formativa \\
+	TA-TL-01 --- FORM --- Taller de modelado de comunicación entre procesos distribuidos & Formativa & Sumativa \\
+	TA-IND-01 --- SUM --- Informe académico: análisis crítico de sistemas distribuidos & Sumativa & Sumativa \\
+	TA-AC-01 --- FORM --- Análisis de caso: fallo en un sistema distribuido real & Formativa & Formativa \\
+	GA-PE-U1 --- SUM --- Práctica experimental de la Unidad 1 & Sumativa & Sumativa \\
+	GA-EXP-01 --- SUM --- Exposición del primer corte & Sumativa & Sumativa \\
+	TA-PFC-E1 --- SUM --- PFC, entrega 1 & Sumativa & Sumativa \\
+	EV-CUES-01 --- FORM --- Evaluación de progreso U1, cuestionario & Formativa & Sumativa \\
+	EV-PRAC-01 --- SUM --- Evaluación de progreso U1, componente práctico & Sumativa & Sumativa \\
+	GA-TL-02 --- FORM --- Taller de diseño de arquitectura de microservicios & Formativa & Formativa \\
+	TA-IC-01 --- FORM --- Investigación individual: arquitecturas en la industria & Formativa & Formativa \\
+	GA-COEV-01 --- FORM --- Coevaluación de la exposición del primer corte & Formativa & Formativa \\
+	GA-TL-03 --- FORM --- Taller de diseño y documentación de API REST & Formativa & Formativa \\
+	TA-PFC-E2 --- SUM --- PFC, entrega 2 & Sumativa & Sumativa \\
+	TA-IND-02 --- SUM --- Taller individual de API REST con OpenAPI 3 & Sumativa & Sumativa \\
+	GA-PE-U2 --- SUM --- Práctica experimental de la Unidad 2 & Sumativa & Sumativa \\
+	EV-PRAC-02 --- SUM --- y EV-CUES-02 --- FORM --- Examen parcial I & Sumativa & Sumativa \\
+	\bottomrule
+\end{xltabular}
+
+\textbf{Lectura de la tabla.} El carácter coincide en 16 de las 18 actividades. Las dos diferencias explican las dudas de los estudiantes. La primera es el taller de modelado: el sílabo lo registró con el código «SUM-TL-01» precedido de la marca «FORM:», y el 6 de noviembre corregí la tarea en el SGA y la publiqué como formativa, con cierre el 11 de noviembre a las 23:59. La segunda es el cuestionario de la evaluación de progreso, que el encuadre llama «formativo» y el sílabo incluye dentro de la evaluación de progreso; como expliqué en la sección \ref{sec:n4}, forma parte de la nota de esa evaluación sumativa (EV-PRAC-01) con un 40\,\%. La coevaluación GA-COEV-01 no consta en ninguno de los dos documentos; se agregó el 26 de noviembre como formativa para registrar las observaciones de cada estudiante a las exposiciones de sus compañeros, y su bonificación es adicional a los 10 puntos de la exposición (sección \ref{sec:n4}).
+
+\textbf{Nombres y códigos.} Por la necesidad de que el sílabo fuera aprobado por la Coordinación, los mecanismos de evaluación del sílabo registrado en el SGA conservaron códigos de una planificación anterior, distintos de los del encuadre y, en algunos casos, distintos entre los dos paralelos para una misma actividad. Entre el 8 y el 9 de diciembre de 2026 unifiqué los códigos en los tres lugares donde aparecen: el nombre de la tarea en el SGA, su descripción y la guía-rúbrica adjunta. El esquema es componente, tipo y número de la actividad, seguido de su carácter (FORM o SUM) y del título del encuadre; por ejemplo, «TA-IND-01 --- SUM --- Informe académico\ldots», «EV-CUES-01 --- FORM --- \ldots{} cuestionario (40\,\%)» y «EV-PRAC-01 --- SUM --- \ldots{} componente práctico (60\,\%)». En este informe se usan solo esos códigos (tabla \ref{tab:codigos}). La actividad sumativa de la semana 6 del componente de Trabajo Autónomo, TA-IND-02, es el taller individual de diseño y documentación de un API REST con OpenAPI 3; su descripción en el SGA conservaba frases del taller formativo de la misma semana («no tiene calificación», «el equipo»). El 9 de diciembre corregí esa descripción en ambos paralelos y adjunté su guía-rúbrica.
+
+\textbf{Plazos.} Las guías-rúbricas se elaboraron con anticipación. Al ubicar las actividades en las distintas semanas para cumplir las restricciones normativas sobre el número de actividades sumativas, y sobre su número en las semanas 7, 9, 16 y 17, no actualicé las fechas escritas en las guías. Por eso advertí a los estudiantes que prevalece la configuración de la tarea en el SGA, sin importar lo que diga la guía-rúbrica, y que, si hacía falta más tiempo, se podía ampliar la entrega de los \emph{commits} en el repositorio sin alterar la planificación del SGA. Esta explicación la di de forma verbal en clase y la repetí por el grupo de WhatsApp de cada paralelo:
+
+\wamsg{Grupo DistApp-7A-2026-SPA}{6/11/2026, 11:26}{El código No le hagan caso, vale lo que dice el SGA}
+\wamsg{Grupo DistApp-7A-2026-SPA}{6/11/2026, 18:57 y 18:58}{Está modificada en el SGA. \newline Por favor revisen con tiempo para cualquier confusión aclarar o corregir. Se cierra el 11}
+\wamsg{Grupo DistApp-7B-2026-SPA}{6/11/2026, 18:59}{El taller de semana 2 se ha modificado la fecha y el tipo de actividad, se cierra el 11}
+\wamsg{Grupos de ambos paralelos}{12/11/2026, 18:22}{Siempre en las tareas vean lo que muestra aquí, esas son las fechas de entrega y/o cierre \newline (con la captura de la configuración de una tarea)}
+\wamsg{Grupo DistApp-7A-2026-SPA}{12/11/2026, 18:23}{Abren la actividad y vean como está configurada. \newline Me ayudan con las discrepancias para corregir, pero se guían por ello}
+
+El encuadre vigente dice que el cierre general es el sábado a las 23:59 «salvo que la guía de la actividad indique otra cosa». En la nueva versión del encuadre esa frase dirá que prevalece la configuración de la tarea en el SGA. Para que guía y SGA coincidan, el 9 de diciembre cada guía quedó con las fechas del SGA, y todas las actividades que aún no han cerrado cierran el sábado de su semana a las 23:59; la única excepción es una formativa que prepara una sumativa de la misma semana, que cierra al menos 48 horas antes.
+
+En TA-PFC-E1 la guía fijaba el 29 de noviembre y el SGA el 21 de noviembre en el paralelo A y el 22 en el B. La entrega en el SGA se mantuvo, pero la revisión se hizo sobre el repositorio, y se tomaron en cuenta los \emph{commits} posteriores al cierre del SGA, de modo que los equipos dispusieron en la práctica de más tiempo para completar su entrega.
+
+\textbf{Ampliaciones.} Cuando un estudiante o un equipo tuvo un problema puntual (por ejemplo, cortes de energía o inundaciones), analicé las condiciones de la actividad y amplié el plazo de los \emph{commits} para ese caso; los demás no necesitaban actualizar su trabajo. Lo acordado se registra en el \texttt{README.md} del repositorio.
+
+\textbf{Modalidad.} El informe TA-IND-01 es individual y en el SGA siempre lo fue. Por una confusión, la guía se cambió a modalidad grupal, pero la entrega quedó como estaba desde el principio, individual, según lo acordado con los estudiantes; todo lo necesario para desarrollarlo estaba en la descripción de la tarea del SGA.
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	Las diferencias de códigos, de carácter, de modalidad y de plazos entre el sílabo del SGA, el encuadre y las guías se originaron en los ajustes del sílabo para su aprobación y en la reubicación de las sumativas por las restricciones de las semanas 7, 9, 16 y 17, y generaron consultas de los estudiantes. Siempre repetí la aclaración de que prevalece la configuración de la tarea en el SGA; en la nueva versión del encuadre esa regla quedará escrita.
+\end{reconozcoBox}
+
+\begin{medidaBox}[title={Medidas}]
+	\begin{enumerate}
+		\item Las actividades de ambos cortes ya tienen en el SGA, en ambos paralelos, el mismo código en el nombre de la tarea, en su descripción y en su guía-rúbrica.
+		\item Solicitaré a la Coordinación de Carrera la actualización de los mecanismos de evaluación del sílabo en el SGA para que coincidan con el encuadre.
+		\item La fecha y hora de cierre de cada actividad se fijarán en un solo lugar, la tarea del SGA, y la guía remitirá a ella.
+	\end{enumerate}
+\end{medidaBox}
+
+%------------------------------------------------------------
+\subsection{Numeral 6. Responsabilidad de la planificación académica}\label{sec:n6}
+%------------------------------------------------------------
+
+La planificación, el planteamiento y la publicación de las actividades formativas y sumativas son responsabilidad del docente, conforme al Art. 5 del Instructivo de 2024, que le encarga entregar a los estudiantes los temas, contenidos y tiempos de acuerdo con el sílabo, y al Art. 46 del Reglamento de Semestralización y Créditos \cite{uteq2024instructivo,uteq2021semestralizacion}. No he asignado esa responsabilidad a los estudiantes, ni pretendo hacerlo.
+
+El compromiso del estudiante de «leer cada guía antes de empezar» (sección 8 del encuadre) tiene un fin distinto. Durante los ajustes del sílabo para su aprobación, el archivo de la guía-rúbrica adjunto a algunas tareas del SGA se perdió o no quedó adjunto, aunque la descripción de la tarea, redactada a partir de ese archivo, sí estaba publicada. Por eso, además de revisar yo mismo las tareas, invité a los estudiantes a comentar cualquier discrepancia o la falta de un archivo, para corregirla pronto. Estos son los mensajes:
+
+\wamsg{Grupo DistApp-7A-2026-SPA}{6/11/2026, 18:58}{Por favor revisen con tiempo para cualquier confusión aclarar o corregir. Se cierra el 11}
+\wamsg{Grupo DistApp-7A-2026-SPA}{12/11/2026, 18:23}{Me ayudan con las discrepancias para corregir, pero se guían por ello}
+\wamsg{Grupo DistApp-7A-2026-SPA, ante la consulta sobre TA-PFC-E1}{17/11/2026, 22:54 y 22:55}{Por favor lean con tiempo para analizar como se arregla. \newline Habían muchas actividades y eliminé unas, pero las he cambiado equivocadamente}
+
+El mensaje del 17 de noviembre se refiere al ajuste del número de sumativas: al reubicar actividades para respetar los límites por corte y por semana, cambié por error las fechas de algunas tareas en el SGA. El efecto se corrigió aceptando los \emph{commits} posteriores al cierre en la revisión de TA-PFC-E1.
+
+\wamsg{Grupo DistApp-7A-2026-SPA}{26/11/2026, 08:43}{En el SGA está la guí-rúbrica completa}
+
+La responsabilidad de publicar los recursos completos es del docente, y la asumo.
+
+\begin{medidaBox}[title={Medida}]
+	Toda inconsistencia que se detecte en una guía se resolverá con la interpretación más favorable al estudiante, y la corrección se publicará en el SGA con el registro de la versión anterior y de la nueva.
+\end{medidaBox}
+
+%------------------------------------------------------------
+\subsection{Numeral 7. Publicación y modificación de recursos académicos}\label{sec:n7}
+%------------------------------------------------------------
+
+\textbf{Lo que muestra el SGA.} Todas las tareas del primer corte se crearon en el SGA antes del inicio de clases o el mismo día: el 23 de octubre de 2026 en el paralelo A y el 26 de octubre de 2026 en el paralelo B (tabla \ref{tab:sga}). Todas tenían desde su creación una descripción detallada, de 247 a 1963 palabras según la actividad, y las sumativas incluían en ella la rúbrica con sus dimensiones, pesos, reglas de nivel, nota individual y penalizaciones. El archivo de la guía-rúbrica faltaba en varias tareas: en el paralelo A tenían archivo adjunto 7 de 16 tareas y en el paralelo B, 3 de 16, porque el archivo se perdió durante los ajustes del sílabo para su aprobación.
+
+\textbf{Corrección del 8 y el 9 de diciembre de 2026.} Revisé cada actividad del SGA para que su guía concordara con la configuración de la tarea. En las tareas con guía-rúbrica en \LaTeX{}, la descripción contiene ahora la guía-rúbrica completa; en las demás, la descripción ya era la guía-rúbrica completa. En ambos casos adjunté el archivo PDF de la guía-rúbrica, con una primera página que reproduce las fechas configuradas en cada paralelo y la regla de que prevalece la configuración del SGA. Quedaron así 28 tareas con la guía-rúbrica completa en la descripción y en PDF (14 por paralelo). En las prácticas experimentales GA-PE-U1 y GA-PE-U2 de ambos paralelos, la descripción contiene la guía-rúbrica completa con la misma nota, sin archivo adjunto. El planteamiento y la guía-rúbrica del componente práctico del Examen parcial I (EV-PRAC-02) están cargados con la actividad oculta hasta el día de la evaluación (sección \ref{sec:n10}).
+
+La tabla \ref{tab:fechas} muestra, además, la fecha en que se guardó en mi repositorio de trabajo la versión final de cada documento de guía-rúbrica.
+
+\begin{xltabular}{\linewidth}{@{}L{4.4cm}L{2.7cm}L{3.0cm}Y@{}}
+	\caption{Fecha de elaboración de las guías y ventana de cada actividad (\AD; hora de Ecuador)}\label{tab:fechas}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Documento} & \hdr{Versión guardada} & \hdr{Ventana de la actividad} & \hdr{Observación} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Documento} & \hdr{Versión guardada} & \hdr{Ventana de la actividad} & \hdr{Observación} \\
+	\midrule
+	\endhead
+	Encuadre del periodo & 24/10, 16:18 & Socialización 26/10 & Antes del inicio. \\
+	Prueba diagnóstica EV-DIAG-01 & 29/10, 05:42 & Semana 1 & Durante la semana. \\
+	Primeras versiones de las guías del segundo corte (GA-EXP-02, GA-PE-U4, TA-IND-04, TA-PFC-E3, TA-PFC-E4, GA-TL-06, GA-IC-04) & 26/10 & Semanas 13 a 15 & Disponibles con mucha antelación; publicadas en el SGA el 09/12. \\
+	Rúbrica del taller de modelado (TA-TL-01) & 06/11, 17:33 & Semana 2 (2--8/11), cierre 11/11 & Publicada al final de la semana de la actividad; plazo ampliado al 11/11. \\
+	Guía TA-AC-01, con el catálogo de casos & 09/11, 09:46; revisión 10/11, 22:31 & Semana 3, propuesta de caso 11/11 12:00, cierre 14/11 & La revisión es posterior a la consulta estudiantil del 10/11 (sección \ref{sec:anexo2}, situación 2). \\
+	Guía de la práctica de RPC en Java & 12/11, 06:45 & Laboratorio de la semana 3 & Durante la semana. \\
+	Guía-rúbrica TA-FB-01 & 12/11, 12:07 & Semana 2 & Posterior a la semana; una primera ronda de retroalimentación se emitió el 10/11. \\
+	Guías de las prácticas de gRPC y RMI & 16/11, 08:06 y 17:39 & Laboratorio de la semana 4 & Durante la semana. \\
+	Guía-rúbrica TA-IND-01 & 17/11, 14:27 & Semana 3, cierre 13/11 & Formalizada después del cierre; la consigna completa estaba en la descripción del SGA. \\
+	Guía del componente práctico EV-PRAC-01 (paralelo A, AforoSeguro) & 23/11, 06:08 & Sesión del 23/11 por la mañana & El mismo día de la evaluación. \\
+	Guía del componente práctico EV-PRAC-01 (paralelo B, TurnoJusto) & 23/11, 12:29 & Sesión del 23/11 por la tarde & El mismo día de la evaluación. \\
+	Guía-rúbrica GA-PE-U1 & 25/11, 15:20 & Semana 4, cierre 22/11 & Guía ampliada después del cierre a partir de la descripción del SGA, con condiciones más favorables (sin efecto de las formativas). \\
+	Guía-rúbrica TA-PFC-E1 & 25/11, 16:28 & Semana 4, cierre del SGA 21/11 (A) y 22/11 (B) & Guía ampliada después del cierre del SGA; la revisión consideró los \emph{commits} posteriores. \\
+	Guía de coevaluación GA-COEV-01 & 26/11, 08:29 & Exposiciones del 26/11 & El mismo día. \\
+	Guía-rúbrica del taller de microservicios (GA-TL-02) & 01/12, 00:38 & Semana 5 & Posterior a la semana. \\
+	\bottomrule
+\end{xltabular}
+
+\textbf{Razones.} Las causas fueron cuatro: (a) durante las modificaciones del sílabo para su aprobación, el archivo de la guía-rúbrica adjunto a varias tareas del SGA se perdió o no quedó adjunto, aunque la descripción de la tarea, que reproducía su contenido, estaba publicada; (b) la reprogramación del cronograma respecto del sílabo del SGA, motivada por las restricciones normativas sobre el número de actividades sumativas y sobre su número en las semanas 7, 9, 16 y 17, que obligó a reubicar sumativas y a reescribir las guías del primer corte con la nueva codificación; al reubicarlas, las nuevas fechas se configuraron en el SGA, pero no se actualizaron a tiempo en las guías; (c) la decisión de entregar el planteamiento de los aportes prácticos el mismo día, para que fuera un problema desconocido y no se pudiera resolver de antemano con ayuda externa; y (d) en algunas actividades (GA-PE-U1, TA-IND-01), el documento completo de guía-rúbrica en formato \LaTeX{} se formalizó después del cierre a partir de la descripción publicada en el SGA, que fue la que los estudiantes tuvieron a la vista desde el inicio de la actividad.
+
+\textbf{Medidas que adopté para evitar perjuicios.} Cuando la guía se formalizó tarde, la apliqué con las condiciones más favorables: en GA-PE-U1 eliminé el efecto de las formativas; en el taller de modelado y en TA-AC-01 excluí los criterios que dependían de una exposición o de una revisión que no se realizó y reescalé la nota; en las prácticas registré los criterios de piso en la retroalimentación sin descontarlos; y en los aportes prácticos fijé reglas de tiempo que aceptan los commits del documento \LaTeX{} posteriores a la sesión.
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	La rúbrica de cada actividad sumativa estaba publicada en la descripción de la tarea, que es el lugar que el estudiante consulta para entregar; el archivo adjunto es una comodidad adicional para el estudiante. El encuadre prevé además «publicar cada guía con su rúbrica específica antes de la actividad» (sección 8); desde el 9 de diciembre el archivo PDF está adjunto en las tareas. Además, algunas guías-rúbricas en \LaTeX{} se formalizaron después de iniciada la actividad, a partir de la descripción publicada, y en esos casos las apliqué con las condiciones más favorables al estudiante.
+\end{reconozcoBox}
+
+\begin{medidaBox}[title={Medidas}]
+	\begin{enumerate}
+		\item Las guías-rúbricas del segundo corte se publicaron en el SGA el 9 de diciembre, en la descripción y en PDF, 19 días antes del inicio del segundo corte (semana 10, 28 de diciembre). La excepción son el planteamiento y la rúbrica de las evaluaciones, que están cargados con la actividad oculta y se muestran el día de la evaluación.
+		\item Toda modificación de una guía publicada se hará con control de versiones visible (número de versión, fecha y lista de cambios) y se notificará por el SGA y el correo institucional; si la modificación reduce el tiempo disponible o agrega requisitos, el plazo se ampliará en la misma proporción.
+		\item Ninguna calificación del primer corte se apoyará en un requisito que no estuviera en la consigna del SGA o en el encuadre antes del cierre; revisaré las notas afectadas con ese criterio (sección \ref{sec:medidas}).
+	\end{enumerate}
+\end{medidaBox}
+
+
+%------------------------------------------------------------
+\subsection{Numeral 8. Duración y configuración de las evaluaciones}\label{sec:n8}
+%------------------------------------------------------------
+
+\textbf{Cuestionario de la evaluación de progreso.} La guía del aporte práctico no fija un tiempo para el cuestionario, así que no hay una diferencia entre guía y SGA. Sí hay una diferencia entre paralelos, que verifiqué en la configuración del SGA (figura \ref{fig:quiz}):
+
+\begin{xltabular}{\linewidth}{@{}L{4.2cm}YY@{}}
+	\caption{Configuración del cuestionario de la evaluación de progreso en el SGA}\label{tab:quiz}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Parámetro} & \hdr{Paralelo A} & \hdr{Paralelo B} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Parámetro} & \hdr{Paralelo A} & \hdr{Paralelo B} \\
+	\midrule
+	\endhead
+	Disponibilidad & 23/11/2026, de 07:30 a 07:50 & Del 16/11/2026 00:00 al 23/11/2026 12:38 \\
+	Límite de tiempo & 15 minutos & 10 minutos \\
+	Intentos & 3 & 1 \\
+	Método de calificación & Último intento & Calificación más alta \\
+	Preguntas & 20 & 20 \\
+	Rindieron & 19 de 20 & 17 de 17 \\
+	\bottomrule
+\end{xltabular}
+
+\textbf{Tiempo empleado por los estudiantes.} El SGA registra el tiempo empleado en cada intento. En el paralelo B, 16 de los 17 estudiantes usaron más del 90\,\% de los 10 minutos (mediana de 9 min 44 s) y 4 agotaron el tiempo. En el paralelo A, 10 de 19 usaron más de 13 min 30 s de los 15 minutos (mediana de 14 min 10 s). La media del cuestionario fue de 7,58 en el paralelo A y de 5,96 en el B.
+
+\textbf{Explicación de la diferencia.} El cuestionario se creó en el SGA como actividad formativa y no me percaté de que la configuración quedó distinta en cada paralelo. Los tres intentos del paralelo A no tuvieron efecto, porque la ventana de 20 minutos solo daba tiempo para un intento de 15 minutos. En el paralelo B la ventana estuvo abierta desde el 16 de noviembre, pero el cuestionario se rindió en la sesión del 23 de noviembre: los estudiantes no están autorizados a rendirlo fuera del aula o del laboratorio, y nadie lo hizo. Lo que sí marcó una diferencia fue el tiempo: 10 minutos en B y 15 en A.
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	Los dos paralelos rindieron el mismo tipo de cuestionario, con 20 preguntas, con un límite de tiempo distinto: 10 minutos en el paralelo B y 15 minutos en el paralelo A. Por equidad, se ofrecerá al paralelo B una nueva oportunidad con las condiciones del paralelo A (medida siguiente).
+\end{reconozcoBox}
+
+\begin{medidaBox}[title={Medidas}]
+	\begin{enumerate}
+		\item Se iguala el paralelo B con el paralelo A: abriré en el paralelo B, en una sesión supervisada, una nueva oportunidad del cuestionario de la evaluación de progreso con las condiciones efectivas del paralelo A (15 minutos y un intento), para quien la solicite, y registraré la mejor nota.
+		\item El 9 de diciembre de 2026 configuré con las mismas condiciones en ambos paralelos el cuestionario del Examen parcial I: 15 minutos y un intento. En adelante, todo cuestionario tendrá la misma configuración en los dos paralelos.
+	\end{enumerate}
+\end{medidaBox}
+
+\textbf{Componente práctico.} La sesión de la evaluación de progreso duró 180 minutos en total: 15 minutos para el cuestionario y 2 horas 45 minutos para el componente práctico, más que los 120 minutos previstos en la guía-rúbrica; la ampliación fue en beneficio de los estudiantes, en ambos paralelos, y la hora de los \emph{commits} de cada repositorio lo evidencia. Su pertinencia frente al alcance de la evaluación se analiza en el numeral 10.
+
+%------------------------------------------------------------
+\subsection{Numeral 9. Criterios de calificación e invalidación}\label{sec:n9}
+%------------------------------------------------------------
+
+\textbf{Criterios publicados.} Los criterios de piso de \AD{} están en la sección 7.1 del encuadre, publicado desde la semana 1 y firmado por los estudiantes: P1 (PDF de una página con carátula y la URL del repositorio en una sola línea; repositorio accesible), P2 (PDF reproducible al clonar el repositorio y compilar el \LaTeX), P3 (plazo), P4 (integridad: plagio, contenido generado por IA presentado como propio, datos o capturas fabricados, referencias inexistentes o con datos que no corresponden a la obra) y P5 (formativa vinculada, que se suprime según la sección \ref{sec:n3}). Los indicios de uso de IA generativa (I1 a I8) y las penalizaciones de nivel B ($-1{,}5$) y C ($-3{,}0$) están en las secciones 6.1 y 7.5.
+
+\textbf{Fundamento y correspondencia con los resultados de aprendizaje.} Los criterios P1 y P2 verifican competencias profesionales que el sílabo declara: el repositorio GitHub es el único canal de entrega (sección 6 del encuadre) y el uso de repositorios académicos figura entre las tecnologías para el aprendizaje del sílabo; la reproducibilidad de un documento técnico a partir de sus fuentes es parte de la calidad del software que integra la asignatura (ISO/IEC 25010, resultado de la Unidad 5). P3 es la regla general de plazos. P4 aplica el Código de Ética de la ACM \cite{acm2018ethics} y protege la validez de la evaluación: si el trabajo no es del estudiante, no evidencia su resultado de aprendizaje. Los criterios fueron claros y conocidos de antemano, como exige el Art. 7 del Instructivo de 2024 \cite{uteq2024instructivo}.
+
+\textbf{Cómo se aplicaron.} En la mayoría de actividades del primer corte de \AD{} los criterios de piso se registraron en la retroalimentación de cada estudiante sin descontarlos, para que conociera el incumplimiento sin perder la nota. Los ceros se asignaron en tres situaciones: (a) repositorio inexistente o privado, porque sin él no hay trabajo que evaluar; (b) ausencia de trabajo evaluable en el repositorio; y (c) penalizaciones por indicios de autoría no propia que, restadas de la nota previa, la llevaron a cero. En cada retroalimentación se informan la nota previa, la penalización y la evidencia concreta del indicio (por ejemplo, commits con fechas alteradas, mensajes de commit dirigidos a un asistente de IA, siete commits en cinco segundos, capturas generadas con órdenes ajenas al entorno o informes con la plantilla de un asistente).
+
+\textbf{Evidencia usada en las penalizaciones de la evaluación de progreso y rectificación.} En el componente práctico de la evaluación de progreso (EV-PRAC-01), las penalizaciones se basaron en evidencia objetiva del propio repositorio del estudiante, la misma que se describe arriba: \emph{commits} con fechas alteradas, mensajes de \emph{commit} dirigidos a un asistente de IA, varios \emph{commits} en pocos segundos, capturas generadas con órdenes ajenas al entorno de la sesión y resultados presentados como verificados sin evidencia de ejecución. Aun así, para que ninguna duda sobre esos indicios afecte la nota, el 9 de diciembre de 2026 registré en el SGA, en ambos paralelos, la calificación más alta que cada estudiante podía obtener con su trabajo: $0{,}40 \times Q + 0{,}60 \times$ la nota previa del componente práctico, es decir, sin restar ninguna penalización. Las notas de los estudiantes sin penalización no cambiaron.
+
+\textbf{Captura del cuestionario en la evaluación de progreso.} El encuadre dice que al SGA no se suben capturas. En la evaluación de progreso, la guía pidió que el PDF subido al SGA incluyera la captura del resumen del cuestionario, porque esa captura sirve para evaluar el componente $Q$, que vale el 40\,\% de la evaluación de progreso. No se descontó ni se invalidó ninguna evaluación por la falta de esa captura, porque la calificación del cuestionario queda registrada en el SGA.
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	Un requisito que no está en el encuadre, como la captura del cuestionario, debe explicarse en la guía con su propósito para no parecer contradictorio. Las penalizaciones por indicios de IA son legítimas cuando se basan en evidencia objetiva y verificable, pero el estudiante debe tener la oportunidad de explicar su trabajo antes de que la penalización quede firme.
+\end{reconozcoBox}
+
+\begin{medidaBox}[title={Medidas}]
+	\begin{enumerate}
+		\item En adelante, antes de que una penalización por indicios de autoría no propia quede firme, el estudiante tendrá de oficio una verificación oral de diez minutos, en la que explique y modifique su propio código o documento. Si la supera, la penalización no se aplica.
+		\item Ningún criterio de piso nuevo se aplicará si no está en el encuadre o en una guía publicada antes del inicio de la actividad.
+	\end{enumerate}
+\end{medidaBox}
+
+%------------------------------------------------------------
+\subsection{Numeral 10. Correspondencia entre contenidos, prácticas y evaluaciones; el aporte AforoSeguro}\label{sec:n10}
+%------------------------------------------------------------
+
+\textbf{Contenidos impartidos en la Unidad I (semanas 1 a 4).} Según el sílabo y las presentaciones de clase: fundamentos de los sistemas distribuidos (semana 1); modelos de comunicación, \emph{sockets}, RPC, RMI, \emph{middleware} y relojes de Lamport (semana 2); seguridad y confiabilidad: amenazas, autenticación y autorización, tolerancia a fallos con detección y recuperación, acuerdos de nivel de servicio (semana 3); coordinación y consistencia: teorema CAP, compromiso en dos fases y consenso (semana 4). Se explicó la teoría de todos los temas. En el laboratorio se desarrollaron las prácticas de RPC y de gRPC; por falta de tiempo, pedí a los estudiantes que terminaran en casa las prácticas de RMI y de WebSockets. Las guías, con código compilado y ejecutado, son: RPC en Java (calculadora remota con las operaciones de suma, división y saludo, construida paso a paso con \emph{stub}, serialización y \emph{socket}), gRPC en Java (la misma calculadora y luego llamadas con flujos) y RMI en Java (la calculadora y un ejemplo real de reservas de laboratorios con control de concurrencia, avisos a clientes conectados, detección de un cliente que desaparece y una prueba con diez clientes que reservan el mismo bloque a la vez). La práctica experimental GA-PE-U1, con cierre el 22 de noviembre, pidió implementar \emph{sockets} TCP y gRPC con relojes de Lamport, intercambios entre tres nodos y una prueba con los tres clientes a la vez.
+
+\textbf{Criterio pedagógico.} En clase expliqué los algoritmos y las arquitecturas de cada tema. Por tratarse de estudiantes de séptimo nivel, consideré que una guía práctica con el código de los programas que se pueden implementar, explicado paso a paso, era suficiente para que comprendieran con claridad cada mecanismo; por eso una parte de la implementación se dejó para las prácticas y las tareas. A la luz de los resultados, en adelante implementaré en el laboratorio los mecanismos que se evalúen.
+
+\textbf{Requisitos del aporte AforoSeguro y dónde se trabajaron.}
+
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}L{5.2cm}Y@{}}
+	\caption{Correspondencia entre los requisitos de AforoSeguro y lo trabajado antes del 23 de noviembre}\label{tab:aforo}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Requisito} & \hdr{Dónde se trabajó} & \hdr{Valoración} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Requisito} & \hdr{Dónde se trabajó} & \hdr{Valoración} \\
+	\midrule
+	\endhead
+	Cuatro procesos que se comunican (coordinador y tres puertas) & Guías de RPC, gRPC y RMI; GA-PE-U1 con tres nodos & Cubierto en la práctica. \\
+	Autenticación por \emph{token} & Contenido de Aplicaciones Web y de Aplicaciones Móviles, asignaturas previas de la carrera; retomado en la teoría de la semana 3 & Conocimiento previo; no se repitió en código en esta asignatura. \\
+	Control de concurrencia y prueba con 30 solicitudes simultáneas & Ejemplo de reservas y reto 1 de la guía de RMI (trabajo en casa); prueba concurrente de GA-PE-U1 & Cubierto parcialmente; no se practicó en el laboratorio. \\
+	Modo seguro e inseguro para comparar & Reto 1 de la guía de RMI (separar la consulta de la escritura), en casa & Solo como reto opcional en casa. \\
+	Latidos y detección de caída y recuperación & Teoría de la semana 3; detección de un cliente que desaparece en RMI & No se practicó el mecanismo de latidos con temporizador. \\
+	Relojes de Lamport y orden total de eventos & Teoría de la semana 2; GA-PE-U1 & Cubierto en GA-PE-U1, pero en Python; el orden total con desempate no se practicó. \\
+	Siete escenarios documentados con capturas & Todas las prácticas & Cubierto. \\
+	Informe en \LaTeX{} y al menos seis commits & Todas las actividades & Cubierto. \\
+	\bottomrule
+\end{xltabular}
+
+\textbf{Tiempo y recursos autorizados.} La evaluación fue individual y sin Internet. La sesión duró 180 minutos: 15 para el cuestionario y 2 horas 45 minutos para el componente práctico, incluida una ventana supervisada para publicar el repositorio y subir el PDF al SGA. Se permitió reutilizar código propio de prácticas anteriores publicado en GitHub con fecha anterior a la sesión, declarado en el \texttt{README.md}. Se admitieron Java con \emph{sockets} o RMI, gRPC si compilaba sin conexión, y Python con la biblioteca estándar. La restricción de Internet y de asistentes de IA tuvo por objeto que el resultado reflejara lo que cada estudiante sabe hacer por sí mismo. La guía-rúbrica preveía 120 minutos para el componente práctico; en la sesión se dieron 2 horas 45 minutos, en beneficio de los estudiantes y en ambos paralelos, y los \emph{commits} registrados hasta el final de ese tiempo se consideraron evidencia, como muestra la hora de los \emph{commits} de cada repositorio. La rúbrica de una evaluación se entrega el día de la evaluación, junto con el planteamiento.
+
+\textbf{Resultados.} Los resultados de los dos aportes prácticos del 23 de noviembre (AforoSeguro en el paralelo A y TurnoJusto, de complejidad equivalente, en el paralelo B) se resumen en la tabla \ref{tab:resultados}.
+
+\begin{xltabular}{\linewidth}{@{}L{6.2cm}C{3.2cm}Y@{}}
+	\caption{Resultados agregados de los aportes prácticos de la Unidad I (sobre 10)}\label{tab:resultados}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador} & \hdr{Paralelo A (n = 18)} & \hdr{Paralelo B (n = 15)} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Indicador} & \hdr{Paralelo A (n = 18)} & \hdr{Paralelo B (n = 15)} \\
+	\midrule
+	\endhead
+	Media de la nota previa (sin penalizaciones) & 2,81 & 3,07 \\
+	Mediana de la nota previa & 2,12 & 1,75 \\
+	Estudiantes con nota previa de 5 o más & 5 & 5 \\
+	Estudiantes con nota previa de 7 o más & 2 & 2 \\
+	Estudiantes con penalización por indicios de autoría (retirada el 9/12/2026) & 11 & 8 \\
+	Media de la nota del componente práctico tras la rectificación & 2,81 & 3,07 \\
+	Estudiantes con 7 o más tras la rectificación & 2 & 2 \\
+	Estudiantes con cero tras la rectificación (sin trabajo evaluable) & 3 & 4 \\
+	\bottomrule
+\end{xltabular}
+
+\textbf{Mi valoración.} La sesión tuvo 60 minutos más que los previstos en la guía-rúbrica, y las guías de las prácticas contienen el código explicado de la comunicación entre procesos, de la concurrencia y de la detección de un cliente que desaparece. Los resultados muestran, sin embargo, que ese material no bastó para que la mayoría integrara los mecanismos en el tiempo de la sesión; por eso ajustaré la práctica en el laboratorio y propongo una segunda oportunidad.
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	Aun sin contar las penalizaciones, la media de la nota previa no llega a 3,1 sobre 10 en ninguno de los dos paralelos, y solo 4 de 33 estudiantes alcanzaron 7. El mecanismo de latidos con temporizador no se practicó en código en esta asignatura, y el control de concurrencia solo se trabajó en la práctica de RMI que los estudiantes debían terminar en casa. Las soluciones de referencia que usé para calibrar el aporte las elaboré y ejecuté con apoyo de una herramienta de IA (numeral 12), y su desarrollo no se cronometró con una persona trabajando en las condiciones reales de la sesión.
+\end{reconozcoBox}
+
+\begin{medidaBox}[title={Medida propuesta al Decanato}]
+	Propongo aplicar, para el componente práctico $P$ de la evaluación de progreso (EV-PRAC-01), una segunda oportunidad en ambos paralelos, de 2 horas 45 minutos, con un planteamiento centrado en los mecanismos practicados en las guías (comunicación, concurrencia y relojes de Lamport); la rúbrica se entregará el día de la evaluación, como en toda evaluación. Se registraría la mejor de las dos notas. Si el Decanato prefiere otra alternativa (por ejemplo, la evaluación de recuperación del Art. 63, literal g, del Reglamento de Régimen Académico Interno \cite{uteq2021rrai}), la aplicaré.
+\end{medidaBox}
+
+\textbf{Materiales y evidencias que adjunto.} Presentaciones de las semanas 1 a 4 con notas del orador; guías de las prácticas de RPC, gRPC y RMI con su código; guía-rúbrica GA-PE-U1; planteamientos y guías-rúbricas de AforoSeguro y TurnoJusto (EV-PRAC-01); y los informes individuales de retroalimentación de ambos paralelos (Anexos A4 a A9).
+
+%------------------------------------------------------------
+\subsection{Numeral 11. Retroalimentación y atención a los estudiantes}\label{sec:n11}
+%------------------------------------------------------------
+
+\textbf{Mecanismos aplicados en \AD.} Cada actividad del primer corte, formativa o sumativa, recibió un informe de retroalimentación individual por estudiante, redactado en primera persona, con la nota de cada criterio de la rúbrica y su justificación, la nota previa, las penalizaciones con su evidencia, la nota final y recomendaciones. En las actividades grupales cada informe separa la nota del equipo y la nota del aporte individual medido en el historial del repositorio ($0{,}60 \times$ equipo $+ 0{,}40 \times$ aporte), conforme a la sección 5.4 del encuadre. La tabla \ref{tab:retro} resume las actividades retroalimentadas; la última columna indica la fecha en que se elaboraron los informes, porque el SGA solo conserva la fecha de la última modificación de cada calificación.
+
+\begin{xltabular}{\linewidth}{@{}L{5.6cm}L{3.0cm}Y@{}}
+	\caption{Retroalimentación individual emitida en el primer corte de \AD}\label{tab:retro}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Actividad} & \hdr{Cierre} & \hdr{Retroalimentación} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Actividad} & \hdr{Cierre} & \hdr{Retroalimentación} \\
+	\midrule
+	\endhead
+	GA-MC-01 Mapa conceptual & Semana 1 & B: 05/11 \\
+	TA-TL-01 Taller de modelado & 11/11 & A: 16/11; B: 19/11 \\
+	TA-FB-01 Fichas bibliográficas & Semana 2 & A: 10/11; B: 16/11 \\
+	TA-AC-01 Análisis de caso & 14/11 & A y B: entre el 17 y el 19/11 \\
+	TA-IND-01 Informe de análisis crítico & 13/11 & A y B: 17--18/11 \\
+	GA-PE-U1 Práctica experimental & 22/11 & A y B: entre el 25/11 y el 01/12 \\
+	EV-PRAC-01 Evaluación de progreso & 23/11 & A y B: entre el 24/11 y el 01/12 \\
+	GA-TL-02 Taller de microservicios & Semana 5 & A y B: 01/12 \\
+	GA-EXP-01 Exposición y coevaluación GA-COEV-01 & Exposiciones hasta el jueves 03/12 & A y B: 08/12 \\
+	\bottomrule
+\end{xltabular}
+
+\textbf{Atención de consultas.} Las preguntas hechas en clase se responden en el momento; las que llegaban por WhatsApp, canal que ya no se usará, se atendían enseguida; en cualquier caso se da una solución o se llega a un acuerdo, y si el acuerdo es un cambio de fecha o algo similar, se pide al estudiante que lo anote en el \texttt{README.md} de su repositorio. Las consultas se atendieron en clase, en el horario de tutorías y por WhatsApp (transcritas en las secciones \ref{sec:n5} y \ref{sec:n6}; ante la consulta del 10/11/2026 sobre el documento de TA-AC-01 respondí, a las 22:40, que revisaran la guía, que contenía el catálogo de casos; ante la consulta del 15/11/2026 sobre la estructura de la exposición respondí: «Teoría, ejercicio simple, luego lo grande»). En las exposiciones, aunque la guía exigía el material completo en el repositorio antes de la clase y \emph{commits} en tres días distintos, al calificar consideré todos los \emph{commits} y no penalicé por esa causa.
+
+\textbf{Plazos de la retroalimentación.} En varias actividades no se amplió la fecha de cierre en el SGA, pero sí se aceptaron \emph{commits} posteriores en el repositorio a los estudiantes que pidieron más tiempo. Como la revisión se hace sobre el repositorio, la retroalimentación de esas actividades se emitió después de los tres días posteriores al cierre configurado en el SGA. Por ejemplo, las exposiciones del primer corte culminaron el jueves 3 de diciembre en ambos paralelos, y su retroalimentación y la de la coevaluación se publicaron el 8 de diciembre.
+
+\begin{reconozcoBox}[title={Aspectos por mejorar}]
+	El Art. 36 del Reglamento de Semestralización y Créditos fija un máximo de tres días para devolver los trabajos evaluados \cite{uteq2021semestralizacion}, y el Art. 63, literal b, del Reglamento de Régimen Académico Interno reconoce el derecho del estudiante a conocer oportunamente sus resultados \cite{uteq2021rrai}. Varias retroalimentaciones de la tabla \ref{tab:retro} superaron ese plazo, en parte por la ampliación de los \emph{commits}. Además, WhatsApp no es un canal institucional: el Instructivo de 2024 señala el chat del SGA y el correo institucional \cite{uteq2024instructivo}, y las aclaraciones por WhatsApp no llegan por igual a todos ni quedan registradas en la plataforma oficial. En adelante, las respuestas a pedidos de prórroga o reclamos se darán por los canales institucionales y con un registro formal. Las prórrogas se analizan según las condiciones de la actividad y los contratiempos del estudiante (por ejemplo, cortes de energía o inundaciones); en TA-IND-01 y TA-AC-01 todo lo necesario estaba en la descripción de la tarea del SGA, por lo que la prórroga general no fue necesaria y se atendieron los casos puntuales con la ampliación de los \emph{commits}.
+\end{reconozcoBox}
+
+\begin{medidaBox}[title={Medidas}]
+	\begin{enumerate}
+		\item Toda aclaración sobre una actividad se publicará en el SGA (foro o anuncio de la asignatura) y se enviará al correo institucional; WhatsApp solo servirá para avisar que hay una publicación nueva.
+		\item Habilitaré un foro de consultas por actividad en el SGA y una tutoría semanal de 30 minutos, dentro del horario de la asignatura, para resolver dudas sobre las guías antes del cierre.
+		\item La retroalimentación de cada actividad se devolverá en el plazo reglamentario; si una actividad no puede revisarse en tres días, lo informaré con anticipación al Decanato.
+	\end{enumerate}
+\end{medidaBox}
+
+%------------------------------------------------------------
+\subsection{Numeral 12. Utilización de inteligencia artificial}\label{sec:n12}
+%------------------------------------------------------------
+
+\textbf{Respuesta.} Sí, he utilizado un sistema de inteligencia artificial en la preparación de las asignaturas y en el apoyo a la evaluación. Lo informo en detalle:
+
+\begin{xltabular}{\linewidth}{@{}L{4.2cm}Y@{}}
+	\caption{Uso de IA en \AD}\label{tab:ia}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Aspecto} & \hdr{Detalle} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Aspecto} & \hdr{Detalle} \\
+	\midrule
+	\endhead
+	Herramienta & Claude (Anthropic), en la aplicación claude.ai, con un proyecto de trabajo de la asignatura que guarda los documentos del curso. \\
+	Preparación de recursos & Redacción de borradores del encuadre, guías, rúbricas, planteamientos de evaluaciones y presentaciones; preparación del código de los ejemplos de las prácticas de RPC, gRPC y RMI, que se compiló y ejecutó antes de entregarlo; elaboración de soluciones de referencia de los aportes prácticos; verificación de las referencias bibliográficas contra sus DOI. Todo documento se revisó y aprobó por mí antes de publicarlo. \\
+	Revisión y evaluación & Clonación de los repositorios públicos de los estudiantes, compilación de sus documentos \LaTeX{} desde un clon limpio, verificación de los DOI citados, análisis del historial de commits para medir el aporte individual, redacción del borrador de cada informe de retroalimentación con la rúbrica publicada y detección de indicios objetivos de autoría no propia (secciones 6.1 y 7.5 del encuadre). \\
+	Incidencia en las calificaciones & La herramienta propone el nivel de cada criterio con su evidencia y calcula la nota con la fórmula del encuadre. Las reglas de corte y las decisiones (qué criterios se excluyen, qué penalización se aplica, si un criterio de piso se descuenta o solo se registra) las tomé yo y constan en las observaciones para el docente de cada evaluación. \\
+	Revisión y validación docente & Reviso cada informe antes de publicarlo; varias reglas se corrigieron a raíz de mi revisión (por ejemplo, las reglas de tiempo de los aportes prácticos o la exclusión de criterios de exposición no realizados). Cada informe conserva la evidencia verificable (commit, archivo, DOI o captura) que permite revisarlo. \\
+	Directrices institucionales & No existen directrices institucionales sobre el uso de la IA en la docencia ni en la evaluación. Por eso apliqué a mi propio uso la misma regla que el encuadre exige a los estudiantes: declarar la herramienta, verificar lo obtenido y asumir la autoría. \\
+	Uso en las prácticas de laboratorio & Nunca he usado un asistente de IA frente a los estudiantes, ni para obtener ni para corregir código durante las clases o los laboratorios. El código de los ejemplos se preparó, compiló y ejecutó antes de cada sesión, y los errores que surgieron en clase se diagnosticaron y corrigieron de forma manual. Discrepo, por tanto, de lo reportado en la situación 11 del Anexo 2. \\
+	Configuración y datos & La herramienta está configurada para que los contenidos no se usen en su mejora ni en su entrenamiento. De hoy en adelante, los datos de los estudiantes se anonimizarán antes de procesarlos. \\
+	Este informe & Este informe se preparó con apoyo de la misma herramienta a partir de los documentos del curso, del historial de mi proyecto de trabajo, de la normativa consultada en línea y de los anexos del Decanato; revisé y asumo su contenido. \\
+	\bottomrule
+\end{xltabular}
+
+\textbf{Sobre la coherencia con lo que exijo a los estudiantes.} El encuadre no prohíbe el uso de la IA como herramienta de apoyo; exige declararlo e identifica como falta de integridad presentar como propio un trabajo producido por la IA. Aplico a mí mismo la misma regla: declaro el uso, verifico lo obtenido y asumo la autoría y la responsabilidad de los documentos y las calificaciones. Entiendo, sin embargo, que la detección de indicios con apoyo de IA exige garantías adicionales para el estudiante, que he incorporado en las medidas del numeral 9.
+
+\begin{medidaBox}[title={Medidas}]
+	\begin{enumerate}
+		\item Cada guía y cada informe de retroalimentación incluirá una nota que declare el uso de IA en su elaboración y la revisión del docente.
+		\item Solicitaré a la Facultad una orientación institucional sobre el uso de IA en la docencia y en la evaluación, y la aplicaré en cuanto exista.
+		\item En los laboratorios, cuando un ejemplo falle, explicaré en voz alta el diagnóstico paso a paso (lectura del error, hipótesis, prueba), para que el procedimiento de corrección quede claro para todos.
+	\end{enumerate}
+\end{medidaBox}
+
+%============================================================
+\section{Evidencia obtenida del SGA y correcciones realizadas}\label{sec:sga}
+%============================================================
+
+El 8 de diciembre de 2026 consulté, con mi usuario docente, las tareas, los cuestionarios y el libro de calificaciones de la asignatura en ambos paralelos. La tabla \ref{tab:sga} resume la configuración de cada actividad del primer corte tal como la encontré, con la indicación de si tenía archivo adjunto. Entre el 8 y el 9 de diciembre realicé las correcciones de la tabla \ref{tab:correcciones}. Las figuras \ref{fig:listaA1} a \ref{fig:quiz} muestran el estado del SGA después de las correcciones.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}L{3.6cm}YC{1.1cm}@{}}
+	\caption{Actividades del primer corte en el SGA: ventana de entrega y archivo adjunto al 8 de diciembre (fechas de 2026)}\label{tab:sga}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Actividad} & \hdr{Paralelo A} & \hdr{Paralelo B} & \hdr{Adj. A/B} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Actividad} & \hdr{Paralelo A} & \hdr{Paralelo B} & \hdr{Adj. A/B} \\
+	\midrule
+	\endhead
+	Fecha de creación de las tareas & 23/10, 12:18 & 26/10, 21:08 & \\
+	GA-MC-01 & 26/10 -- 05/11 23:59 & 26/10 -- 01/11 00:00 & No/No \\
+	EV-DIAG-01 (cuestionario) & 29/10, 07:35 -- 07:40 & 29/10, 12:52 -- 13:00 & -- \\
+	TA-TL-01 & 06/11 -- 11/11 23:59 & 06/11 -- 11/11 23:59 & Sí/Sí \\
+	TA-FB-01 & 02/11 -- 06/11 00:00 & 02/11 -- 08/11 00:00 & No/No \\
+	TA-IND-01 & 09/11 -- 13/11 00:00 & 09/11 -- 15/11 00:00 & Sí/No \\
+	TA-AC-01 & 09/11 -- 14/11 23:59 & 09/11 -- 15/11 00:00 & Sí/No \\
+	GA-EXP-01 & 16/11 -- 22/11 00:00 & 16/11 -- 22/11 00:00 & No/No \\
+	GA-PE-U1 & 16/11 -- 21/11 00:00 & 16/11 -- 22/11 00:00 & Sí/No \\
+	TA-PFC-E1 & 16/11 -- 21/11 00:00 & 16/11 -- 22/11 00:00 & Sí/No \\
+	EV-PRAC-01 & 23/11 07:30 -- 23/11 23:59 & 16/11 -- 23/11 23:59 & Sí/Sí \\
+	EV-CUES-01 (cuestionario) & 23/11, 07:30 -- 07:50 & 16/11 -- 23/11 12:38 & -- \\
+	TA-IC-01 & 23/11 -- 28/11 23:59 & 23/11 -- 29/11 00:00 & No/No \\
+	GA-TL-02 & 23/11 -- 28/11 00:00 & 23/11 -- 29/11 00:00 & No/No \\
+	GA-COEV-01 (creada el 26/11) & 26/11 -- 03/12 23:59 & hasta 06/12 23:59 & Sí/Sí \\
+	TA-PFC-E2 & 30/11 -- 05/12 00:00 & 30/11 -- 06/12 00:00 & No/No \\
+	GA-TL-03 & 30/11 -- 02/12 00:00 & 30/11 -- 03/12 23:59 & No/No \\
+	TA-IND-02 & 30/11 -- 05/12 00:00 & 30/11 -- 06/12 00:00 & No/No \\
+	GA-PE-U2 & 07/12 -- 13/12 00:00 & 07/12 -- 13/12 00:00 & No/No \\
+	\bottomrule
+\end{xltabular}
+}
+
+\textbf{Lectura de la tabla.} (a) Todas las tareas existían en el SGA antes del inicio de clases o el mismo día, con su descripción y, en las sumativas, con la rúbrica en la descripción. (b) Al 8 de diciembre, el archivo adjunto de la guía faltaba en 9 de 16 tareas del paralelo A y en 13 de 16 del paralelo B. (c) Los vencimientos del SGA difieren de los de varias guías (por ejemplo, la guía de TA-PFC-E1 fija el 29/11 y el SGA el 21/11 en A y el 22/11 en B); rigió la configuración del SGA para la entrega, y la revisión consideró los \emph{commits} posteriores (sección \ref{sec:n5}). (d) Los vencimientos de una misma actividad difieren entre paralelos. (e) Muchas tareas vencen a las 00:00 del día indicado, lo que en la práctica cierra la entrega al terminar el día anterior; ningún estudiante fue penalizado por entregar en el repositorio el viernes o el sábado de esa semana, porque la revisión se hizo sobre los \emph{commits}. Desde el 9 de diciembre, las actividades que no han cerrado cierran el sábado a las 23:59.
+
+\begin{xltabular}{\linewidth}{@{}L{4.4cm}Y@{}}
+	\caption{Correcciones realizadas en el SGA el 8 y el 9 de diciembre de 2026}\label{tab:correcciones}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Elemento} & \hdr{Corrección y resultado} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Elemento} & \hdr{Corrección y resultado} \\
+	\midrule
+	\endhead
+	Nombres y códigos & Las 20 actividades del primer corte de cada paralelo (las 18 de la tabla \ref{tab:codigos}, más la prueba diagnóstica y el cuestionario del Examen parcial I) llevan el mismo código en el nombre de la tarea, en su descripción y en su guía-rúbrica. \\
+	Carácter (formativa o sumativa) & Coincide con el encuadre en todas las tareas. El cuestionario $Q$ de cada evaluación se mantiene como formativo en el SGA y su nombre indica su peso dentro de la evaluación sumativa (sección \ref{sec:n4}). \\
+	Descripción & En las 16 tareas del primer corte de cada paralelo (32 en total, incluidas GA-PE-U1 y GA-PE-U2) la descripción contiene la guía-rúbrica completa, precedida de una nota fechada que reproduce las fechas de cada paralelo y la regla de que prevalece la configuración del SGA. La descripción de TA-IND-02 se corrigió para que no conserve frases del taller formativo. \\
+	Archivo adjunto & De esas 16 tareas por paralelo, las 14 que no son prácticas experimentales (28 en total) tienen además adjunta la guía-rúbrica en PDF, con esa nota como primera página. \\
+	Fechas de apertura y cierre & No se modificaron en las actividades ya cerradas, porque son las que rigieron para los estudiantes. Las que no han cerrado cierran el sábado de su semana a las 23:59, salvo algunas prácticas experimentales cuyo cierre está ligado a las fechas de los grupos en el SGA y queda a las 00:00 del domingo, un minuto después; GA-TL-06, formativa que prepara TA-PFC-E4 en la misma semana, cierra el jueves 4 de febrero de 2027 a las 23:59. \\
+	Calificaciones & Solo se modificaron las de EV-PRAC-01: se registró, en ambos paralelos, $0{,}40\,Q + 0{,}60 \times$ la nota previa del componente práctico, sin penalizaciones (sección \ref{sec:n9}). \\
+	Cuestionario del Examen parcial I & Configurado con 15 minutos y un intento en ambos paralelos. \\
+	Pesos del libro de calificaciones & Configurados según el encuadre, en porcentajes enteros, en ambos paralelos: exposiciones 29\,\%, práctica experimental 71\,\%, tareas 43\,\% y proyectos 57\,\%; en Evaluaciones, EV-PRAC-01 en «Lecciones frecuentes» (33\,\%) y EV-PRAC-02 en «Lección parcial» (67\,\%) (sección \ref{sec:n4}). En el segundo corte, EV-PRAC-03 quedó en la subcategoría «Lecciones frecuentes» y EV-PRAC-04 en «Lección parcial», de modo que las dos evaluaciones ya se ponderan por separado; el SGA solo permite editar los porcentajes del segundo corte cuando ese corte esté activo, y entonces se fijarán en exposiciones 23\,\%, práctica experimental 77\,\%, tareas 43\,\%, proyectos 57\,\%, lecciones frecuentes 33\,\% y lección parcial 67\,\%. \\
+	EV-PRAC-02 (componente práctico del Examen parcial I) & Su ventana en el paralelo A, que abría y cerraba en el mismo instante, quedó igual a la del paralelo B (del 21 al 26 de diciembre a las 23:59). El planteamiento y la guía-rúbrica están cargados en la descripción y en PDF, con la actividad oculta hasta el día de la evaluación. \\
+	Segundo corte: sumativas & TA-PFC-E4 (entrega final del PFC con defensa) pasó de formativa a sumativa y se reubicó en la semana 15 (1 al 7 de febrero de 2027). Cada evaluación quedó, como en el primer corte, con su cuestionario formativo y su componente práctico sumativo: EV-CUES-03 y EV-PRAC-03 (semana 12) y EV-CUES-04 y EV-PRAC-04 (semana 16). Así el segundo corte tiene las 10 actividades sumativas del encuadre y las semanas 16 y 17 conservan una sola sumativa cada una. \\
+	Segundo corte: nombres y fechas & Las 20 actividades del segundo corte y los dos cuestionarios de cierre (EV-CUES-FIN y EV-CUES-SUP) de cada paralelo llevan el esquema de códigos del primer corte (por ejemplo, GA-TL-04 — FORM —, TA-IND-03 — SUM —, GA-PE-U3 — SUM —, GA-EXP-02 — SUM —, EV-PRAC-04 — SUM —). Las fechas son iguales en ambos paralelos y coinciden con las semanas del encuadre: cada actividad abre el lunes y cierra el sábado a las 23:59, como indican las guías. Se agregó la formativa TA-IC-03 (semana 14), prevista en el encuadre y ausente en el SGA. \\
+	Segundo corte: descripciones y guías & Cada actividad tiene en su descripción la guía-rúbrica completa, conforme al encuadre, y el mismo documento adjunto en PDF; las guías usan los códigos del SGA. Los planteamientos y guías de EV-PRAC-03 y EV-PRAC-04 están cargados con la actividad oculta hasta el día de la evaluación. Solo las actividades de la semana 15 (TA-PFC-E4, TA-IND-04, GA-TL-06 y GA-IC-04) indican que, si se necesita más tiempo, se puede solicitar la ampliación del plazo de los \emph{commits}; la entrega del SGA mantiene su fecha. \\
+	\bottomrule
+\end{xltabular}
+
+\begin{figure}[p]
+	\centering
+	\includegraphics[width=\linewidth]{img/sga2_lista_A1.png}
+	\caption{Lista de actividades del paralelo A después de la corrección (parte 1): nombre, carácter y semana de cada actividad del primer corte}\label{fig:listaA1}
+\end{figure}
+
+\begin{figure}[p]
+	\centering
+	\includegraphics[width=\linewidth]{img/sga2_lista_A2.png}
+	\caption{Lista de actividades del paralelo A después de la corrección (parte 2): final del primer corte, segundo corte y cuestionario del examen final. TA-IND-04 conserva en el SGA la etiqueta de la semana 14, pero su ventana es la de la semana 15 del encuadre (1 al 7 de febrero de 2027)}\label{fig:listaA2}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{img/sga2_tarea_pfce1.png}
+	\caption{Tarea TA-PFC-E1 del paralelo A: nombre corregido y nota de alineación al inicio de la descripción, que contiene la guía-rúbrica completa}\label{fig:tarea}
+\end{figure}
+
+\begin{figure}[p]
+	\centering
+	\includegraphics[width=\linewidth]{img/sga2_libro1.png}\\[6pt]
+	\includegraphics[width=\linewidth]{img/sga2_libro2.png}
+	\caption{Libro de calificaciones del paralelo A: categoría raíz con «ASIS (70\%)», estructura del primer corte sin actividades formativas y pesos internos configurados según el encuadre (29/71, 43/57 y 33/67)}\label{fig:libro}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{img/sga_quiz_A.jpg}\\[6pt]
+	\includegraphics[width=\linewidth]{img/sga_quiz_B.jpg}
+	\caption{Configuración del cuestionario de la evaluación de progreso, capturada el 8 de diciembre de 2026, antes del cambio de nombre: paralelo A (arriba, 15 minutos y tres intentos) y paralelo B (abajo, 10 minutos y un intento)}\label{fig:quiz}
+\end{figure}
+
+\clearpage
+
+%============================================================
+\section{Pronunciamiento sobre las situaciones del Anexo 2 (\AD)}\label{sec:anexo2}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}L{3.4cm}Y@{}}
+	\caption{Situaciones reportadas por los estudiantes de \AD}\label{tab:anexo2}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Situación} & \hdr{Pronunciamiento} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Situación} & \hdr{Pronunciamiento} \\
+	\midrule
+	\endhead
+	1. Instrucciones incompletas y modificaciones & Acepto en parte lo reportado. Durante los ajustes del sílabo para su aprobación, el archivo adjunto de algunas tareas se perdió y solo quedó la descripción. Esa descripción contenía la información necesaria de la rúbrica, especialmente en las actividades sumativas (criterios, niveles, pesos y penalizaciones). Sin embargo, en algunas actividades (GA-PE-U1, TA-IND-01 y TA-PFC-E1) amplié después la guía-rúbrica para facilitar aún más el trabajo del estudiante, y la apliqué con las condiciones más favorables (sección \ref{sec:n7}). El taller del 6 de noviembre aparecía en el sílabo del SGA con un código de sumativa y lo corregí ese día a formativa. Desde el 9 de diciembre, la descripción de cada tarea contiene la guía-rúbrica completa y su PDF está adjunto (sección \ref{sec:sga}). \\
+	2. Documento de TA-AC-01 para seleccionar el caso & Es verdad que la guía se revisó la noche del 10 de noviembre (22:31), después de la consulta, y que en el paralelo B la tarea no tenía el archivo adjunto. Para que esto no perjudicara a nadie, los estudiantes tuvieron 48 horas adicionales para sus \emph{commits} en el repositorio, que es donde se revisó la entrega. TA-AC-01 es formativa y se evaluó sin la exposición prevista, con la nota reescalada. \\
+	3. Fechas de las guías frente al SGA & Las guías se elaboraron con anticipación. Al ubicar las actividades en las distintas semanas para cumplir las restricciones normativas sobre el número de actividades sumativas por semana y por corte, no modifiqué las fechas de las guías. Por eso indiqué que prevalece el SGA, sin importar lo que diga la guía-rúbrica, y que, en tal caso, se podía ampliar la entrega en el repositorio sin alterar la planificación del SGA (sección \ref{sec:n5}). La nueva versión del encuadre dirá expresamente que prevalece la configuración de la tarea en el SGA. \\
+	4. Instrucciones de las exposiciones & Lo que reportan no coincide con lo ocurrido. Nunca se pidió un tema de naturaleza puramente teórica: siempre se pidió teoría y práctica, y la calificación dependía de si el equipo exponía ambas o solo una de ellas, con menor valor para la sola teoría. Cada equipo debía proponer el sistema sobre el que desarrollaría la exposición, porque como docente no puedo saber a qué sistema tiene acceso cada equipo o de cuál puede obtener la información necesaria; como los equipos no presentaron su propuesta, les asigné los temas. Lo expliqué el día de la socialización y se escribirá en los próximos encuadres. \\
+	5. Repositorio completo antes de la clase y commits en tres días & El tema de exposición se entregó en la semana 3 (9 al 15 de noviembre) y las exposiciones se realizaron en las semanas 5 y 6; culminaron el jueves 3 de diciembre en ambos paralelos. Al calificar GA-EXP-01 consideré todos los \emph{commits}, incluidos los posteriores al cierre del SGA, sin penalizar por esos requisitos. La ampliación se dio a quienes tuvieron problemas puntuales; los demás no necesitaron actualizar su trabajo (sección \ref{sec:n5}). \\
+	6. Secuencia de formativas para TA-PFC-E1 & Según la configuración del SGA (tabla \ref{tab:sga}), TA-TL-01 cerró el miércoles 11 de noviembre a las 23:59 en ambos paralelos y TA-AC-01 el sábado 14 de noviembre a las 23:59 en el A y el domingo 15 a las 00:00 en el B; TA-PFC-E1 se abrió el lunes 16 de noviembre. Aunque la descripción de TA-PFC-E1 en el SGA era suficiente para desarrollarla, en la revisión se consideraron los \emph{commits} posteriores al cierre del SGA, lo que dio más plazo para la entrega. TA-IC-01 se abrió después del cierre de TA-PFC-E1, por lo que su criterio de vinculación no se aplicó. \\
+	7. Sumativas condicionadas a formativas & La condición se escribió para que los estudiantes recibieran retroalimentación antes de entregar las sumativas, ya que las formativas son su primer borrador; nunca se aplicó como penalización. En ninguna calificación de TA-IND-01, GA-EXP-01, GA-PE-U1, TA-PFC-E1, TA-PFC-E2, TA-IND-02 ni EV-PRAC-01 hay un cero o un descuento por no haber entregado una formativa. Si apareciera algún caso, rectificaré la calificación (sección \ref{sec:n3}). \\
+	8. Calificaciones formativas en sumativas & El cuestionario de cada evaluación es la parte teórica de esa evaluación sumativa (40\,\% en la evaluación de progreso); se configura como formativo porque, si cuestionario y parte práctica fueran sumativas independientes, solo con las evaluaciones se cubriría el número máximo de sumativas. La coevaluación GA-COEV-01 es una bonificación adicional a los 10 puntos de la exposición: solo puede subir la nota y no perjudica a ningún estudiante (sección \ref{sec:n4}). \\
+	9. Carga de actividades & En las semanas 1 a 6 hubo al menos 15 actividades con entrega entre formativas y sumativas, sin contar la prueba diagnóstica. Las formativas son el primer borrador de las sumativas (por ejemplo, el diagrama del taller de modelado es la base de GA-PE-U1 y las fichas bibliográficas preparan TA-IND-01): quien desarrolla una formativa está desarrollando, en la práctica, una parte de la sumativa a la que apunta, de modo que no se trata de trabajo adicional sino del mismo trabajo dividido en etapas con retroalimentación. \\
+	10. Metodología de las prácticas & En clase se explicaron los algoritmos y las arquitecturas de cada tema. Por tratarse de estudiantes de séptimo nivel, consideré que una guía práctica con el código de los programas que se pueden implementar, explicado paso a paso, era suficiente para su comprensión. Los ejemplos de la calculadora y del saludo fueron el primer paso deliberado de cada guía, que continúa con un ejemplo real (reservas de laboratorios) y con retos (sección \ref{sec:n10}). \\
+	11. Uso de IA durante las clases & Discrepo. Nunca he usado IA frente a los estudiantes para obtener o corregir código; los ejemplos se prepararon y probaron antes de cada sesión y los errores en clase se corrigieron manualmente. Es posible que la proyección de código ya preparado y de su ejecución se haya percibido como código obtenido en el momento (sección \ref{sec:n12}). \\
+	12. Correspondencia entre prácticas y AforoSeguro & La guía-rúbrica preveía 120 minutos para el componente práctico y en la sesión se dieron 2 horas 45 minutos (180 minutos con el cuestionario), en beneficio de los estudiantes y en ambos paralelos; la hora de los \emph{commits} de cada repositorio lo evidencia. La autenticación por \emph{token} es contenido de Aplicaciones Web y de Aplicaciones Móviles. Las penalizaciones se retiraron en el SGA y propongo una segunda oportunidad (secciones \ref{sec:n9} y \ref{sec:n10}). \\
+	13. Retroalimentación y atención de inquietudes & Las preguntas hechas en clase se responden en el momento; las que llegaban por WhatsApp, canal que ya no se usará, se atendían enseguida. En todos los casos se da una solución o se llega a un acuerdo; si el acuerdo es un cambio de fecha o algo similar, se pide anotarlo en el \texttt{README.md} del repositorio. La consulta del 10 de noviembre sobre TA-AC-01 se respondió esa noche y se compensó con 48 horas adicionales para los \emph{commits} (situación 2; sección \ref{sec:n11}). \\
+	\bottomrule
+\end{xltabular}
+
+\Needspace{14\baselineskip}
+%============================================================
+\section{Resumen de medidas correctivas y compromisos}\label{sec:medidas}
+%============================================================
+
+\begin{xltabular}{\linewidth}{@{}C{0.7cm}YL{3.6cm}@{}}
+	\caption{Medidas propuestas}\label{tab:medidas}\\
+	\toprule
+	\rowcolor{uteqBlue}\hdr{N.\textsuperscript{o}} & \hdr{Medida} & \hdr{Plazo} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{uteqBlue}\hdr{N.\textsuperscript{o}} & \hdr{Medida} & \hdr{Plazo} \\
+	\midrule
+	\endhead
+	1 & Nueva oportunidad supervisada del cuestionario de la evaluación de progreso en el paralelo B, con las condiciones efectivas del paralelo A (15 minutos y un intento); se registra la mejor nota. & Semana 8 (tutoría de refuerzo) \\
+	2 & Segunda oportunidad del componente práctico $P$ de EV-PRAC-01 en ambos paralelos, de 2 horas 45 minutos, centrada en los mecanismos practicados en las guías; se registra la mejor nota. & Semana 8 (tutoría de refuerzo), si el Decanato la aprueba \\
+	3 & Penalizaciones de EV-PRAC-01 retiradas en el SGA (nota $0{,}40\,Q + 0{,}60 \times$ nota previa); en adelante, verificación oral de oficio antes de que una penalización por indicios de autoría quede firme. & Realizada el 9/12/2026; en adelante, permanente \\
+	4 & Pesos del libro de calificaciones según el encuadre: primer corte configurado (29/71, 43/57 y 33/67); en el segundo corte las dos evaluaciones ya están en subcategorías distintas, y sus porcentajes se fijarán cuando el SGA habilite la edición de ese corte. & Primer corte realizado el 9/12/2026; segundo corte al habilitarse \\
+	5 & Solicitud a la Coordinación de Carrera para actualizar en el sílabo del SGA los mecanismos de evaluación según el encuadre. & Una semana \\
+	6 & Publicación de cada guía-rúbrica del segundo corte en la descripción de la tarea y en PDF antes de la actividad, salvo el planteamiento y la rúbrica de las evaluaciones, que se muestran el día de la evaluación. & Realizada el 9/12/2026 \\
+	7 & Mismas condiciones de configuración en ambos paralelos para toda actividad y cuestionario. & Inmediato \\
+	8 & Comunicaciones oficiales por el SGA y el correo institucional; foro de consultas por actividad y tutoría semanal. & Inmediato \\
+	9 & Retroalimentación en el plazo reglamentario; si se amplían los \emph{commits} de una actividad, se informará a todo el curso la nueva fecha de revisión. & Inmediato \\
+	10 & Declaración del uso de IA en guías e informes de retroalimentación y solicitud a la Facultad de una orientación institucional. & Inmediato \\
+	11 & Una formativa preparatoria acotada como máximo por sumativa en el segundo corte. & Segundo corte \\
+	12 & Registro en acta de las preguntas y acuerdos de la socialización del encuadre en los próximos periodos. & Próximo periodo \\
+	13 & Alineación de las actividades del segundo corte con el encuadre en ambos paralelos: mismo nombre con el esquema de códigos del primer corte, mismas fechas, descripción conforme al encuadre y guía-rúbrica en PDF; los planteamientos y guías de las evaluaciones prácticas se cargaron con la actividad oculta hasta el día de la evaluación (tabla \ref{tab:correcciones}). & Realizada el 9/12/2026 \\
+	\bottomrule
+\end{xltabular}
+
+\clearpage
+%============================================================
+\section{Capturas de los mensajes de WhatsApp (Anexo A12)}\label{sec:whatsapp}
+%============================================================
+
+Las figuras \ref{fig:wa1} a \ref{fig:wa8} reproducen, tal como aparecen en WhatsApp Web el 9 de diciembre de 2026, los mensajes transcritos en las secciones \ref{sec:n5} y \ref{sec:n6}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_A_0611_1126.png}
+		\caption{Grupo DistApp-7A-2026-SPA, 6/11/2026, 11:26}\label{fig:wa1}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_A_0611_1857.png}
+		\caption{Grupo DistApp-7A-2026-SPA, 6/11/2026, 18:57 y 18:58}\label{fig:wa2}
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_B_0611_1859.png}
+		\caption{Grupo DistApp-7B-2026-SPA, 6/11/2026, 18:59}\label{fig:wa3}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_A_1211_1822.png}
+		\caption{Grupo DistApp-7A-2026-SPA, 12/11/2026, 18:22}\label{fig:wa4}
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_B_1211_1822.png}
+		\caption{Grupo DistApp-7B-2026-SPA, 12/11/2026, 18:22}\label{fig:wa5}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_A_1211_1823.png}
+		\caption{Grupo DistApp-7A-2026-SPA, 12/11/2026, 18:23}\label{fig:wa6}
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_A_1711_2254.png}
+		\caption{Grupo DistApp-7A-2026-SPA, 17/11/2026, 22:54 y 22:55}\label{fig:wa7}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.48\linewidth}
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{img/wa/wa_A_2611_0843.png}
+		\caption{Grupo DistApp-7A-2026-SPA, 26/11/2026, 08:43}\label{fig:wa8}
+	\end{minipage}
+\end{figure}
+
+\clearpage
+%============================================================
+\section{Relación de anexos}\label{sec:anexos}
+%============================================================
+
+Los anexos A11 y A12 están incluidos en este informe. Los demás no se adjuntan porque están publicados en el SGA de la asignatura, en ambos paralelos, accesibles para las autoridades; la columna «Ubicación» indica dónde encontrar cada uno.
+
+\begin{xltabular}{\linewidth}{@{}L{1.2cm}YL{4.2cm}@{}}
+	\toprule
+	\rowcolor{uteqBlue}\hdr{Anexo} & \hdr{Contenido} & \hdr{Ubicación} \\
+	\midrule
+	\endhead
+	A1 & Encuadre académico de \AD{} (SPA 2026--2027), 17 páginas, publicado el 26/10/2026. & SGA: recursos de la semana 1 \\
+	A2 & Actas de firma del encuadre: paralelo A (20 estudiantes) y paralelo B (17 estudiantes), subidas el 09/11/2026. & SGA: recursos de la semana 1 \\
+	A3 & Sílabo de \AD{} (aprobado el 26/10/2026). & SGA: sílabo de la asignatura \\
+	A4 & Presentaciones de las semanas 1 a 6. & SGA: recursos de cada semana del plan de clases \\
+	A5 & Guías de las prácticas de RPC, gRPC y RMI en Java, con su código. & SGA: recursos de las semanas 3 y 4 \\
+	A6 & Guías-rúbricas del primer corte en PDF, con la nota de alineación con el SGA, tal como están adjuntas en las tareas (en GA-PE-U1 y GA-PE-U2 la guía-rúbrica está en la descripción de la tarea): GA-MC-01, TA-FB-01, TA-TL-01, TA-IND-01, TA-AC-01, GA-PE-U1, GA-EXP-01, TA-PFC-E1, GA-TL-02, TA-IC-01, GA-COEV-01, GA-TL-03, TA-PFC-E2, TA-IND-02 y GA-PE-U2. Las versiones que los estudiantes tuvieron a la vista son las descripciones de las tareas en el SGA, cuyo contenido se conserva en la guía. & SGA: descripción y archivo adjunto de cada tarea \\
+	A7 & Planteamientos y guías-rúbricas del componente práctico de la evaluación de progreso (EV-PRAC-01): AforoSeguro (paralelo A) y TurnoJusto (paralelo B). & SGA: tarea EV-PRAC-01 de cada paralelo \\
+	A8 & Informes de retroalimentación individual de cada actividad del primer corte, por paralelo. & SGA: calificación de cada tarea (retroalimentación de cada estudiante) \\
+	A9 & Observaciones para el docente de cada evaluación, con las reglas aplicadas y la evidencia de los indicios de autoría. & Bajo custodia del docente, a disposición del Decanato \\
+	A10 & Normativa citada: Reglamento de Régimen Académico Interno (2021), Reglamento de Semestralización y Créditos (codificado en 2021) e Instructivo académico de actividades, prácticas y evaluaciones formativas (2024). & Portal institucional de la UTEQ (reglamentos y normativas) \\
+	A11 & Capturas del SGA de los días 8 y 9 de diciembre de 2026 (figuras \ref{fig:listaA1} a \ref{fig:quiz}). & En este informe (sección \ref{sec:sga}) \\
+	A12 & Capturas de los mensajes de WhatsApp transcritos en este informe (grupos DistApp-7A-2026-SPA y DistApp-7B-2026-SPA). & En este informe (sección \ref{sec:whatsapp}) \\
+	\bottomrule
+\end{xltabular}
+
+\Needspace{12\baselineskip}
+\vspace{0.8cm}
+
+Atentamente,
+
+\vspace{1.8cm}
+
+\begin{tabular}{@{}l@{}}
+	\rule{7cm}{0.4pt} \\
+	Gleiston Cicerón Guerrero Ulloa, PhD \\
+	Profesor de la Facultad de Ciencias de la Computación \\
+	Correo institucional: \texttt{gguerrero@uteq.edu.ec} \\
+\end{tabular}
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}
