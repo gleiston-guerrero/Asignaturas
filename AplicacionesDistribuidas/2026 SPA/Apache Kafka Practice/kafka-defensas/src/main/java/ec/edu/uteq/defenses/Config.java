@@ -13,7 +13,8 @@ public final class Config {
     }
 
     /** Direccion del broker: primer argumento o, si no hay, localhost:9092. */
-    public static String bootstrapServers(String[] args) {
+    public static String bootstrapServers(String[] args)
+    {
         return args.length > 0 ? args[0] : "localhost:9092";
     }
 }
